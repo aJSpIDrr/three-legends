@@ -22,7 +22,7 @@ FONTS = {
     "da": "family=Grenze+Gotisch:wght@500;700;800&family=Alegreya+Sans:wght@400;500;700;800",
 }
 
-def head(title, desc, body_class, fonts):
+def head(title, desc, body_class, fonts, extra_css=""):
     fam = "&".join(FONTS[f] for f in fonts)
     return f'''<!doctype html>
 <html lang="en">
@@ -37,7 +37,7 @@ def head(title, desc, body_class, fonts):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?{fam}&display=swap">
 <link rel="stylesheet" href="assets/site.css">
-<link rel="icon" href="favicon.ico" sizes="any">
+{extra_css}<link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:image" content="assets/three-legends-banner.webp">
@@ -54,8 +54,8 @@ def header(current):
     <a class="brand" href="index.html" aria-label="ThreeLegends Gaming home"><img src="assets/three-legends-emblem-sm.webp" width="256" height="256" alt="ThreeLegends Gaming"></a>
     <nav aria-label="Main">
       {link("index.html", "Home", "home", ' class="hide-sm"')}
-      {link("dark-alliance.html", "Dark Alliance", "da")}
       {link("dustborn.html", "Dustborn", "dustborn")}
+      <a class="nav-soon" href="dark-alliance.html"{' aria-current="page"' if current == "da" else ""}>Dark Alliance <small>(In Development)</small></a>
       <a class="nav-soon" href="syndicate-city.html" title="Syndicate City: sneak peek"{' aria-current="page"' if current == "sc" else ""}>Syndicate City <small>(Coming Soon)</small></a>
       <a class="discord" href="{DISCORD}" target="_blank" rel="noopener" aria-label="Join our Discord" title="Join our Discord">{DISCORD_SVG}</a>
     </nav>
@@ -68,9 +68,9 @@ FOOTER = f'''<footer>
     <a href="index.html"><img src="assets/three-legends-emblem-sm.webp" width="256" height="256" alt="ThreeLegends Gaming"></a>
     <nav aria-label="Footer">
       <a href="index.html">Home</a>
-      <a href="dark-alliance.html">Dark Alliance</a>
       <a href="dustborn.html">Dustborn</a>
-      <a href="syndicate-city.html">Syndicate City (Coming Soon)</a>
+      <a class="nav-soon" href="dark-alliance.html">Dark Alliance <small>(In Development)</small></a>
+      <a class="nav-soon" href="syndicate-city.html">Syndicate City <small>(Coming Soon)</small></a>
       <a href="{DISCORD}" target="_blank" rel="noopener" class="fdiscord">{DISCORD_SVG}<span>Discord</span></a>
     </nav>
     <span>© <span id="yr">2026</span> ThreeLegends Gaming</span>
@@ -109,68 +109,75 @@ def rewards(which=("da", "db")):
     <div class="wrap">
       <div class="head"><p class="eyebrow">Free welcome gift</p><h2 id="rw-title">Join our Discord, get free rewards</h2><p class="muted">Join the ThreeLegends Gaming Discord, then connect it inside the game to claim a one-time welcome gift. The same Discord account can claim in both games.</p></div>
       <div class="rw-games">{cards}</div>
-      <ol class="rw-steps"><li>Join our Discord.</li><li>In the game, tap <b>Connect Discord</b> and claim. Already in the Discord? You can claim too.</li></ol>
-      <div class="btns">{discord_btn("Join the Discord")}</div>
+      <div class="rewards__instructions"><ol class="rw-steps"><li>Join our Discord.</li><li>In the game, tap <b>Connect Discord</b> and claim. Already in the Discord? You can claim too.</li></ol>
+      <div class="btns">{discord_btn("Join the Discord")}</div></div>
     </div>
   </section>
 '''
 
 # =================================================================== HOME
-home = head("ThreeLegends Gaming", "ThreeLegends Gaming: three brothers making browser RPGs. Home of Dark Alliance and Dustborn.", "studio", ["studio", "dustborn", "da"]) + header("home") + f'''
+FOOTER_HOME = f'''<footer class="top">
+  <div class="wrap">
+    <a href="index.html"><img src="assets/three-legends-emblem-sm.webp" width="256" height="256" alt="ThreeLegends Gaming"></a>
+    <nav aria-label="Footer">
+      <a href="index.html" aria-current="page" class="hide-sm">Home</a>
+      <a href="dustborn.html">Dustborn</a>
+      <a class="nav-soon" href="dark-alliance.html">Dark Alliance <small>(In Development)</small></a>
+      <a class="nav-soon" href="syndicate-city.html" title="Syndicate City: sneak peek">Syndicate City <small>(Coming Soon)</small></a>
+      <a class="discord" href="{DISCORD}" target="_blank" rel="noopener" aria-label="Join our Discord" title="Join our Discord">{DISCORD_SVG}</a>
+    </nav>
+    <span>© <span id="yr">2026</span> ThreeLegends Gaming</span>
+  </div>
+</footer>
+<script src="assets/site.js"></script>
+<script src="assets/store.js"></script>
+</body>
+</html>
+'''
+
+home = head("ThreeLegends Gaming", "ThreeLegends Gaming: three brothers making browser RPGs. Home of Dustborn and Dark Alliance.", "studio", ["studio", "dustborn", "da"], '<link rel="stylesheet" href="assets/studio-home.css">\n') + header("home") + f'''
 <main id="home">
-  <section class="crest" aria-label="ThreeLegends Gaming">
-    <img class="banner" src="assets/three-legends-banner.webp" srcset="assets/three-legends-banner-sm.webp 1000w, assets/three-legends-banner.webp 1672w" sizes="(max-width: 1672px) 100vw, 1672px" width="1672" height="941" alt="ThreeLegends Gaming: Three brothers. One legendary journey. An archer, a knight and a wizard look out over a castle under a blood-red sky, with a dragon overhead. Play, explore, conquer.">
-    <div class="wrap">
-      <p class="lead">We are ThreeLegends Gaming, a small independent studio run by three brothers. We make online RPGs that you play in your browser, on your phone or your PC. Two worlds so far, with more on the way.</p>
-      <div class="btns" style="justify-content:center">
-        <a class="btn" href="#games">See our games</a>
-        {discord_btn(cls="btn ghost discord-btn")}
-      </div>
+  <section class="studio-hero" aria-label="ThreeLegends Gaming">
+    <div class="wrap studio-hero__layout">
+      <img class="studio-hero__emblem" src="assets/three-legends-emblem.webp" width="768" height="768" alt="">
+      <div class="studio-hero__branding"><img class="studio-hero__logo" src="assets/threelegends-wordmark.webp" width="1400" height="467" alt="ThreeLegends Gaming" fetchpriority="high"><p class="studio-hero__slogan">The Ultimate 2D experience</p></div>
     </div>
   </section>
 
-  <section class="band" id="about" aria-labelledby="about-title">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">Who we are</p>
-        <h2 id="about-title">Three brothers, one studio</h2>
-        <p class="lead muted">We grew up playing the same games, arguing over the same bosses and trading the same loot. Now we build our own.</p>
-      </div>
-      <div class="who">
-        <div><h3>Who we are</h3><p>Three brothers who share one studio and one goal: make games we would play ourselves. We design, write, draw and build everything in-house.</p></div>
-        <div><h3>What we do</h3><p>Online role-playing games that live in your browser. No download and no install. Check in a few times a day, run missions, fight rivals and build something together with your friends.</p></div>
-        <div><h3>How we work</h3><p>Every game gets its own world, its own painted art and its own rules. We put playable builds in front of players early and keep changing them based on what you tell us.</p></div>
-      </div>
-    </div>
-  </section>
-
+''' + rewards() + f'''
   <section class="band" id="games" aria-labelledby="games-title">
     <div class="wrap">
       <div class="head">
         <p class="eyebrow">Our games</p>
-        <h2 id="games-title">Two worlds so far, a third on the way</h2>
+        <h2 id="games-title">Explore our worlds</h2>
       </div>
+      <ul class="studio-hero__worlds" aria-label="ThreeLegends Gaming titles">
+        <li>Dustborn</li>
+        <li>Dark Alliance</li>
+        <li>Syndicate City</li>
+      </ul>
       <div class="games">
-        <a class="gcard dark" href="dark-alliance.html">
-          <img src="assets/dark-alliance/hero.webp" alt="" loading="lazy" style="object-position:center top">
-          <div class="gbody">
-            <p class="meta">Game 01 · Dark fantasy RPG · In development</p>
-            <h3>Dark Alliance</h3>
-            <p>Master missions. Break your rivals. Raise an empire from the ash. Rise from Outcast to Legend across eight blood-soaked chapters.</p>
-            <span class="go">Explore Dark Alliance</span>
-          </div>
-        </a>
         <a class="gcard dust" href="dustborn.html">
-          <img src="assets/dustborn/hero.webp" alt="" loading="lazy">
+          <img src="assets/card-dustborn.webp" alt="" loading="lazy">
           <div class="gbody">
-            <p class="meta">Game 02 · Post-apocalyptic RPG · Playtest</p>
+            <p class="meta">Game 01 · Post-apocalyptic RPG · Playtest</p>
             <h3>Dustborn</h3>
             <p>Scavenge by day. Raid by night. Trust nobody. Lead a crew across fourteen regions of wasteland, from the Outskirts to the Citadel of Ash.</p>
             <span class="go">Explore Dustborn</span>
           </div>
         </a>
+        <a class="gcard dark" href="dark-alliance.html">
+          <img src="assets/card-dark-alliance.webp" alt="" loading="lazy" style="object-position:center top">
+          <div class="gbody">
+            <p class="meta">Game 02 · Dark fantasy RPG</p>
+            <h3>Dark Alliance</h3>
+            <p class="game-status">(In Development)</p>
+            <p>Master missions. Break your rivals. Raise an empire from the ash. Rise from Outcast to Legend across eight blood-soaked chapters.</p>
+            <span class="go">Explore Dark Alliance</span>
+          </div>
+        </a>
         <a class="gcard soon sc" id="syndicate-city" href="syndicate-city.html">
-          <img src="assets/syndicate-city/sky_newyork.webp" alt="" loading="lazy">
+          <img src="assets/card-syndicate-city.webp" alt="" loading="lazy">
           <div class="gbody">
             <p class="meta">Game 03 · Crime-syndicate RPG · Coming soon</p>
             <h3>Syndicate City <span class="soon-tag">(Coming Soon)</span></h3>
@@ -182,7 +189,24 @@ home = head("ThreeLegends Gaming", "ThreeLegends Gaming: three brothers making b
     </div>
   </section>
 
-''' + rewards() + f'''
+  <section class="band" id="about" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="studio-about__intro">
+        <div class="head">
+          <p class="eyebrow">Who we are</p>
+          <h2 id="about-title">Three brothers, one studio</h2>
+          <p class="lead muted">We grew up playing the same games, arguing over the same bosses and trading the same loot. Now we build our own.</p>
+        </div>
+        <img src="assets/studio-brothers.webp" width="1200" height="800" alt="Illustration of the three brothers" loading="lazy">
+      </div>
+      <div class="who">
+        <div><h3>Who we are</h3><p>Three brothers who share one studio and one goal: make games we would play ourselves. We design, write, draw and build everything in-house.</p></div>
+        <div><h3>What we do</h3><p>Online role-playing games that live in your browser. No download and no install (For now). Check in a few times a day, run missions, fight rivals and build something together with your friends.</p></div>
+        <div><h3>How we work</h3><p>Every game gets its own world, its own painted art and its own rules. We put playable builds in front of players early and keep changing them based on what you tell us.</p></div>
+      </div>
+    </div>
+  </section>
+
   <section class="band" aria-labelledby="pillars-title">
     <div class="wrap">
       <div class="head">
@@ -199,7 +223,7 @@ home = head("ThreeLegends Gaming", "ThreeLegends Gaming: three brothers making b
     </div>
   </section>
 </main>
-''' + FOOTER
+''' + FOOTER_HOME
 
 # =================================================================== DUSTBORN
 regions = [
@@ -218,7 +242,7 @@ dust = head("Dustborn · ThreeLegends Gaming", "Dustborn: a post-apocalyptic onl
   <section class="ghero" aria-labelledby="db-title">
     <img class="bg" src="assets/dustborn/hero.webp" alt="" fetchpriority="high">
     <div class="wrap">
-      <p class="eyebrow">Game 02 · A ThreeLegends Gaming game</p>
+      <p class="eyebrow">Game 01 · A ThreeLegends Gaming game</p>
       <h1 id="db-title">Dustborn</h1>
       <p class="tagline">Scavenge by day. Raid by night. Trust nobody.</p>
       <div class="facts"><span>Post-apocalyptic RPG</span><span>Online multiplayer</span><span>Phone &amp; PC browser</span><span>Status: playtest</span></div>
@@ -369,7 +393,7 @@ da = head("Dark Alliance · ThreeLegends Gaming", "Dark Alliance: a dark fantasy
   <section class="ghero" aria-labelledby="da-title">
     <img class="bg" src="assets/dark-alliance/hero.webp" alt="" fetchpriority="high">
     <div class="wrap">
-      <p class="eyebrow">Game 01 · A ThreeLegends Gaming game</p>
+      <p class="eyebrow">Game 02 · A ThreeLegends Gaming game</p>
       <h1 id="da-title">Dark Alliance</h1>
       <p class="tagline">Master missions. Break your rivals. Raise an empire from the ash.</p>
       <div class="facts"><span>Dark fantasy RPG</span><span>Clans, sieges &amp; world bosses</span><span>Phone &amp; PC browser</span><span>Status: in development</span></div>
