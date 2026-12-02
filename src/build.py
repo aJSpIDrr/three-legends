@@ -51,13 +51,12 @@ def header(current):
         return f'<a href="{href}"{cur}{extra}>{label}</a>'
     return f'''<header class="top">
   <div class="wrap">
-    <a class="brand" href="index.html" aria-label="ThreeLegends Gaming home"><img src="assets/three-legends-emblem-sm.webp" width="360" height="257" alt="ThreeLegends Gaming"></a>
+    <a class="brand" href="index.html" aria-label="ThreeLegends Gaming home"><img src="assets/three-legends-emblem-sm.webp" width="256" height="256" alt="ThreeLegends Gaming"></a>
     <nav aria-label="Main">
       {link("index.html", "Home", "home", ' class="hide-sm"')}
       {link("dark-alliance.html", "Dark Alliance", "da")}
       {link("dustborn.html", "Dustborn", "dustborn")}
       <a class="nav-soon" href="syndicate-city.html" title="Syndicate City: sneak peek"{' aria-current="page"' if current == "sc" else ""}>Syndicate City <small>(Coming Soon)</small></a>
-      {link("index.html#contact", "Contact", "contact", ' class="hide-sm"')}
       <a class="discord" href="{DISCORD}" target="_blank" rel="noopener" aria-label="Join our Discord" title="Join our Discord">{DISCORD_SVG}</a>
     </nav>
   </div>
@@ -66,7 +65,7 @@ def header(current):
 
 FOOTER = f'''<footer>
   <div class="wrap">
-    <a href="index.html"><img src="assets/three-legends-emblem-sm.webp" width="360" height="257" alt="ThreeLegends Gaming"></a>
+    <a href="index.html"><img src="assets/three-legends-emblem-sm.webp" width="256" height="256" alt="ThreeLegends Gaming"></a>
     <nav aria-label="Footer">
       <a href="index.html">Home</a>
       <a href="dark-alliance.html">Dark Alliance</a>
@@ -197,24 +196,6 @@ home = head("ThreeLegends Gaming", "ThreeLegends Gaming: three brothers making b
         <li><b>Join a community</b><span>Crews, alliances, chat and bounties. You are never playing alone.</span></li>
         <li><b>Play anywhere</b><span>Runs in the browser on phone and PC. Pick up where you left off.</span></li>
       </ul>
-    </div>
-  </section>
-
-  <section class="band" id="contact" aria-labelledby="contact-title">
-    <div class="wrap split">
-      <div class="stack">
-        <p class="eyebrow">Contact</p>
-        <h2 id="contact-title" style="font-family:var(--f-display);font-size:clamp(2rem,4.4vw,3.2rem)">Come say hello</h2>
-        <p class="lead muted">The fastest way to reach us is our Discord. Ask questions, report bugs, share ideas and hear about new builds first.</p>
-        <div class="btns">{discord_btn()}</div>
-      </div>
-      <form id="contact-form" novalidate>
-        <label for="c-name">Name<input id="c-name" name="name" autocomplete="name"></label>
-        <label for="c-email">Email<input id="c-email" name="email" type="email" autocomplete="email" required></label>
-        <label for="c-msg">Message<textarea id="c-msg" name="message"></textarea></label>
-        <button class="btn" type="submit">Send</button>
-        <p class="note" id="contact-note" role="status"></p>
-      </form>
     </div>
   </section>
 </main>
