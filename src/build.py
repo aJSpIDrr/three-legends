@@ -40,7 +40,7 @@ def head(title, desc, body_class, fonts, extra_css=""):
 {extra_css}<link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta property="og:image" content="assets/three-legends-banner.webp">
+<meta property="og:image" content="https://www.threelegendsgaming.com/assets/og-emblem.png">
 </head>
 <body class="{body_class}">
 '''
