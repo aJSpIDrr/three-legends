@@ -388,3 +388,25 @@ body.sc .cls h3 { font-weight: 800; font-size: 1.55rem; }
 .rw-game p { color: var(--mute); }
 .rw-game .btn { justify-self: start; }
 .rw-steps { margin: 22px 0 18px; padding-left: 1.3em; display: grid; gap: 6px; }
+
+/* ---------- locked games (Dark Alliance, Syndicate City) ---------- */
+.is-off { cursor: default; pointer-events: none; }
+.nav-soon.is-off { opacity: .9; }
+.btn.is-off { opacity: .55; }
+.gcard.is-locked { cursor: default; }
+.gcard.is-locked:hover > img { transform: none; }
+.closed { min-height: 55vh; display: grid; align-content: center; justify-items: center; text-align: center; gap: 14px; }
+.closed h1 { font-family: var(--f-display); font-size: clamp(2.6rem, 7vw, 5rem); margin: 0; }
+.closed-status { font: 600 1.1rem var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--gold, #d4af37); margin: 0; }
+.closed .lead { max-width: 46ch; }
+/* locked entries look like the other menu items, but are plain labels */
+.top nav span.nav-soon {
+  font: 500 .76rem/1 var(--f-mono); letter-spacing: .12em; text-transform: uppercase;
+  color: var(--mute); padding: 10px 10px; border-radius: 4px;
+}
+.top nav span.nav-soon small { font-size: .85em; color: var(--gold); letter-spacing: .06em; }
+@media (max-width: 640px) {
+  .top nav span.nav-soon { padding: 8px 6px; font-size: .68rem; letter-spacing: .06em; display: inline-flex; flex-direction: column; align-items: center; line-height: 1.15; }
+  .top nav span.nav-soon small { font-size: .8em; letter-spacing: .02em; }
+}
+.gal.gear button img { object-fit: contain; padding: 10px 10px 34px; box-sizing: border-box; }
