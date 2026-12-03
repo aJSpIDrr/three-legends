@@ -416,3 +416,5 @@ body.sc .cls h3 { font-weight: 800; font-size: 1.55rem; }
 .tag-new { display: inline-block; margin-left: 10px; padding: 2px 8px; vertical-align: 1px; font: 700 .66rem/1.2 var(--f-mono); letter-spacing: .16em; color: #1d1405; background: linear-gradient(135deg, #f3d27a, #d9a441 55%, #b9822a); border-radius: 3px; }
 .gal.armor button { box-shadow: inset 0 0 0 1px rgba(217,164,65,.28); }
 .gal.three.square button img { aspect-ratio: 1; object-position: center 20%; }
+.gal.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 900px) { .gal.five { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
