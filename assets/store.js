@@ -80,7 +80,7 @@
       (titled && g.title ? `<h3 class="sgroup">${esc(g.title)}</h3>` : '') +
       g.items.map((x) => `
       <article class="sitem${flagship(x) ? ' flagship' : ''}">
-        <div class="sitem-art">${flagship(x) ? `<img src="${esc(FLAGSHIP.art)}" alt="${esc(x.name)}: the Golden-Helmet Warlord portrait in its frame, in front of the Blood Citadel banner" loading="lazy">` : x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy" onerror="this.remove()">` : ''}${x.tag || flagship(x) ? `<span class="stag">${esc(x.tag || FLAGSHIP.tag)}</span>` : ''}</div>
+        <div class="sitem-art">${flagship(x) ? `<img src="${esc(FLAGSHIP.art)}" alt="${esc(x.name)}: the Golden-Helmet Warlord portrait in its frame, in front of the Blood Citadel banner" loading="lazy">` : x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy" onerror="this.remove()">` : ''}${flagship(x) ? `<span class="stags"><span class="stag stag-gold">${esc(FLAGSHIP.tag)}</span>${x.tag ? `<span class="stag">${esc(x.tag)}</span>` : ''}</span>` : x.tag ? `<span class="stag">${esc(x.tag)}</span>` : ''}</div>
         <div class="sitem-body">
           <h3>${flagship(x) ? `<img class="semblem" src="${FLAGSHIP.emblem}" alt="" width="40" height="40">` : ''}${esc(x.name)}</h3>
           ${x.what ? `<p class="swhat">${esc(x.what)}</p>` : ''}
