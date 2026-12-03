@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T02:56:57.223Z",
+  "updated": "2026-12-03T19:46:47.000Z",
   "games": {
     "dustborn": {
       "game": "dustborn",
@@ -65,7 +65,7 @@
         {
           "id": "arsenal",
           "name": "Arsenal Cache",
-          "about": "10 of the best Rare gun and 10 of the best Rare ride you can use at your level. Rare gear is kept when you Prestige.",
+          "about": "10 of the best Rare gun, 10 of the best Rare ride and 10 of the best Rare armor you can use at your level. Rare gear is kept when you Prestige.",
           "oncePerCrew": false,
           "price": 14.99,
           "img": "crate_ember"
@@ -73,13 +73,13 @@
         {
           "id": "citadel",
           "name": "Blood Citadel Bundle",
-          "about": "The Golden-Helmet Warlord portrait and the Blood Citadel banner, plus 10 billion caps and 4,000 scrip (double what it gave before). One per crew.",
+          "about": "The Golden-Helmet Warlord portrait, the Blood Citadel banner, the Sunforged Skull border and the Blood Sovereign title, plus 10 trillion caps and 4,000 scrip. One per crew.",
           "oncePerCrew": true,
           "price": 84.99,
           "img": "avatar_warlord"
         }
       ],
-      "fetched": "2026-12-03T02:56:24.772Z"
+      "fetched": "2026-12-03T19:46:47.000Z"
     },
     "dark-alliance": {
       "game": "dark-alliance",
@@ -129,7 +129,7 @@
           "name": "Hoard of Shards",
           "kind": "shards",
           "price": 51.99,
-          "text": "A dragon’s hoard of soul shards for the boldest lords.",
+          "text": "A dragon\u2019s hoard of soul shards for the boldest lords.",
           "tag": "Best value",
           "art": "ixa",
           "shards": 280,
