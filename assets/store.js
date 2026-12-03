@@ -58,10 +58,14 @@
       const list = Array.isArray(c[k]) ? c[k].filter((x) => x && typeof x === 'object' && x.name && x.price > 0) : [];
       if (!list.length) continue;
       const g = G.groups[k] || { title: nice(k), item: (p) => ({ what: '', text: p.about || p.text || p.blurb || '', tag: p.tag || null }) };
-      out.push({ title: g.title, items: list.map((p) => ({ name: p.name, price: p.price, img: (p.img || p.art) ? G.img(p.img || p.art) : null, ...g.item(p) })) });
+      out.push({ title: g.title, items: list.map((p) => ({ id: p.id, name: p.name, price: p.price, img: (p.img || p.art) ? G.img(p.img || p.art) : null, ...g.item(p) })) });
     }
     return out;
   }
+
+  // The most expensive bundle is shown the way the game shows it: framed portrait over the banner.
+  const FLAGSHIP = game === 'dustborn' ? { id: 'citadel', art: 'assets/dustborn/citadel_bundle.webp', emblem: 'assets/dustborn/citadel_emblem.webp', tag: 'Legendary bundle' } : null;
+  const flagship = (x) => !!FLAGSHIP && x.id === FLAGSHIP.id;
 
   let shown = '';
   function draw(c, live) {
@@ -75,10 +79,10 @@
     box.querySelector('.store-grid').innerHTML = groups.map((g) =>
       (titled && g.title ? `<h3 class="sgroup">${esc(g.title)}</h3>` : '') +
       g.items.map((x) => `
-      <article class="sitem">
-        <div class="sitem-art">${x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy" onerror="this.remove()">` : ''}${x.tag ? `<span class="stag">${esc(x.tag)}</span>` : ''}</div>
+      <article class="sitem${flagship(x) ? ' flagship' : ''}">
+        <div class="sitem-art">${flagship(x) ? `<img src="${esc(FLAGSHIP.art)}" alt="${esc(x.name)}: the Golden-Helmet Warlord portrait in its frame, in front of the Blood Citadel banner" loading="lazy">` : x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy" onerror="this.remove()">` : ''}${x.tag || flagship(x) ? `<span class="stag">${esc(x.tag || FLAGSHIP.tag)}</span>` : ''}</div>
         <div class="sitem-body">
-          <h3>${esc(x.name)}</h3>
+          <h3>${flagship(x) ? `<img class="semblem" src="${FLAGSHIP.emblem}" alt="" width="40" height="40">` : ''}${esc(x.name)}</h3>
           ${x.what ? `<p class="swhat">${esc(x.what)}</p>` : ''}
           ${x.text ? `<p class="stext">${esc(x.text)}</p>` : ''}
           <div class="sbuy">

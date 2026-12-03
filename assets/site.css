@@ -418,3 +418,17 @@ body.sc .cls h3 { font-weight: 800; font-size: 1.55rem; }
 .gal.three.square button img { aspect-ratio: 1; object-position: center 20%; }
 .gal.five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 @media (max-width: 900px) { .gal.five { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- Flagship store bundle (Blood Citadel), laid out like the in-game reward ---------- */
+.sitem.flagship { grid-column: 1 / -1; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); grid-template-rows: auto;
+  border: 1px solid rgba(217,164,65,.7); box-shadow: 0 0 0 1px rgba(217,164,65,.18), 0 12px 48px rgba(200,40,20,.28);
+  background: radial-gradient(120% 140% at 100% 0%, rgba(150,30,20,.28), transparent 60%), var(--ink-2); }
+.sitem.flagship .sitem-art { aspect-ratio: 12 / 5; background: #120807; }
+.sitem.flagship .sitem-art img { object-fit: cover; padding: 0; }
+.sitem.flagship .stag { background: linear-gradient(135deg, #f3d27a, #d9a441 55%, #b9822a); color: #1d1405; box-shadow: 0 2px 10px rgba(217,164,65,.45); }
+.sitem.flagship .sitem-body { align-content: center; padding: 22px 26px; gap: 10px; }
+.sitem.flagship h3 { display: flex; align-items: center; gap: 12px; font-size: clamp(1.8rem, 3.2vw, 2.4rem); color: #f3d27a; }
+.sitem.flagship h3 .semblem { width: 40px; height: 40px; object-fit: contain; filter: drop-shadow(0 2px 6px rgba(0,0,0,.6)); }
+.sitem.flagship .stext { font-size: 1.02rem; color: #d9cfc0; }
+.sitem.flagship .sprice { font-size: 1.8rem; color: #f3d27a; }
+@media (max-width: 760px) { .sitem.flagship { grid-template-columns: minmax(0, 1fr); } }
