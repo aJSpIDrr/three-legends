@@ -166,7 +166,7 @@ home = head("ThreeLegends Gaming", "ThreeLegends Gaming: three brothers making b
           <div class="gbody">
             <p class="meta">Game 01 · Post-apocalyptic RPG · Playtest</p>
             <h3>Dustborn</h3>
-            <p>Scavenge by day. Raid by night. Trust nobody. Lead a crew across fourteen regions of wasteland, from the Outskirts to the Citadel of Ash.</p>
+            <p>Scavenge by day. Raid by night. Trust nobody. Lead a crew across twenty-four regions of wasteland, from the Outskirts to the Dust Throne.</p>
             <span class="go">Explore Dustborn</span>
           </div>
         </a>
@@ -236,7 +236,19 @@ regions = [
     (85, "Storm Coast", "The Drowned Admiral", "admiral"), (100, "Iron Necropolis", "The Gravewarden", "gravewarden"),
     (120, "Rad Jungle", "Mother Bloom", "bloom"), (140, "The Sky Wrecks", "Cinderwing", "cinderwing"),
     (160, "Black Glass Desert", "The Mirage", "mirage"), (180, "Citadel of Ash", "The Ash Emperor", "emperor"),
+    (200, "The Scorched Plains", "The Cinder Khan", "khan"), (230, "The Rust Sea", "Leviathan Mk IV", "leviathan"),
+    (260, "Hollow Peaks", "The Avalanche Queen", "avalanche"), (290, "Neon Graveyard", "Overseer Prime", "overseer"),
+    (320, "The Acid Marsh", "The Bog Mother", "bogmother"), (350, "Crater City", "Mayor Rotgut", "rotgut"),
+    (380, "The Frozen Reactor", "The Coldfire Engine", "coldfire"), (410, "The Bone Cathedral", "The Pale Bishop", "bishop"),
+    (440, "The Storm Spire", "Thunderhead", "thunderhead"), (470, "The Dust Throne", "The Dustborn King", "dustking"),
 ]
+wboss = [
+    ('colossus', 'The Scrap Colossus', 'A walking mountain of welded wrecks.', 'Colossus Gear', 'Colossus Fist', 'Weapon', 'ATK 900 · DEF 420'),
+    ('wyrm', 'The Ash Wyrm', 'It swims through the dunes like water.', 'Wyrm Scale', 'Wyrmscale Armor', 'Armor', 'ATK 180 · DEF 950'),
+    ('grimtooth', 'Warlord Grimtooth', 'A thousand raiders follow his war drums.', 'Grimtooth Banner', 'Grimtooth War-Wagon', 'Ride', 'ATK 700 · DEF 690'),
+    ('hive', 'The Rad Hive Queen', 'Her swarm blots out the sun.', 'Hive Crystal', 'Hive Stinger', 'Weapon', 'ATK 1050 · DEF 300'),
+]
+wboss_html = "".join(f'''<article class="wb"><img class="wb-art" src="assets/dustborn/wb_{k}.webp" alt="{n}" loading="lazy"><div class="wb-body"><h3>{n}</h3><p>{d}</p><div class="wb-drop"><img src="assets/dustborn/wbitem_{k}.webp" alt="{item}" loading="lazy"><span><small>Build it from 5 {part}</small><b>{item}</b><em>{kind} · {stats}</em></span></div></div></article>''' for k, n, d, part, item, kind, stats in wboss)
 route_db = "".join(f'<li><span class="lv">Lv<b>{lv}</b></span><img src="assets/dustborn/boss_{k}.webp" alt="{b}" loading="lazy"><span class="nm">{n}<small>Boss: {b}</small></span></li>' for lv, n, b, k in regions)
 
 dust = head("Dustborn · ThreeLegends Gaming", "Dustborn: a post-apocalyptic online RPG by ThreeLegends Gaming. Scavenge by day. Raid by night. Trust nobody.", "dustborn", ["studio", "dustborn"]) + header("dustborn") + f'''
@@ -258,7 +270,7 @@ dust = head("Dustborn · ThreeLegends Gaming", "Dustborn: a post-apocalyptic onl
       <div class="stack">
         <p class="eyebrow">The game</p>
         <h2 id="db-about" style="font-family:var(--f-display);font-weight:400;font-size:clamp(2rem,4.4vw,3.2rem)">The old world is buried. You were born on top of it.</h2>
-        <p class="lead">Dustborn is an online RPG set in a burned-out wasteland. You lead a crew of scavengers, take jobs for caps and salvage, and fight your way through fourteen regions, each one guarded by a boss.</p>
+        <p class="lead">Dustborn is an online RPG set in a burned-out wasteland. You lead a crew of scavengers, take jobs for caps and salvage, and fight your way through twenty-four regions, each one guarded by a boss.</p>
         <p class="muted">Other players are out there too. Raid their camps for caps, put a price on their heads, or team up to bring down the roaming hordes. Build outposts that earn while you sleep, and turn salvage into guns and war rigs at the Workbench.</p>
       </div>
       <button type="button" class="phone" style="border-radius:18px;cursor:zoom-in" data-full="assets/dustborn/scene_rust_sunset.webp" data-cap="Rust sunset over the wasteland"><img src="assets/dustborn/scene_rust_sunset.webp" alt="A rusted wasteland at sunset" style="aspect-ratio:2/1;object-fit:cover"></button>
@@ -301,14 +313,22 @@ dust = head("Dustborn · ThreeLegends Gaming", "Dustborn: a post-apocalyptic onl
         {shot("assets/shots/db_bazaar.webp", "The Bazaar", "Rare gear for scrip and grit.")}
         {shot("assets/shots/db_wanted.webp", "Wanted wall", "Put a price on a rival crew.")}
         {shot("assets/shots/db_workshop.webp", "Workshop", "Guns, blades and rides from the Trader and the Workbench.")}
+        {shot("assets/shots/db_worldboss.webp", "World boss", "Every crew fights the same giant boss for five days.")}
         {shot("assets/shots/db_crew.webp", "Crew profile", "Your stats, titles, banner and history.")}
       </div>
     </div>
   </section>
 
+  <section class="band" id="world-boss" aria-labelledby="db-wb">
+    <div class="wrap">
+      <div class="head"><p class="eyebrow">Every Monday</p><h2 id="db-wb">World boss</h2><p class="muted">A giant boss arrives every Monday and stays for five days. Every crew in the wasteland fights the same boss, and each hit costs 1 ammo. When it is over, the top five crews by damage win boss parts, scrip and a trophy, and first place gets two parts. Collect five parts and build the boss's rare item at the Workshop. The four bosses take turns, one each week.</p></div>
+      <div class="wb-grid">{wboss_html}</div>
+    </div>
+  </section>
+
   <section class="band" aria-labelledby="db-route">
     <div class="wrap">
-      <div class="head"><p class="eyebrow">The road ahead</p><h2 id="db-route">Fourteen regions, fourteen bosses</h2><p class="muted">Each region unlocks at a level and ends with a boss who guards Workbench blueprints.</p></div>
+      <div class="head"><p class="eyebrow">The road ahead</p><h2 id="db-route">Twenty-four regions, twenty-four bosses</h2><p class="muted">Each region unlocks at a level and ends with a boss who guards Workbench blueprints.</p></div>
       <ol class="route">{route_db}</ol>
     </div>
   </section>
@@ -349,8 +369,8 @@ dust = head("Dustborn · ThreeLegends Gaming", "Dustborn: a post-apocalyptic onl
       <div class="stack"><h3 class="eyebrow">Roaming hordes</h3>
         <div class="gal square">
           {gal_item("assets/dustborn/horde_ash_legion.webp", "The Ash Legion")}
-          {gal_item("assets/dustborn/horde_rail_wraiths.webp", "Rail Wraiths")}
-          {gal_item("assets/dustborn/horde_mutant_horde.webp", "Mutant Horde")}
+          {gal_item("assets/dustborn/horde_rail_wraiths.webp", "The Rail Wraiths")}
+          {gal_item("assets/dustborn/horde_unmade.webp", "The Unmade")}
           {gal_item("assets/dustborn/horde_stormbrood.webp", "Stormbrood")}
         </div>
       </div>

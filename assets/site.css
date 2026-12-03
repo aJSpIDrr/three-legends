@@ -410,3 +410,17 @@ body.sc .cls h3 { font-weight: 800; font-size: 1.55rem; }
   .top nav span.nav-soon small { font-size: .8em; letter-spacing: .02em; }
 }
 .gal.gear button img { object-fit: contain; padding: 10px 10px 34px; box-sizing: border-box; }
+
+/* ---------- world boss (Dustborn page) ---------- */
+.wb-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.wb { border: 1px solid var(--line); background: var(--ink-2); border-radius: 10px; overflow: hidden; display: grid; }
+.wb-art { width: 100%; aspect-ratio: 3 / 1; object-fit: cover; display: block; }
+.wb-body { padding: 18px 20px 20px; display: grid; gap: 8px; }
+.wb-body h3 { margin: 0; font-size: 1.7rem; line-height: 1; }
+.wb-body p { margin: 0; color: var(--mute); }
+.wb-drop { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 14px; align-items: center; margin-top: 8px; padding-top: 12px; border-top: 1px dashed var(--line); }
+.wb-drop img { width: 100%; height: 64px; object-fit: contain; }
+.wb-drop small { display: block; color: var(--mute); font-size: .85rem; }
+.wb-drop b { display: block; font-size: 1.05rem; }
+.wb-drop em { font-style: normal; color: var(--accent); font-size: .9rem; }
+@media (max-width: 760px) { .wb-grid { grid-template-columns: minmax(0, 1fr); } }
