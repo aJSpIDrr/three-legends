@@ -434,3 +434,28 @@ body.sc .cls h3 { font-weight: 800; font-size: 1.55rem; }
 .sitem.flagship .stext { font-size: 1.02rem; color: #d9cfc0; }
 .sitem.flagship .sprice { font-size: 1.8rem; color: #f3d27a; }
 @media (max-width: 760px) { .sitem.flagship { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---------- Store rows (match the in-game Get scrip screen) ---------- */
+.sitem.row { grid-column: 1 / -1; display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; grid-template-rows: auto; align-items: center; gap: 16px; padding: 14px 18px;
+  background: linear-gradient(180deg, #241a13, #1b140f); border: 1px solid #3a2b20; border-radius: 14px; }
+.srow-img { width: 72px; height: 72px; object-fit: contain; }
+.srow-main { display: grid; gap: 3px; min-width: 0; }
+.srow-name { font: 700 1.05rem/1.2 var(--f-body); color: var(--bone); }
+.srow-text { color: var(--mute); font-size: .92rem; line-height: 1.4; }
+.srow-got { color: #4fd1b5; font-size: .9rem; }
+.pill { display: inline-block; margin-left: 8px; padding: 2px 10px; border-radius: 999px; background: #3a2d22; color: #cdbba3; font: 600 .72rem/1.5 var(--f-body); vertical-align: 2px; }
+.srow-buy { display: grid; justify-items: end; }
+.btn.ppbtn { background: #ffc43a; color: #14264f; border-color: #ffc43a; font: 800 .95rem/1 var(--f-body); letter-spacing: .02em; min-height: 40px; padding: 10px 18px; border-radius: 12px; white-space: nowrap; }
+.btn.ppbtn:hover { box-shadow: 0 8px 24px rgba(255,196,58,.35); }
+.sitem.row .ssoon { white-space: nowrap; }
+.sitem.row.flagship { grid-template-columns: minmax(0, 1fr); gap: 0; padding: 12px; border-color: rgba(217,164,65,.7); }
+.sitem.row.flagship .sitem-art { aspect-ratio: 12 / 5; border-radius: 10px; }
+.sitem.row.flagship .srow-body { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px; padding: 14px 6px 4px; }
+.sitem.row.flagship .srow-name { font-size: 1.15rem; color: #f3d27a; }
+@media (max-width: 640px) {
+  .sitem.row { grid-template-columns: 56px minmax(0, 1fr); }
+  .srow-img { width: 56px; height: 56px; }
+  .srow-buy { grid-column: 1 / -1; justify-items: stretch; }
+  .sitem.row.flagship .srow-body { grid-template-columns: minmax(0, 1fr); }
+  .sitem.row.flagship .srow-buy { justify-items: stretch; }
+}

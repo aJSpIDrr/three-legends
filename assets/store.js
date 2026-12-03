@@ -12,6 +12,13 @@
       live: 'https://dustborn-server.onrender.com/api/shop/catalog',
       buy: 'https://dustborn.threelegendsgaming.com/#/bazaar',
       where: 'In the game: Bazaar → Get scrip.',
+      gets: {
+        starter: '✦ 45 scrip · +3 crew · full refill',
+        supply: '10,000,000 caps for every level you have · full refill',
+        squad: '+20 Paid Crew (kept on Prestige)',
+        arsenal: '10× best Rare gun · 10× best Rare ride · 10× best Rare armor (kept on Prestige)',
+        citadel: 'portrait · banner · Sunforged Skull border · Blood Sovereign title · ✦ 4,000 scrip · 10T caps',
+      },
       bonus: 'Your first purchase is doubled, scrip packs and supply deals alike.',
       img: (id) => `https://dustborn.threelegendsgaming.com/assets/${id}.webp`,
       groups: {
@@ -58,7 +65,7 @@
       const list = Array.isArray(c[k]) ? c[k].filter((x) => x && typeof x === 'object' && x.name && x.price > 0) : [];
       if (!list.length) continue;
       const g = G.groups[k] || { title: nice(k), item: (p) => ({ what: '', text: p.about || p.text || p.blurb || '', tag: p.tag || null }) };
-      out.push({ title: g.title, items: list.map((p) => ({ id: p.id, name: p.name, price: p.price, img: (p.img || p.art) ? G.img(p.img || p.art) : null, ...g.item(p) })) });
+      out.push({ title: g.title, key: k, items: list.map((p) => ({ row: k === 'deals', gets: (G.gets || {})[p.id] || '', id: p.id, name: p.name, price: p.price, img: (p.img || p.art) ? G.img(p.img || p.art) : null, ...g.item(p) })) });
     }
     return out;
   }
@@ -78,11 +85,31 @@
     const titled = groups.length > 1;
     box.querySelector('.store-grid').innerHTML = groups.map((g) =>
       (titled && g.title ? `<h3 class="sgroup">${esc(g.title)}</h3>` : '') +
-      g.items.map((x) => `
-      <article class="sitem${flagship(x) ? ' flagship' : ''}">
-        <div class="sitem-art">${flagship(x) ? `<img src="${esc(FLAGSHIP.art)}" alt="${esc(x.name)}: the Golden-Helmet Warlord portrait in its frame, in front of the Blood Citadel banner" loading="lazy">` : x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy" onerror="this.remove()">` : ''}${flagship(x) ? `<span class="stags"><span class="stag stag-gold">${esc(FLAGSHIP.tag)}</span>${x.tag ? `<span class="stag">${esc(x.tag)}</span>` : ''}</span>` : x.tag ? `<span class="stag">${esc(x.tag)}</span>` : ''}</div>
+      g.items.map((x) => {
+        const buy = open ? `<a class="btn ppbtn" href="${G.buy}" target="_blank" rel="noopener">Buy ${esc(money(x.price, c.currency))}</a>` : `<span class="ssoon">Coming soon · ${esc(money(x.price, c.currency))}</span>`;
+        if (flagship(x)) return `
+      <article class="sitem row flagship">
+        <div class="sitem-art"><img src="${esc(FLAGSHIP.art)}" alt="${esc(x.name)}: the Golden-Helmet Warlord portrait in its frame, the Sunforged Skull and the Blood Citadel banner" loading="lazy"><span class="stags"><span class="stag stag-gold">${esc(FLAGSHIP.tag)}</span></span></div>
+        <div class="srow-body"><div class="srow-main">
+          <b class="srow-name">${esc(x.name)}${x.tag ? ` <span class="pill">${esc(x.tag)}</span>` : ''}</b>
+          ${x.text ? `<small class="srow-text">${esc(x.text)}</small>` : ''}
+          ${x.gets ? `<small class="srow-got">You get: ${esc(x.gets)}</small>` : ''}</div>
+          <div class="srow-buy">${buy}</div></div>
+      </article>`;
+        if (x.row) return `
+      <article class="sitem row">
+        ${x.img ? `<img class="srow-img" src="${esc(x.img)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : '<span class="srow-img"></span>'}
+        <div class="srow-main">
+          <b class="srow-name">${esc(x.name)}${x.tag ? ` <span class="pill">${esc(x.tag)}</span>` : ''}</b>
+          ${x.text ? `<small class="srow-text">${esc(x.text)}</small>` : ''}
+          ${x.gets ? `<small class="srow-got">You get: ${esc(x.gets)}</small>` : ''}</div>
+        <div class="srow-buy">${buy}</div>
+      </article>`;
+        return `
+      <article class="sitem">
+        <div class="sitem-art">${x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy" onerror="this.remove()">` : ''}${x.tag ? `<span class="stag">${esc(x.tag)}</span>` : ''}</div>
         <div class="sitem-body">
-          <h3>${flagship(x) ? `<img class="semblem" src="${FLAGSHIP.emblem}" alt="" width="40" height="40">` : ''}${esc(x.name)}</h3>
+          <h3>${esc(x.name)}</h3>
           ${x.what ? `<p class="swhat">${esc(x.what)}</p>` : ''}
           ${x.text ? `<p class="stext">${esc(x.text)}</p>` : ''}
           <div class="sbuy">
@@ -90,9 +117,9 @@
             ${open ? `<a class="btn" href="${G.buy}" target="_blank" rel="noopener">Buy in game</a>` : '<span class="ssoon">Coming soon</span>'}
           </div>
         </div>
-      </article>`).join('')).join('');
+      </article>`; }).join('')).join('');
     box.querySelector('.store-note').textContent =
-      `${c.firstPurchaseDouble ? G.bonus + ' ' : ''}Prices in ${c.currency}. ${G.where} You sign in to the game to buy, and payment is handled securely by Paystack.`;
+      `${c.firstPurchaseDouble ? G.bonus + ' ' : ''}Prices in ${c.currency}. ${G.where} You sign in to the game to buy, and payment is handled securely by ${c.paypal ? 'PayPal' : 'Paystack'}.`;
     mark(live);
   }
   function mark(live) {

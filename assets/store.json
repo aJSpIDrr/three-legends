@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T09:04:12.320Z",
+  "updated": "2026-12-03T19:46:47.000Z",
   "games": {
     "dustborn": {
       "game": "dustborn",
@@ -73,13 +73,13 @@
         {
           "id": "citadel",
           "name": "Blood Citadel Bundle",
-          "about": "The Golden-Helmet Warlord portrait, the Blood Citadel banner, the Sunforged Skull border and the Blood Sovereign title, plus 10 billion caps and 4,000 scrip (double what it gave before). One per crew.",
+          "about": "The Golden-Helmet Warlord portrait, the Blood Citadel banner, the Sunforged Skull border and the Blood Sovereign title, plus 10 trillion caps and 4,000 scrip. One per crew.",
           "oncePerCrew": true,
           "price": 84.99,
           "img": "avatar_warlord"
         }
       ],
-      "fetched": "2026-12-03T09:03:38.606Z"
+      "fetched": "2026-12-03T19:46:47.000Z"
     },
     "dark-alliance": {
       "game": "dark-alliance",
@@ -129,7 +129,7 @@
           "name": "Hoard of Shards",
           "kind": "shards",
           "price": 51.99,
-          "text": "A dragon’s hoard of soul shards for the boldest lords.",
+          "text": "A dragon\u2019s hoard of soul shards for the boldest lords.",
           "tag": "Best value",
           "art": "ixa",
           "shards": 280,
