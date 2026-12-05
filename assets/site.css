@@ -479,3 +479,6 @@ body.sc .cls h3 { font-weight: 800; font-size: 1.55rem; }
   .sitem.row.flagship .srow-body { grid-template-columns: minmax(0, 1fr); }
   .sitem.row.flagship .srow-buy { justify-items: stretch; }
 }
+
+/* Store: pack cards use the game's wide PayPal button */
+.sitem:not(.row) .sbuy .btn.ppbtn { width: 100%; text-align: center; justify-content: center; min-height: 46px; }

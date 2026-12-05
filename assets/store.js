@@ -17,15 +17,14 @@
         supply: '10,000,000 caps for every level you have · full refill',
         squad: '+20 Paid Crew (kept on Prestige)',
         arsenal: '10× best Rare gun · 10× best Rare ride · 10× best Rare armor (kept on Prestige)',
-        citadel: 'portrait · banner · Sunforged Skull border · Blood Sovereign title · ✦ 4,000 scrip · 10T caps',
+        citadel: 'portrait · banner · ✦ 4,000 scrip · 10T caps',
       },
       bonus: 'Your first purchase is doubled, scrip packs and supply deals alike.',
       img: (id) => `https://dustborn.threelegendsgaming.com/assets/${id}.webp`,
       groups: {
         packs: { title: 'Scrip packs', item: (p) => ({
-          what: p.scrip ? `${p.scrip} scrip` : '',
-          text: p.about || 'Scrip is the rare currency for rare gear, boosts and services.',
-          tag: p.tag || (p.id === 'war_chest' ? 'Best value' : p.id === 'satchel' ? 'Popular' : null) }) },
+          what: p.scrip ? `✦ ${p.scrip} scrip` : '',
+          text: p.about || '', tag: p.tag || null }) },
         deals: { title: 'Supply deals', item: (p) => ({
           what: 'Supply deal',
           text: p.about || '', tag: p.tag || (p.oncePerCrew ? 'One per crew' : null) }) },
@@ -71,7 +70,7 @@
   }
 
   // The most expensive bundle is shown the way the game shows it: framed portrait over the banner.
-  const FLAGSHIP = game === 'dustborn' ? { id: 'citadel', art: 'assets/dustborn/citadel_bundle.webp', emblem: 'assets/dustborn/citadel_emblem.webp', tag: 'Legendary bundle' } : null;
+  const FLAGSHIP = game === 'dustborn' ? { id: 'citadel', art: 'assets/dustborn/citadel_bundle.webp', emblem: 'assets/dustborn/citadel_emblem.webp', tag: null } : null;
   const flagship = (x) => !!FLAGSHIP && x.id === FLAGSHIP.id;
 
   let shown = '';
@@ -86,10 +85,10 @@
     box.querySelector('.store-grid').innerHTML = groups.map((g) =>
       (titled && g.title ? `<h3 class="sgroup">${esc(g.title)}</h3>` : '') +
       g.items.map((x) => {
-        const buy = open ? `<a class="btn ppbtn" href="${G.buy}" target="_blank" rel="noopener">Buy ${esc(money(x.price, c.currency))}</a>` : `<span class="ssoon">Coming soon · ${esc(money(x.price, c.currency))}</span>`;
+        const buy = open ? `<a class="btn ppbtn" href="${G.buy}" target="_blank" rel="noopener">PayPal ${esc(money(x.price, c.currency))}</a>` : `<span class="ssoon">Coming soon · ${esc(money(x.price, c.currency))}</span>`;
         if (flagship(x)) return `
       <article class="sitem row flagship">
-        <div class="sitem-art"><img src="${esc(FLAGSHIP.art)}" alt="${esc(x.name)}: the Golden-Helmet Warlord portrait in its frame, the Sunforged Skull and the Blood Citadel banner" loading="lazy"><span class="stags"><span class="stag stag-gold">${esc(FLAGSHIP.tag)}</span></span></div>
+        <div class="sitem-art"><img src="${esc(FLAGSHIP.art)}" alt="${esc(x.name)}: the Golden-Helmet Warlord portrait in its frame, the Sunforged Skull and the Blood Citadel banner" loading="lazy"></div>
         <div class="srow-body"><div class="srow-main">
           <b class="srow-name">${esc(x.name)}${x.tag ? ` <span class="pill">${esc(x.tag)}</span>` : ''}</b>
           ${x.text ? `<small class="srow-text">${esc(x.text)}</small>` : ''}
@@ -112,14 +111,11 @@
           <h3>${esc(x.name)}</h3>
           ${x.what ? `<p class="swhat">${esc(x.what)}</p>` : ''}
           ${x.text ? `<p class="stext">${esc(x.text)}</p>` : ''}
-          <div class="sbuy">
-            <span class="sprice">${esc(money(x.price, c.currency))}</span>
-            ${open ? `<a class="btn" href="${G.buy}" target="_blank" rel="noopener">Buy in game</a>` : '<span class="ssoon">Coming soon</span>'}
-          </div>
+          <div class="sbuy">${open ? `<a class="btn ppbtn" href="${G.buy}" target="_blank" rel="noopener">PayPal ${esc(money(x.price, c.currency))}</a>` : `<span class="ssoon">Coming soon · ${esc(money(x.price, c.currency))}</span>`}</div>
         </div>
       </article>`; }).join('')).join('');
     box.querySelector('.store-note').textContent =
-      `${c.firstPurchaseDouble ? G.bonus + ' ' : ''}Prices in ${c.currency}. ${G.where} You sign in to the game to buy, and payment is handled securely by ${c.paypal ? 'PayPal' : 'Paystack'}.`;
+      game === 'dustborn' && c.paypal ? 'Pay securely with PayPal. Scrip arrives a few seconds after paying.' : `${c.firstPurchaseDouble ? G.bonus + ' ' : ''}Prices in ${c.currency}. ${G.where} You sign in to the game to buy, and payment is handled securely by ${c.paypal ? 'PayPal' : 'Paystack'}.`;
     mark(live);
   }
   function mark(live) {
