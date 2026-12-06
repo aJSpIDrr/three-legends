@@ -13,17 +13,17 @@
       buy: 'https://dustborn.threelegendsgaming.com/#/bazaar',
       where: 'In the game: Bazaar → Get scrip.',
       gets: {
-        starter: '✦ 45 scrip · +3 crew · full refill',
+        starter: '✦ 500 scrip · +20 crew · 10 refills each of health, energy and ammo',
         supply: '10,000,000 caps for every level you have · full refill',
         squad: '+20 Paid Crew (kept on Prestige)',
         arsenal: '10× best Rare gun · 10× best Rare ride · 10× best Rare armor (kept on Prestige)',
-        citadel: 'portrait · banner · ✦ 4,000 scrip · 10T caps',
+        citadel: 'portrait · banner · border · title · ✦ 8,000 scrip · 10T caps',
       },
       bonus: 'Your first purchase is doubled, scrip packs and supply deals alike.',
-      img: (id) => `https://dustborn.threelegendsgaming.com/assets/${id}.webp`,
+      img: (id) => `assets/dustborn/${id}.webp`,
       groups: {
         packs: { title: 'Scrip packs', item: (p) => ({
-          what: p.scrip ? `✦ ${p.scrip} scrip` : '',
+          what: p.scrip ? `✦ ${Number(p.scrip).toLocaleString('en-US')} scrip` : '',
           text: p.about || '', tag: p.tag || null }) },
         deals: { title: 'Supply deals', item: (p) => ({
           what: 'Supply deal',

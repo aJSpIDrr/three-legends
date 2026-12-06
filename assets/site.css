@@ -482,3 +482,22 @@ body.sc .cls h3 { font-weight: 800; font-size: 1.55rem; }
 
 /* Store: pack cards use the game's wide PayPal button */
 .sitem:not(.row) .sbuy .btn.ppbtn { width: 100%; text-align: center; justify-content: center; min-height: 46px; }
+
+/* ---------- Support Dustborn (Gold / Platinum / Diamond) ---------- */
+.tiers { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 16px; margin-bottom: 22px; }
+.tier { background: var(--ink-2); border: 1px solid var(--tier); border-radius: 14px; padding: 12px; display: grid; gap: 10px; align-content: start; box-shadow: 0 0 22px -12px var(--tier); }
+.tier-banner { position: relative; border-radius: 10px; overflow: hidden; background: #120807; }
+.tier-banner > img:first-child { display: block; width: 100%; height: auto; }
+.tier-badge { position: absolute; left: 50%; top: 50%; width: 38%; transform: translate(-50%, -50%); filter: drop-shadow(0 4px 10px rgba(0,0,0,.7)); }
+.tier h3 { font-family: var(--f-display); font-size: 1.7rem; font-weight: 400; color: var(--tier); text-align: center; }
+.tier-price { text-align: center; font: 800 1.6rem/1 var(--f-body); color: var(--bone); }
+.tier-price small { font-size: .8rem; font-weight: 500; color: var(--mute); }
+.tier-unlocks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.tier-unlocks figure { margin: 0; text-align: center; font-size: .82rem; color: var(--mute); }
+.tier-unlocks img { width: 100%; height: auto; border-radius: 10px; margin-bottom: 4px; }
+.tier-unlocks b { color: var(--bone); }
+.tier-rows { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.tier-rows li { display: grid; grid-template-columns: 1fr auto auto; gap: 12px; padding: 7px 10px; border-radius: 8px; background: var(--ink-3); font-size: .9rem; }
+.tier-rows b { color: var(--bone); }
+.tier-rows em { color: #4fd1b5; font-style: normal; min-width: 7.5em; text-align: right; }
+.support .btns { margin-top: 20px; }
