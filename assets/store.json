@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-03T19:46:47.000Z",
+  "updated": "2026-12-06T13:28:20.161Z",
   "games": {
     "dustborn": {
       "game": "dustborn",
@@ -11,28 +11,28 @@
         {
           "id": "pouch",
           "name": "Pouch",
-          "scrip": 14,
+          "scrip": 150,
           "price": 1.99,
           "img": "crate_steel"
         },
         {
           "id": "satchel",
           "name": "Satchel",
-          "scrip": 83,
+          "scrip": 889,
           "price": 9.99,
           "img": "crate_blue"
         },
         {
           "id": "crate",
           "name": "Crate",
-          "scrip": 177,
+          "scrip": 1896,
           "price": 19.99,
           "img": "crate_red"
         },
         {
           "id": "war_chest",
           "name": "War Chest",
-          "scrip": 383,
+          "scrip": 4104,
           "price": 39.99,
           "img": "crate_treasure"
         }
@@ -41,7 +41,7 @@
         {
           "id": "starter",
           "name": "Starter Kit",
-          "about": "One per crew. 45 scrip, 3 extra crew members and a full refill.",
+          "about": "One per crew. 500 scrip, 20 extra crew members and 10 refills each of health, energy and ammo.",
           "oncePerCrew": true,
           "price": 2.99,
           "img": "kit_backpack"
@@ -73,13 +73,13 @@
         {
           "id": "citadel",
           "name": "Blood Citadel Bundle",
-          "about": "The Golden-Helmet Warlord portrait, the Blood Citadel banner, the Sunforged Skull border and the Blood Sovereign title, plus 10 trillion caps and 4,000 scrip. One per crew.",
+          "about": "The Golden-Helmet Warlord portrait, the Blood Citadel banner, the Sunforged Skull border and the Blood Sovereign title, plus 10 trillion caps and 8,000 scrip. One per crew.",
           "oncePerCrew": true,
           "price": 84.99,
           "img": "avatar_warlord"
         }
       ],
-      "fetched": "2026-12-03T19:46:47.000Z"
+      "fetched": "2026-12-06T13:26:47.403Z"
     },
     "dark-alliance": {
       "game": "dark-alliance",
@@ -129,7 +129,7 @@
           "name": "Hoard of Shards",
           "kind": "shards",
           "price": 51.99,
-          "text": "A dragon\u2019s hoard of soul shards for the boldest lords.",
+          "text": "A dragon’s hoard of soul shards for the boldest lords.",
           "tag": "Best value",
           "art": "ixa",
           "shards": 280,
