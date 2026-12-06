@@ -14,7 +14,7 @@
       where: 'In the game: Bazaar → Get scrip.',
       gets: {
         starter: '✦ 500 scrip · +20 crew · 10 refills each of health, energy and ammo',
-        supply: '10,000,000 caps for every level you have · full refill',
+        supply: '1,000,000,000 caps for every level you have · full refill',
         squad: '+20 Paid Crew (kept on Prestige)',
         arsenal: '10× best Rare gun · 10× best Rare ride · 10× best Rare armor (kept on Prestige)',
         citadel: 'portrait · banner · border · title · ✦ 8,000 scrip · 10T caps',
