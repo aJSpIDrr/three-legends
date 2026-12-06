@@ -70,7 +70,7 @@
   }
 
   // The most expensive bundle is shown the way the game shows it: framed portrait over the banner.
-  const FLAGSHIP = game === 'dustborn' ? { id: 'citadel', art: 'assets/dustborn/citadel_bundle.webp', emblem: 'assets/dustborn/citadel_emblem.webp', tag: null } : null;
+  const FLAGSHIP = game === 'dustborn' ? { id: 'citadel', art: 'assets/dustborn/deal_blood_citadel.webp', emblem: 'assets/dustborn/citadel_emblem.webp', tag: null } : null;
   const flagship = (x) => !!FLAGSHIP && x.id === FLAGSHIP.id;
 
   let shown = '';
