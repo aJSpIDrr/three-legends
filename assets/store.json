@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06T13:28:20.161Z",
+  "updated": "2026-12-10T14:18:50.236Z",
   "games": {
     "dustborn": {
       "game": "dustborn",
@@ -167,7 +167,7 @@
           "price": 6.99,
           "text": "30 soul shards, a purse of gold, and the exclusive Crowned Revenant portrait. One per lord.",
           "tag": null,
-          "art": "pgr5",
+          "art": "v2-cinder-revenant",
           "shards": 30,
           "goldGrowsWithLevel": true,
           "once": true
@@ -185,7 +185,7 @@
           "once": true
         }
       ],
-      "fetched": "2026-11-26T07:49:20.169Z"
+      "fetched": "2026-12-10T14:18:50.236Z"
     }
   }
 }
