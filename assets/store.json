@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10T14:18:50.236Z",
+  "updated": "2026-12-12T13:49:07.677Z",
   "games": {
     "dustborn": {
       "game": "dustborn",
@@ -71,6 +71,14 @@
           "img": "crate_ember"
         },
         {
+          "id": "diamond_title",
+          "name": "Diamond Title Animation",
+          "about": "The ULTIMATE title animation: your title shines like a white diamond, with bright flashes and twinkling sparkles everyone can see. Yours for good.",
+          "oncePerCrew": true,
+          "price": 15,
+          "img": null
+        },
+        {
           "id": "citadel",
           "name": "Blood Citadel Bundle",
           "about": "The Golden-Helmet Warlord portrait, the Blood Citadel banner, the Sunforged Skull border and the Blood Sovereign title, plus 10 trillion caps and 8,000 scrip. One per crew.",
@@ -79,7 +87,7 @@
           "img": "avatar_warlord"
         }
       ],
-      "fetched": "2026-12-06T13:26:47.403Z"
+      "fetched": "2026-12-12T13:47:29.773Z"
     },
     "dark-alliance": {
       "game": "dark-alliance",
