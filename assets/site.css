@@ -502,3 +502,17 @@ body.sc .cls h3 { font-weight: 800; font-size: 1.55rem; }
 .support .btns { margin-top: 20px; }
 .tier h3 { display: flex; align-items: center; justify-content: center; gap: 10px; }
 .tier h3 .h3-badge { width: 34px; height: 34px; object-fit: contain; filter: drop-shadow(0 2px 5px rgba(0,0,0,.6)); }
+/* Dustborn shop: Living Border deals (portrait inside its frame) and the Diamond title preview */
+.srow-img.lvart { position: relative; display: block; flex: none; }
+.srow-img.lvart img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.srow-img.lvart img:first-child { inset: 18%; width: 64%; height: 64%; border-radius: 6px; object-fit: cover; }
+.srow-img.tfx-diamond { display: grid; place-items: center; flex: none; font-weight: 800; font-size: 1rem; letter-spacing: .04em;
+  background: linear-gradient(110deg, #9fdcff 0%, #fff 35%, #bfe9ff 50%, #fff 65%, #8fd3ff 100%) 0 0 / 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: 0 0 12px rgba(190,235,255,.55);
+  animation: tfxDiamond 2.6s linear infinite; }
+@keyframes tfxDiamond { to { background-position: -250% 0; } }
+@media (prefers-reduced-motion: reduce) { .srow-img.tfx-diamond { animation: none; } }
+/* Dustborn heroes: full-body portraits, five to a row */
+.gal.heroes { grid-template-columns: repeat(5, 1fr); }
+.gal.heroes img { aspect-ratio: 2 / 3; height: auto; object-fit: cover; object-position: top; }
+@media (max-width: 900px) { .gal.heroes { grid-template-columns: repeat(2, 1fr); } }

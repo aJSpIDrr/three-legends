@@ -18,7 +18,15 @@
         squad: '+20 Paid Crew (kept on Prestige)',
         arsenal: '10× best Rare gun · 10× best Rare ride · 10× best Rare armor (kept on Prestige)',
         citadel: 'portrait · banner · border · title · ✦ 8,000 scrip · 10T caps',
+        diamond_title: 'Diamond title animation, yours for good',
+        lv_blood: 'Crimson Throne living border · Sunscorch King portrait',
+        lv_abyss: 'Toxic Maw living border · Swamp Tyrant portrait',
+        lv_diamond: 'Frostfang Crown living border · Ice Widow portrait',
+        lv_rose: 'Thornheart living border · Neon Reaper portrait',
       },
+      // Deals the game sends without a picture: a portrait in its border, or a live title preview.
+      art: (id) => /^lv_/.test(id) ? `<span class="srow-img lvart"><img src="assets/dustborn/pt_${id}.webp" alt="" loading="lazy"><img src="assets/dustborn/border_${id}.webp" alt="" loading="lazy"></span>`
+        : id === 'diamond_title' ? '<span class="srow-img tfx-diamond" aria-hidden="true">Title</span>' : '',
       bonus: 'Your first purchase is doubled, scrip packs and supply deals alike.',
       img: (id) => `assets/dustborn/${id}.webp`,
       groups: {
@@ -97,7 +105,7 @@
       </article>`;
         if (x.row) return `
       <article class="sitem row">
-        ${x.img ? `<img class="srow-img" src="${esc(x.img)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : '<span class="srow-img"></span>'}
+        ${!x.img && G.art && G.art(x.id) ? G.art(x.id) : x.img ? `<img class="srow-img" src="${esc(x.img)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : '<span class="srow-img"></span>'}
         <div class="srow-main">
           <b class="srow-name">${esc(x.name)}${x.tag ? ` <span class="pill">${esc(x.tag)}</span>` : ''}</b>
           ${x.text ? `<small class="srow-text">${esc(x.text)}</small>` : ''}
