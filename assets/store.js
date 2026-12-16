@@ -25,7 +25,7 @@
         lv_rose: 'Thornheart living border · Neon Reaper portrait',
       },
       // Deals the game sends without a picture: a portrait in its border, or a live title preview.
-      art: (id) => /^lv_/.test(id) ? `<span class="srow-img lvart"><img src="assets/dustborn/pt_${id}.webp" alt="" loading="lazy"><img src="assets/dustborn/border_${id}.webp" alt="" loading="lazy"></span>`
+      art: (id) => /^lv_/.test(id) ? `<span class="srow-img lvart" data-lv="${id}"><img src="assets/dustborn/pt_${id}.webp" alt="" loading="lazy"><img src="assets/dustborn/border_${id}.webp" alt="" loading="lazy"><canvas class="lvb" data-t="${['lv_blood', 'lv_abyss', 'lv_diamond', 'lv_rose'].indexOf(id)}" width="160" height="160"></canvas></span>`
         : id === 'diamond_title' ? '<span class="srow-img tfx-diamond" aria-hidden="true">Title</span>' : '',
       bonus: 'Your first purchase is doubled, scrip packs and supply deals alike.',
       img: (id) => `assets/dustborn/${id}.webp`,
