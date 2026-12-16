@@ -534,3 +534,11 @@ body.sc .cls h3 { font-weight: 800; font-size: 1.55rem; }
 .gal.heroes { grid-template-columns: repeat(5, 1fr); }
 .gal.heroes img { aspect-ratio: 2 / 3; height: auto; object-fit: cover; object-position: top; }
 @media (max-width: 900px) { .gal.heroes { grid-template-columns: repeat(2, 1fr); } }
+/* Gear by source: a label on top says where each piece comes from */
+.srcgal button img { aspect-ratio: 1; padding: 34px 10px 40px; }
+.gal .src { position: absolute; top: 0; left: 0; right: 0; z-index: 2; padding: 6px 8px; text-align: center; font: 700 .72rem/1.2 var(--f-mono); letter-spacing: .16em; text-transform: uppercase; color: #fff; }
+.src-trader { background: #6b5a45; }
+.src-bazaar { background: #2f6fb3; }
+.src-crafted { background: #b8481a; }
+.src-event { background: #8a2f9e; }
+.src-abyss { background: linear-gradient(90deg, #1d7a3a, #4fdc6b); color: #0b1a0e; }
