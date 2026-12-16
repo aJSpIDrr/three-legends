@@ -502,3 +502,35 @@ body.sc .cls h3 { font-weight: 800; font-size: 1.55rem; }
 .support .btns { margin-top: 20px; }
 .tier h3 { display: flex; align-items: center; justify-content: center; gap: 10px; }
 .tier h3 .h3-badge { width: 34px; height: 34px; object-fit: contain; filter: drop-shadow(0 2px 5px rgba(0,0,0,.6)); }
+/* Dustborn shop: Living Border deals (portrait inside its frame) and the Diamond title preview */
+.lvart { position: relative; display: block; flex: none; cursor: pointer; }
+.lvart img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: contain; }
+.lvart img:first-child { object-fit: cover; border-radius: 6%; }
+/* Portrait openings from the game (BORDER_BOX: left, top, width, height of the hole in each frame) */
+.lvart[data-lv="lv_blood"] img:first-child { left: 16.25%; top: 18.5%; width: 67.5%; height: 68.5%; }
+.lvart[data-lv="lv_abyss"] img:first-child { left: 17.25%; top: 17.25%; width: 65.5%; height: 68.25%; }
+.lvart[data-lv="lv_diamond"] img:first-child { left: 19%; top: 18.5%; width: 62%; height: 68%; }
+.lvart[data-lv="lv_rose"] img:first-child { left: 17%; top: 17.25%; width: 66%; height: 68%; }
+.lvart .lvb { position: absolute; left: -4.5%; top: -4.5%; width: 109%; height: 109%; pointer-events: none; }
+.lvgrid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.lvtile { margin: 0; text-align: center; }
+.lvart.big { width: 100%; aspect-ratio: 1; }
+.lvtile figcaption { margin-top: 8px; }
+.lvtile figcaption b { display: block; font-family: var(--f-display); font-weight: 400; font-size: 1.2rem; }
+.lvtile figcaption small { color: #cfc5b7; }
+@media (max-width: 900px) { .lvgrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Art shown at its own shape, not cropped */
+.gal.pan { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gal.pan button img { aspect-ratio: 3 / 1; object-position: center; }
+.gal.fit32 button img { aspect-ratio: 3 / 2; }
+@media (max-width: 600px) { .gal.pan { grid-template-columns: minmax(0, 1fr); } }
+.srow-img.tfx-diamond { display: grid; place-items: center; flex: none; font-weight: 800; font-size: 1rem; letter-spacing: .04em;
+  background: linear-gradient(110deg, #9fdcff 0%, #fff 35%, #bfe9ff 50%, #fff 65%, #8fd3ff 100%) 0 0 / 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; text-shadow: 0 0 12px rgba(190,235,255,.55);
+  animation: tfxDiamond 2.6s linear infinite; }
+@keyframes tfxDiamond { to { background-position: -250% 0; } }
+@media (prefers-reduced-motion: reduce) { .srow-img.tfx-diamond { animation: none; } }
+/* Dustborn heroes: full-body portraits, five to a row */
+.gal.heroes { grid-template-columns: repeat(5, 1fr); }
+.gal.heroes img { aspect-ratio: 2 / 3; height: auto; object-fit: cover; object-position: top; }
+@media (max-width: 900px) { .gal.heroes { grid-template-columns: repeat(2, 1fr); } }
