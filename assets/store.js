@@ -74,6 +74,9 @@
       const g = G.groups[k] || { title: nice(k), item: (p) => ({ what: '', text: p.about || p.text || p.blurb || '', tag: p.tag || null }) };
       out.push({ title: g.title, key: k, items: list.map((p) => ({ row: k === 'deals', gets: (G.gets || {})[p.id] || '', id: p.id, name: p.name, price: p.price, img: (p.img || p.art) ? G.img(p.img || p.art) : null, ...g.item(p) })) });
     }
+    // Living borders get their own row of cards, next to each other (Dustborn).
+    const d = out.find((g) => g.key === 'deals'), lv = d ? d.items.filter((x) => /^lv_/.test(x.id)) : [];
+    if (lv.length) { d.items = d.items.filter((x) => !/^lv_/.test(x.id)); out.splice(out.indexOf(d) + 1, 0, { title: 'Living borders', key: 'living', items: lv }); }
     return out;
   }
 
@@ -92,7 +95,14 @@
     const titled = groups.length > 1;
     box.querySelector('.store-grid').innerHTML = groups.map((g) =>
       (titled && g.title ? `<h3 class="sgroup">${esc(g.title)}</h3>` : '') +
-      g.items.map((x) => {
+      (g.key === 'living' ? `<p class="lvnote">They move: tap one to see its burst. Each comes with its matching portrait. One of each per crew.</p><div class="lvshop">${g.items.map((x) => `
+      <article class="lvcard">
+        <b class="lvname">${esc(x.name.replace(/ Living Border$/, ''))}</b>
+        ${G.art ? G.art(x.id).replace('srow-img lvart', 'lvart big') : ''}
+        ${x.gets ? `<small class="srow-got">${esc(x.gets.split(' · ')[1] || '')}</small>` : ''}
+        ${open ? `<a class="btn ppbtn" href="${G.buy}" target="_blank" rel="noopener">PayPal ${esc(money(x.price, c.currency))}</a>` : `<span class="ssoon">Coming soon · ${esc(money(x.price, c.currency))}</span>`}
+      </article>`).join('')}</div>` : '') +
+      (g.key === 'living' ? [] : g.items).map((x) => {
         const buy = open ? `<a class="btn ppbtn" href="${G.buy}" target="_blank" rel="noopener">PayPal ${esc(money(x.price, c.currency))}</a>` : `<span class="ssoon">Coming soon · ${esc(money(x.price, c.currency))}</span>`;
         if (flagship(x)) return `
       <article class="sitem row flagship">
