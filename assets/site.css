@@ -597,3 +597,11 @@ body.sc .cls h3 { font-weight: 800; font-size: 1.55rem; }
 @keyframes dbFade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes dbShine { 0%, 60% { background-position: -150% 0; } 100% { background-position: 250% 0; } }
 @media (prefers-reduced-motion: reduce) { .dbemblem, .dbword, .dbtag, h1#db-title::after { animation: none; } }
+/* Phone: name, slogan and emblem sit up in the clouds; the buttons stay at the bottom */
+@media (max-width: 600px) {
+  body.dustborn .ghero .wrap { min-height: calc(100svh - 64px); display: flex; flex-direction: column; justify-content: flex-start; padding-block: 28px 40px; gap: 14px; }
+  body.dustborn .ghero .facts { margin-top: auto; }
+  body.dustborn .ghero::after { background: linear-gradient(0deg, var(--ink) 4%, rgba(21,16,12,.55) 38%, rgba(21,16,12,0) 60%); }
+  .dbword { width: 64vw; }
+  .dbtag { width: 72vw; }
+}
