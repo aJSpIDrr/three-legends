@@ -615,4 +615,6 @@ body.sc-type { --f-display: "Limelight", Georgia, serif; --f-body: "Libre Frankl
   body.dustborn .dbbrand { display: contents; }
   body.dustborn .dbemblem { order: -1; margin-bottom: 18px; }
   body.dustborn .ghero h1#db-title { margin-left: -20px; }
+  body.dustborn .ghero > picture.bg img, body.dustborn .ghero > video.bg { object-position: center top; }
+  body.dustborn .ghero .wrap { min-height: min(56.25vw, calc(100vh - 64px)); }
 }
