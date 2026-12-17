@@ -1,5 +1,5 @@
 /* Three Legends: one site, three voices.
-   Studio pages use the logo's gold and crimson with Cinzel; each game page switches to its own game's palette and type.
+   Studio pages use the logo's gold and crimson with Teko; each game page switches to its own game's palette and type.
    Layout: sticky header, full-bleed art bands, 1180px content column, galleries open in a lightbox. */
 :root {
   color-scheme: dark;
@@ -16,9 +16,9 @@
   --accent-2: var(--crimson);
   --on-accent: #1a1206;
 
-  --f-display: "Cinzel", "Trajan Pro", "Times New Roman", serif;
-  --f-body: "Chivo", "Helvetica Neue", Arial, sans-serif;
-  --f-mono: "Chivo Mono", ui-monospace, Menlo, monospace;
+  --f-display: "Teko", "Arial Narrow", sans-serif;   /* studio: bold arcade/esports titles */
+  --f-body: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --f-mono: "Archivo Narrow", "Arial Narrow", sans-serif;   /* small labels and nav */
 
   --gl: max(16px, env(safe-area-inset-left, 0px));
   --gr: max(16px, env(safe-area-inset-right, 0px));
@@ -27,23 +27,24 @@ body.dustborn {
   --ink: #15100c; --ink-2: #1f1812; --ink-3: #2a2018; --line: #3b2d22;
   --bone: #f0e3cc; --mute: #b09c84;
   --accent: #e2622b; --accent-2: #4fb3a1; --on-accent: #1d0c03;
-  --f-display: "Staatliches", "Impact", "Arial Narrow", sans-serif;
-  --f-body: "Barlow Semi Condensed", "Barlow", "Segoe UI", sans-serif;
+  --f-display: "Big Shoulders Stencil Display", "Impact", "Arial Narrow", sans-serif;   /* Dustborn: crate-stencil wasteland lettering */
+  --f-body: "Saira Semi Condensed", "Segoe UI", sans-serif;
+  --f-mono: "Special Elite", "Courier New", monospace;   /* typewritten field-note labels */
 }
 body.da {
   --ink: #09080b; --ink-2: #121117; --ink-3: #1b1a21; --line: #2e2c35;
   --bone: #e6ddca; --mute: #a19a8c;
   --accent: #c8141f; --accent-2: #d2ad55; --on-accent: #fff3e6;
-  --f-display: "Grenze Gotisch", "UnifrakturCook", "Times New Roman", serif;
-  --f-body: "Alegreya Sans", "Gill Sans", "Trebuchet MS", sans-serif;
+  --f-display: "Pirata One", "Times New Roman", serif;   /* Dark Alliance: dark-fantasy blackletter */
+  --f-body: "Alegreya", Georgia, serif;
 }
 
 body.sc {
   --ink: #0f1114; --ink-2: #181b20; --ink-3: #21252b; --line: #2e333b;
   --bone: #efe8d8; --mute: #a6a196;
   --accent: #d4af37; --accent-2: #d4af37; --on-accent: #17130a;
-  --f-display: "Playfair Display", Georgia, serif;
-  --f-body: "Inter", system-ui, sans-serif;
+  --f-display: "Limelight", Georgia, serif;   /* Syndicate City: 1930s art-deco crime */
+  --f-body: "Libre Franklin", system-ui, sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -145,8 +146,8 @@ body.da .btn { font: 800 .9rem/1 var(--f-body); letter-spacing: .1em; }
 .gcard:hover > img { transform: scale(1.04); }
 .gcard .gbody { padding: 28px; display: grid; gap: 12px; }
 .gcard h3 { font-size: clamp(2.6rem, 5vw, 3.8rem); line-height: .95; }
-.gcard.dust h3 { font-family: "Staatliches", Impact, sans-serif; font-weight: 400; color: #f3e7d3; letter-spacing: .03em; text-shadow: 0 3px 0 #b8481a; }
-.gcard.dark h3 { font-family: "Grenze Gotisch", serif; font-weight: 800; color: #f3ead6; text-shadow: 0 0 22px rgba(232,64,47,.6); }
+.gcard.dust h3 { font-family: "Big Shoulders Stencil Display", Impact, sans-serif; font-weight: 900; color: #f3e7d3; letter-spacing: .03em; text-shadow: 0 3px 0 #b8481a; }
+.gcard.dark h3 { font-family: "Pirata One", serif; font-weight: 400; color: #f3ead6; text-shadow: 0 0 22px rgba(232,64,47,.6); }
 .gcard .meta { font: 500 .72rem/1.4 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
 .gcard .go { font: 600 .8rem/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; display: inline-flex; gap: 10px; }
 .gcard.dust .go { color: #e2622b; } .gcard.dark .go { color: #ee4a38; }
@@ -362,7 +363,7 @@ body.da .store-grid .sgroup { font-weight: 800; }
 /* ---------- Syndicate City: home card + sneak-peek page ---------- */
 .gcard.soon.sc { min-height: 300px; background: var(--ink-2); }
 .gcard.soon.sc::after { display: block; background: linear-gradient(90deg, rgba(8,6,10,.95) 25%, rgba(8,6,10,.55) 60%, rgba(8,6,10,.15)); }
-.gcard.soon.sc h3 { font-family: "Playfair Display", Georgia, serif; font-weight: 800; color: #f3ead6; }
+.gcard.soon.sc h3 { font-family: "Limelight", Georgia, serif; font-weight: 400; color: #f3ead6; }
 .gcard.soon.sc .go { color: #d4af37; }
 body.sc .eyebrow { font-family: var(--f-body); font-weight: 600; letter-spacing: .18em; }
 body.sc .head h2, body.sc .sc-h2 { font-weight: 800; font-size: clamp(2rem, 4.4vw, 3.2rem); font-family: var(--f-display); }
@@ -605,3 +606,6 @@ body.sc .cls h3 { font-weight: 800; font-size: 1.55rem; }
   .dbword { width: 64vw; }
   .dbtag { width: 72vw; }
 }
+/* Game pages still in the studio colours get their own game's lettering */
+body.da-type { --f-display: "Pirata One", "Times New Roman", serif; --f-body: "Alegreya", Georgia, serif; }
+body.sc-type { --f-display: "Limelight", Georgia, serif; --f-body: "Libre Franklin", system-ui, sans-serif; }
