@@ -618,3 +618,10 @@ body.sc-type { --f-display: "Limelight", Georgia, serif; --f-body: "Libre Frankl
   body.dustborn .ghero > picture.bg img, body.dustborn .ghero > video.bg { object-position: center top; }
   body.dustborn .ghero .wrap { min-height: min(56.25vw, calc(100vh - 64px)); }
 }
+/* One world boss, one Dustborn, crafted gear row */
+.wb-grid.one { grid-template-columns: minmax(0, 1fr); max-width: 900px; }
+.gal.heroes.duo { grid-template-columns: repeat(2, minmax(0, 1fr)); max-width: 640px; }
+.gal.four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 700px) { .gal.four { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.src-common { background: #6f6658; color: #fff; }
+.src-mythic { background: linear-gradient(90deg, #b8321e, #e8a33c); color: #fff; }
