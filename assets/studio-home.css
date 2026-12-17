@@ -177,3 +177,9 @@
 @media (min-width: 641px) {
   .studio .studio-hero__branding { transform: translateY(clamp(.75rem, 2vw, 2rem)); }
 }
+
+/* New full logo (name, GAMING and slogan in one image), centred on the middle of the 3 */
+.studio .studio-hero__logo { width: 100%; max-height: none; }
+@media (min-width: 641px) {
+  .studio .studio-hero__layout .studio-hero__branding { display: block; align-self: center; transform: none; padding: 0; }
+}
