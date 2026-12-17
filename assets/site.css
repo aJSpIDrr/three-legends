@@ -542,3 +542,39 @@ body.sc .cls h3 { font-weight: 800; font-size: 1.55rem; }
 .src-crafted { background: #b8481a; }
 .src-event { background: #8a2f9e; }
 .src-abyss { background: linear-gradient(90deg, #1d7a3a, #4fdc6b); color: #0b1a0e; }
+/* Shop page */
+.shophero { padding: 96px 0 0; }
+.shophero .back { color: var(--mute); text-decoration: none; }
+.btn.shop-btn { background: linear-gradient(135deg, #f3d27a, #d9a441 55%, #b9822a); color: #1d1405; border-color: transparent; }
+.lvnote { grid-column: 1 / -1; margin: -6px 0 4px; color: var(--mute); font-size: .95rem; }
+.lvshop { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+.lvcard { display: grid; gap: 10px; justify-items: center; text-align: center; padding: 14px 12px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--ink-2); }
+.lvcard .lvname { font-family: var(--f-display); font-weight: 400; font-size: 1.25rem; letter-spacing: .03em; }
+.lvcard .lvart.big { width: 100%; max-width: 220px; }
+.lvcard .btn { width: 100%; }
+@media (max-width: 900px) { .lvshop { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* Blood Citadel bundle: art beside the text, half the height */
+@media (min-width: 761px) {
+  .sitem.row.flagship { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; align-items: center; }
+  .sitem.row.flagship .srow-body { grid-template-columns: minmax(0, 1fr); padding: 6px 10px; }
+  .sitem.row.flagship .srow-buy { justify-items: start; }
+}
+/* Support tiers: smaller portraits */
+.tier-unlocks figure img { max-width: 120px; margin-inline: auto; }
+/* Desktop view slides like the phone screenshots */
+.deskshots { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(300px, 560px); overflow-x: auto; padding: 4px 4px 18px; scroll-snap-type: x mandatory; }
+.deskshots figure { scroll-snap-align: start; }
+/* World boss: 3 mini bosses above each big boss */
+.wb-minis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; padding: 6px; }
+.wb-minis figure { margin: 0; position: relative; }
+.wb-minis img { width: 100%; aspect-ratio: 3 / 1; object-fit: cover; border-radius: 6px; display: block; }
+.wb-minis figcaption { font-size: .72rem; color: var(--mute); margin-top: 3px; line-height: 1.2; }
+/* Regions: just the first and the last */
+.route.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Heroes on phones: male and female of each class side by side */
+@media (max-width: 900px) { .gal.heroes button { order: var(--mo); } }
+.gal.wand .cap small { display: block; }
+.route.two li { grid-template-columns: 56px minmax(0, 220px) minmax(0, 1fr); }
+.route.two li img { width: 100%; height: auto; aspect-ratio: 3 / 1; object-fit: cover; border-radius: 8px; }
+@media (max-width: 600px) { .route.two { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) { .route.two li { grid-template-columns: 44px minmax(0, 1fr); } .route.two li .nm { grid-column: 2; } }
