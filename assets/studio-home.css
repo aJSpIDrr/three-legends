@@ -177,3 +177,23 @@
 @media (min-width: 641px) {
   .studio .studio-hero__branding { transform: translateY(clamp(.75rem, 2vw, 2rem)); }
 }
+
+/* New full logo (name, GAMING and slogan in one image), centred on the middle of the 3 */
+.studio .studio-hero__logo { width: 100%; max-height: none; }
+@media (min-width: 641px) {
+  .studio .studio-hero__layout .studio-hero__branding { display: block; align-self: center; transform: none; padding: 0; }
+}
+
+/* Logo animation: slams in, then a light sweep runs over the letters */
+.studio .studio-hero__branding { position: relative; }
+.studio .studio-hero__logo { animation: tlSlam .9s cubic-bezier(.2,.9,.3,1.2) .2s both, tlGlow 5s ease-in-out 1.4s infinite; }
+.studio .studio-hero__branding::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  -webkit-mask: url(threelegends-logo-full.webp) center / contain no-repeat; mask: url(threelegends-logo-full.webp) center / contain no-repeat;
+  background: linear-gradient(105deg, transparent 38%, rgba(255,214,150,.75) 50%, transparent 62%) -160% 0 / 60% 100% no-repeat;
+  mix-blend-mode: screen; animation: tlShine 4.5s ease-in-out 1.3s infinite;
+}
+@keyframes tlSlam { 0% { opacity: 0; transform: scale(1.35) translateY(-30px); filter: blur(6px); } 70% { opacity: 1; filter: blur(0); } 100% { transform: none; } }
+@keyframes tlGlow { 0%, 100% { filter: drop-shadow(0 0 0 rgba(255,140,60,0)); } 50% { filter: drop-shadow(0 0 18px rgba(255,140,60,.55)); } }
+@keyframes tlShine { 0% { background-position: -160% 0; } 45%, 100% { background-position: 260% 0; } }
+@media (prefers-reduced-motion: reduce) { .studio .studio-hero__logo, .studio .studio-hero__branding::after { animation: none; } }
