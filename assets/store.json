@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-16T12:05:08.612Z",
+  "updated": "2026-12-20T21:48:10.796Z",
   "games": {
     "dustborn": {
       "game": "dustborn",
@@ -81,7 +81,7 @@
         {
           "id": "lv_blood",
           "name": "Crimson Throne Living Border",
-          "about": "A living gold-and-crimson frame: embers rise, the crown gem pulses and fire races round the edge. Comes with the matching Sunscorch King portrait. Yours for good.",
+          "about": "A living gold-and-crimson frame: embers rise, the crown gem pulses and fire races round the edge. Comes with the matching Sunscorch King portrait and a matching living banner border. Yours for good.",
           "oncePerCrew": true,
           "price": 15,
           "img": null
@@ -89,7 +89,7 @@
         {
           "id": "lv_abyss",
           "name": "Toxic Maw Living Border",
-          "about": "A living toxic frame: green ooze bubbles up the tubes and the skull eyes glow. Comes with the matching Swamp Tyrant portrait. Yours for good.",
+          "about": "A living toxic frame: green ooze bubbles up the tubes and the skull eyes glow. Comes with the matching Swamp Tyrant portrait and a matching living banner border. Yours for good.",
           "oncePerCrew": true,
           "price": 15,
           "img": null
@@ -97,7 +97,7 @@
         {
           "id": "lv_diamond",
           "name": "Frostfang Crown Living Border",
-          "about": "A living ice-crystal frame: diamonds sparkle and crystal shards spin round it. Comes with the matching Ice Widow portrait. Yours for good.",
+          "about": "A living ice-crystal frame: diamonds sparkle and crystal shards spin round it. Comes with the matching Ice Widow portrait and a matching living banner border. Yours for good.",
           "oncePerCrew": true,
           "price": 15,
           "img": null
@@ -105,7 +105,7 @@
         {
           "id": "lv_rose",
           "name": "Thornheart Living Border",
-          "about": "A living thorn-and-rose frame: petals drift down and the heart gem glows. Comes with the matching Neon Reaper portrait. Yours for good.",
+          "about": "A living thorn-and-rose frame: petals drift down and the heart gem glows. Comes with the matching Neon Reaper portrait and a matching living banner border. Yours for good.",
           "oncePerCrew": true,
           "price": 15,
           "img": null
@@ -119,7 +119,7 @@
           "img": "avatar_warlord"
         }
       ],
-      "fetched": "2026-12-16T12:03:35.013Z"
+      "fetched": "2026-12-20T21:46:42.766Z"
     },
     "dark-alliance": {
       "game": "dark-alliance",
