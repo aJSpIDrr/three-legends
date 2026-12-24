@@ -29,7 +29,7 @@ body.dustborn {
   --accent: #e2622b; --accent-2: #4fb3a1; --on-accent: #1d0c03;
   --f-display: "Big Shoulders Stencil Display", "Impact", "Arial Narrow", sans-serif;   /* Dustborn: crate-stencil wasteland lettering */
   --f-body: "Saira Semi Condensed", "Segoe UI", sans-serif;
-  --f-mono: "Special Elite", "Courier New", monospace;   /* typewritten field-note labels */
+  --f-mono: "Saira Semi Condensed", "Segoe UI", sans-serif;   /* small labels: clear letters (the old typewriter font made C look like O) */
 }
 body.da {
   --ink: #09080b; --ink-2: #121117; --ink-3: #1b1a21; --line: #2e2c35;
@@ -633,3 +633,12 @@ body.sc-type { --f-display: "Limelight", Georgia, serif; --f-body: "Libre Frankl
 .wb-grid.three .wb-body .eyebrow { color: var(--accent-2); }
 .wb-grid.three .wb-drop { grid-template-columns: 84px minmax(0, 1fr); }
 @media (max-width: 900px) { .wb-grid.three { grid-template-columns: minmax(0, 1fr); } }
+/* Tiles whose picture fills the whole frame, under the label */
+.srcgal.full button img { padding: 0; margin-top: 26px; aspect-ratio: 1; object-fit: cover; object-position: center; }
+.srcgal.full .cap { padding-top: 48px; background: linear-gradient(transparent, rgba(0,0,0,.72) 45%, rgba(0,0,0,.94)); }
+.srcgal.full .cap small { display: block; }
+/* Best gear: glowing Apex cards */
+.apexgal button { border-color: rgba(243,160,60,.55); background: radial-gradient(circle at 50% 44%, rgba(255,150,50,.34), rgba(150,45,15,.2) 42%, transparent 70%), linear-gradient(180deg, #2a1810, #120b07); box-shadow: inset 0 0 40px rgba(226,98,43,.16); }
+.apexgal button img { aspect-ratio: 1; padding: 42px 26px 60px; filter: drop-shadow(0 14px 22px rgba(0,0,0,.65)); }
+.src-apex { background: linear-gradient(90deg, #8f1d12, #e2622b 50%, #f3b14a); }
+@media (max-width: 600px) { .gal.apexgal { grid-template-columns: minmax(0, 1fr); } .apexgal button img { aspect-ratio: 3 / 2; } }
