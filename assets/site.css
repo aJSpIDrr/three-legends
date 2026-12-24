@@ -28,7 +28,7 @@ body.dustborn {
   --bone: #f0e3cc; --mute: #b09c84;
   --accent: #e2622b; --accent-2: #4fb3a1; --on-accent: #1d0c03;
   --f-display: "Big Shoulders Stencil Display", "Impact", "Arial Narrow", sans-serif;   /* Dustborn: crate-stencil wasteland lettering */
-  --f-body: "Saira Semi Condensed", "Segoe UI", sans-serif;
+  --f-body: "Archivo Narrow", "Arial Narrow", "Segoe UI", sans-serif;   /* the old Saira font has a boxed-in C that reads as O */
   --f-mono: "Archivo Narrow", "Arial Narrow", sans-serif;   /* small labels: an open C that does not read as O */
 }
 body.da {
