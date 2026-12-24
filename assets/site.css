@@ -652,3 +652,20 @@ body.dustborn .feats li { align-content: start; }
 body.dustborn .ghero .btns { align-items: flex-start; }
 .gift-btn { display: inline-grid; justify-items: center; gap: 6px; }
 .gift-btn small { font: 700 .98rem/1.2 var(--f-body); color: #f3d27a; text-shadow: 0 1px 3px rgba(0,0,0,.9); }
+/* Regions: text on the left, first and last boss stacked on the right */
+@media (min-width: 901px) {
+  .roadsplit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 48px; align-items: center; }
+  .roadsplit .head { margin: 0; }
+  .roadsplit .route.two { grid-template-columns: minmax(0, 1fr); }
+  .roadsplit .route.two li { grid-template-columns: 56px minmax(0, 1.5fr) minmax(0, 1fr); }
+}
+/* Your Dustborn: heroes on the left, gear two by two on the right with its text on top */
+.herosplit { display: grid; gap: 28px; }
+@media (min-width: 901px) {
+  .herosplit { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); gap: 32px; }
+  .herosplit .gal.heroes.duo { max-width: none; }
+  .herosplit .gal.heroes.duo button img { height: 100%; }
+  .herogear { align-content: start; grid-template-rows: auto auto 1fr; }
+  .herogear .gal.four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .herogear .gal.four button img { aspect-ratio: 6 / 5; padding: 34px 8px 50px; }
+}
