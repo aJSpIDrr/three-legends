@@ -647,3 +647,8 @@ body.dustborn .eyebrow { font-family: var(--f-mono); letter-spacing: .12em; font
 body.dustborn .gal .src { font-size: .82rem; letter-spacing: .1em; }
 body.dustborn .gal .cap b, body.dustborn .lvtile figcaption b { font-family: var(--f-mono); font-weight: 700; font-size: 1.15rem; letter-spacing: 0; }
 body.dustborn .feats li { align-content: start; }
+/* Dustborn hero on PC: text and logo sit at the left edge of the screen, clear of the art */
+@media (min-width: 601px) { body.dustborn .ghero .wrap { max-width: none; margin: 0; padding-left: max(clamp(20px, 3vw, 64px), env(safe-area-inset-left, 0px)); } }
+body.dustborn .ghero .btns { align-items: flex-start; }
+.gift-btn { display: inline-grid; justify-items: center; gap: 6px; }
+.gift-btn small { font: 700 .98rem/1.2 var(--f-body); color: #f3d27a; text-shadow: 0 1px 3px rgba(0,0,0,.9); }
