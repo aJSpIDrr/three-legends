@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-20T21:48:10.796Z",
+  "updated": "2026-12-25T06:31:40.880Z",
   "games": {
     "dustborn": {
       "game": "dustborn",
@@ -217,7 +217,7 @@
           "name": "Lord's Charter",
           "kind": "perk",
           "price": 9.99,
-          "text": "Forever: +5 max Energy, your empire holds 48 hours of income instead of 24, and a gold crown beside your name in chat.",
+          "text": "Forever: +5 max Will, your empire holds 48 hours of income instead of 24, and a gold crown beside your name in chat.",
           "tag": null,
           "art": "tl_rnk",
           "shards": 0,
@@ -225,7 +225,7 @@
           "once": true
         }
       ],
-      "fetched": "2026-12-10T14:18:50.236Z"
+      "fetched": "2026-12-25T06:31:40.879Z"
     }
   }
 }
