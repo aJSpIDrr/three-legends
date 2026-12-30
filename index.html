@@ -1,156 +1,2071 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>ThreeLegends Gaming</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="ThreeLegends Gaming: three brothers making browser RPGs. Home of Dustborn and Dark Alliance.">
-<meta name="theme-color" content="#0d0b0f">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Archivo:wght@400;500;600;700&family=Archivo+Narrow:wght@500;600;700&family=Big+Shoulders+Stencil+Display:wght@700;800;900&family=Saira+Semi+Condensed:wght@400;500;600;700&family=Special+Elite&family=Pirata+One&family=Alegreya:wght@400;700&family=Limelight&family=Libre+Franklin:wght@400;600&display=swap">
-<link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/fx.css">
-<link rel="stylesheet" href="assets/studio-home.css">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta property="og:image" content="https://www.threelegendsgaming.com/assets/og-emblem.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>ThreeLegends Gaming</title>
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <meta name="description" content="ThreeLegends Gaming: three brothers making browser RPGs. Home of Dustborn, Skarnfall and Syndicate City.">
+  <meta name="theme-color" content="#070608">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:image" content="https://www.threelegendsgaming.com/assets/og-emblem.png">
+  <style>
+    :root {
+      --obsidian: #070608;
+      --obsidian-2: #0e0c10;
+      --brass: #c8a25a;
+      --brass-soft: #e2c588;
+      --brass-line: rgba(200, 162, 90, 0.24);
+      --ivory: #f2ece1;
+      --ash: #a59d93;
+      --crimson: #b54d42;
+      --discord: #5865F2;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background-color: var(--obsidian);
+      color: var(--ivory);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    .font-monument {
+      font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
+    }
+
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      z-index: 80;
+      background: linear-gradient(90deg, rgba(200, 162, 90, 0.2), var(--brass-soft));
+    }
+
+    /* Architectural RPG Codex Frame */
+    .codex-frame {
+      position: relative;
+      border: 1px solid var(--brass-line);
+      background: rgba(12, 10, 14, 0.84);
+    }
+    .codex-frame::before,
+    .codex-frame::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+      z-index: 20;
+    }
+    .codex-frame::before {
+      top: -1px;
+      left: -1px;
+      border-top: 1px solid var(--brass);
+      border-left: 1px solid var(--brass);
+    }
+    .codex-frame::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 1px solid var(--brass);
+      border-right: 1px solid var(--brass);
+    }
+
+    /* Cinematic Art Banners */
+    .world-banner {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--brass-line);
+      background: #0c0a0e;
+      transition: border-color 0.35s ease;
+    }
+    .world-banner::before,
+    .world-banner::after {
+      content: "";
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      pointer-events: none;
+      z-index: 20;
+    }
+    .world-banner::before {
+      top: -1px;
+      left: -1px;
+      border-top: 1px solid var(--brass);
+      border-left: 1px solid var(--brass);
+    }
+    .world-banner::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 1px solid var(--brass);
+      border-right: 1px solid var(--brass);
+    }
+    .world-banner:hover {
+      border-color: rgba(200, 162, 90, 0.55);
+    }
+    .world-banner .banner-art {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .world-banner:hover .banner-art {
+      transform: scale(1.035);
+    }
+
+    /* First screen. --box is the width of the emblem picture, which has empty space around the 3:
+       the art itself runs from 19% to 94.5% across it. */
+    .hero-first {
+      --nav: 68px;
+      --pad: 16px;
+      --box: min(130vw, (100svh - var(--nav) - 300px) * 1.3333);
+      min-height: 100svh;
+      padding: var(--nav) 0 20px;
+    }
+    .hero-grid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 var(--pad);
+    }
+    .hero-emblem-box {
+      width: var(--box);
+      aspect-ratio: 4 / 3;
+      flex: none;
+      margin: 0 -50vw -4% calc(-50vw - var(--box) * 0.10);
+    }
+    .hero-copy-col {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+    .hero-title-wrap { width: 100%; }
+    /* The script sizes the name to fill its column; this is the size before it runs */
+    .hero-title-scale {
+      font-size: 10.4vw;
+      letter-spacing: 0.02em;
+      line-height: 1;
+    }
+    .hero-gaming-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      margin-top: 0.4rem;
+      width: 100%;
+    }
+    .hero-gaming-row::before,
+    .hero-gaming-row::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(200, 162, 90, 0.7));
+    }
+    .hero-gaming-row::after {
+      background: linear-gradient(90deg, rgba(200, 162, 90, 0.7), transparent);
+    }
+    .hero-gaming-text {
+      font-size: 1.05rem;
+      letter-spacing: 0.48em;
+      text-indent: 0.48em;
+    }
+    .hero-slogan-scale {
+      font-size: 1.3rem;
+      line-height: 1.2;
+      margin: 0.6rem 0 1.1rem;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      width: 100%;
+    }
+    .hero-note { margin-top: 0.9rem; text-wrap: balance; }
+    .hero-gplay { margin-top: 0.7rem; }
+
+    @media (max-width: 479px) {
+      #home .hero-note { font-size: 10px; letter-spacing: 0.05em; }
+      #home .hero-gplay { font-size: 10px; letter-spacing: 0.07em; }
+    }
+    @media (min-width: 480px) {
+      .hero-ctas { flex-direction: row; justify-content: center; width: auto; }
+    }
+
+    /* Tablet held upright: still stacked, with room to breathe */
+    @media (min-width: 700px) {
+      .hero-first { --box: min(112vw, (100svh - var(--nav) - 400px) * 1.3333); }
+      .hero-gaming-text { font-size: 1.5rem; }
+      .hero-slogan-scale { font-size: 1.8rem; margin: 0.9rem 0 1.5rem; }
+    }
+
+    /* PC, laptop and phone held sideways: big 3 on the left, name and everything else to its right */
+    @media (min-width: 700px) and (min-aspect-ratio: 1/1) {
+      .hero-first {
+        --pad: clamp(16px, 2.2vw, 48px);
+        --gap: 2.2vw;
+        --box: min(54vw, (100svh - var(--nav) - 16px) * 1.3333);
+        display: flex;
+        align-items: center;
+        padding-bottom: 16px;
+      }
+      .hero-grid { flex-direction: row; align-items: center; width: 100%; }
+      .hero-emblem-box { margin: 0 calc(var(--gap) - var(--box) * 0.055) 0 calc(var(--box) * -0.19); }
+      /* The name starts to the right of the dragon's wing tip and the whole block is centred on the 3 */
+      .hero-copy-col { flex: 1; }
+      .hero-title-scale { font-size: calc((100vw - var(--box) * 0.755 - var(--gap) - var(--pad) * 2) / 9.2); }
+      .hero-gaming-text { font-size: clamp(0.8rem, min(1.9vw, 3.4svh), 2.2rem); }
+      .hero-slogan-scale { font-size: clamp(1rem, min(2.4vw, 4.6svh), 3rem); margin: min(2.4svh, 1.6rem) 0 min(4svh, 2.6rem); }
+      .hero-note { margin-top: min(3.2svh, 2rem); }
+      .hero-gplay { margin-top: min(2.2svh, 1.2rem); }
+    }
+    @media (min-width: 1100px) and (min-height: 700px) and (min-aspect-ratio: 1/1) {
+      .hero-ctas { gap: 0.9vw; }
+      .hero-ctas > a { padding: 1.3vw 2.4vw; font-size: clamp(14px, 0.98vw, 24px); }
+      #home .hero-note { font-size: clamp(14px, 0.95vw, 22px); }
+      #home .hero-gplay { font-size: clamp(11px, 0.8vw, 19px); padding: 0.45vw 1.2vw; }
+    }
+    @media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+      .hero-first { --nav: 60px; }
+      .hero-emblem-box { margin-right: calc(var(--box) * -0.05); }
+      .hero-title-scale { font-size: calc((100vw - var(--box) * 0.76 - var(--pad) * 2) / 9.2); }
+      .hero-ctas > a { padding: 10px 16px; font-size: 11px; }
+    }
+    @keyframes auraSpin {
+      from { transform: translate(-50%, -50%) rotate(0deg); }
+      to   { transform: translate(-50%, -50%) rotate(360deg); }
+    }
+    .emblem-aura-spin {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 78%;
+      height: 78%;
+      border-radius: 9999px;
+      background: conic-gradient(
+        from 0deg,
+        rgba(232, 168, 62, 0.28) 0deg,
+        rgba(148, 102, 255, 0.16) 115deg,
+        rgba(220, 92, 62, 0.18) 220deg,
+        rgba(232, 168, 62, 0.28) 360deg
+      );
+      filter: blur(52px);
+      animation: auraSpin 22s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes emblemContourPulse {
+      0%, 100% {
+        filter:
+          drop-shadow(0 0 8px rgba(232, 176, 78, 0.32))
+          drop-shadow(0 18px 34px rgba(0, 0, 0, 0.85));
+      }
+      50% {
+        filter:
+          drop-shadow(0 0 18px rgba(242, 192, 92, 0.52))
+          drop-shadow(0 0 36px rgba(154, 108, 255, 0.20))
+          drop-shadow(0 18px 34px rgba(0, 0, 0, 0.85));
+      }
+    }
+    .emblem-img-glow {
+      animation: emblemContourPulse 4.6s ease-in-out infinite;
+    }
+
+    @media (max-width: 480px) {
+      #dustborn h3 { font-size: min(3rem, 11.5vw); }
+    }
+
+    .brass-diamond {
+      width: 6px;
+      height: 6px;
+      background: var(--brass);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    .btn-brass {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 26px;
+      background: linear-gradient(180deg, #d7b269 0%, #b78d3e 100%);
+      color: #09080a;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border: 1px solid #e7cb8d;
+      border-radius: 2px;
+      white-space: nowrap;
+      transition: filter 0.25s ease;
+      cursor: pointer;
+    }
+    .btn-brass:hover { filter: brightness(1.08); }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 22px;
+      background: rgba(10, 9, 12, 0.6);
+      color: var(--ivory);
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border: 1px solid rgba(242, 236, 225, 0.24);
+      border-radius: 2px;
+      white-space: nowrap;
+      backdrop-filter: blur(6px);
+      transition: border-color 0.25s ease, background 0.25s ease;
+      cursor: pointer;
+    }
+    .btn-ghost:hover {
+      border-color: var(--brass);
+      background: rgba(200, 162, 90, 0.08);
+    }
+
+    /* Crisp seamless 3-game panoramic triptych collage using original HD webp art */
+    .collage-triptych {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      width: 100%;
+      height: 100%;
+    }
+    .collage-triptych img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+    @media (max-width: 640px) {
+      .collage-triptych {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(3, 1fr);
+      }
+    }
+    /* The name: a band of light runs through all the letters, with a glow that travels along with it */
+    @keyframes nameShine {
+      0% { background-position: 100% 0, 0 0; }
+      55%, 100% { background-position: 0% 0, 0 0; }
+    }
+    @keyframes nameHalo {
+      0% { background-position: 100% 0; }
+      55%, 100% { background-position: 0% 0; }
+    }
+    @keyframes nameGlow {
+      0%, 100% { filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 6px rgba(255, 170, 70, 0.12)); }
+      50% { filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 20px rgba(255, 170, 70, 0.5)); }
+    }
+    .wordmark-glow {
+      position: relative;
+      display: inline-block;
+      animation: nameGlow 4.5s ease-in-out infinite;
+    }
+    .wordmark-glow > span,
+    .wordmark-glow::after {
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+      background-repeat: no-repeat;
+    }
+    .wordmark-glow > span {
+      display: inline-block;
+      background-image:
+        linear-gradient(105deg, transparent 41%, rgba(255, 226, 150, 0.9) 47%, #ffffff 50%, rgba(255, 226, 150, 0.9) 53%, transparent 59%),
+        linear-gradient(180deg, #f6ecd8 12%, #e0c796 48%, #b98f48 78%, #8f6a30 100%);
+      background-size: 250% 100%, 100% 100%;
+      animation: nameShine 4.5s ease-in-out 1s infinite both;
+    }
+    .wordmark-glow::after {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: linear-gradient(105deg, transparent 38%, rgba(255, 190, 90, 0.95) 50%, transparent 62%);
+      background-size: 250% 100%;
+      filter: blur(12px);
+      mix-blend-mode: screen;
+      animation: nameHalo 4.5s ease-in-out 1s infinite both;
+    }
+
+    @keyframes rimBreath {
+      0%, 100% {
+        filter:
+          drop-shadow(0 0 5px rgba(246, 212, 134, 0.58))
+          drop-shadow(0 0 16px rgba(214, 158, 62, 0.42))
+          drop-shadow(0 0 38px rgba(188, 120, 38, 0.24));
+      }
+      50% {
+        filter:
+          drop-shadow(0 0 8px rgba(255, 224, 150, 0.78))
+          drop-shadow(0 0 22px rgba(224, 168, 68, 0.54))
+          drop-shadow(0 0 48px rgba(200, 132, 44, 0.34));
+      }
+    }
+    .brothers-rim-glow {
+      animation: rimBreath 4.8s ease-in-out infinite;
+      will-change: filter;
+    }
+
+    @keyframes emblemPulse {
+      0%, 100% { filter: drop-shadow(0 0 18px rgba(216, 166, 74, 0.28)); }
+      50% { filter: drop-shadow(0 0 30px rgba(232, 180, 82, 0.48)); }
+    }
+    .emblem-glow {
+      animation: emblemPulse 5.2s ease-in-out infinite;
+    }
+
+    .btn-brass {
+      overflow: hidden;
+      position: relative;
+    }
+    .btn-brass::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 30%, rgba(255, 250, 232, 0.42) 50%, transparent 70%);
+      transform: translateX(-130%);
+      animation: btnGlint 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes btnGlint {
+      0%, 72% { transform: translateX(-130%); }
+      100% { transform: translateX(130%); }
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Cinematic Page-Load Entrance */
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(20px) scale(0.985); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes emblemReveal {
+      from { opacity: 0; transform: scale(0.92); filter: brightness(0.7); }
+      to   { opacity: 1; transform: scale(1); filter: brightness(1); }
+    }
+    .hero-emblem-enter {
+      animation: emblemReveal 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+    .hero-stagger-1 { animation: heroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.14s both; }
+    .hero-stagger-2 { animation: heroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both; }
+    .hero-stagger-3 { animation: heroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.42s both; }
+    .hero-stagger-4 { animation: heroFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.54s both; }
+
+    /* Animated brass corner ticks draw-in on scroll reveal */
+    .reveal.codex-frame::before,
+    .reveal.codex-frame::after,
+    .reveal.world-banner::before,
+    .reveal.world-banner::after {
+      width: 0;
+      height: 0;
+      opacity: 0;
+      transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.2s,
+                  height 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.2s,
+                  opacity 0.5s ease 0.15s;
+    }
+    .reveal.in-view.codex-frame::before,
+    .reveal.in-view.codex-frame::after,
+    .reveal.in-view.world-banner::before,
+    .reveal.in-view.world-banner::after {
+      width: 14px;
+      height: 14px;
+      opacity: 1;
+    }
+
+    /* Subtle cursor lantern sheen on banners & codex frames */
+    .spotlight-card {
+      --mx: 50%;
+      --my: 50%;
+    }
+    .spotlight-card .spotlight-layer {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      background: radial-gradient(380px circle at var(--mx) var(--my), rgba(226, 197, 136, 0.11), transparent 65%);
+    }
+    .spotlight-card:hover .spotlight-layer {
+      opacity: 1;
+    }
+
+    /* Weather canvases inside game banners */
+    .weather-canvas {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 6;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-emblem-enter, .hero-stagger-1, .hero-stagger-2, .hero-stagger-3, .hero-stagger-4,
+      .wordmark-glow, .wordmark-glow > span, .wordmark-glow::after, .brothers-rim-glow, .emblem-glow, .btn-brass::after {
+        animation: none !important;
+      }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+
+    /* 1. Arcane Lightning Flicker (3 Emblem & Skarnfall) */
+    @keyframes arcaneFlicker {
+      0%, 76%, 100% { opacity: 0; }
+      78% { opacity: 0.85; }
+      79.5% { opacity: 0.16; }
+      81.5% { opacity: 0.98; }
+      83.5% { opacity: 0.22; }
+      85% { opacity: 0; }
+    }
+    @keyframes boltCrack {
+      0%, 76%, 100% { opacity: 0; transform: scale(0.97); }
+      78% { opacity: 0.9; transform: scale(1); }
+      79.5% { opacity: 0.15; transform: scale(0.99); }
+      81.5% { opacity: 1; transform: scale(1.02); }
+      84.5% { opacity: 0; transform: scale(1); }
+    }
+    .arcane-flash-emblem {
+      pointer-events: none;
+      position: absolute;
+      left: 50%;
+      top: 49%;
+      width: 46%;
+      height: 46%;
+      transform: translate(-50%, -50%);
+      border-radius: 9999px;
+      background: radial-gradient(circle, rgba(208, 188, 255, 0.34) 0%, rgba(142, 96, 255, 0.16) 45%, transparent 72%);
+      filter: blur(18px);
+      animation: arcaneFlicker 4.8s ease-in-out infinite;
+      z-index: 2;
+    }
+    .arcane-bolt-emblem {
+      pointer-events: none;
+      position: absolute;
+      inset: 8%;
+      width: 84%;
+      height: 84%;
+      z-index: 12;
+      animation: boltCrack 4.6s ease-in-out infinite;
+      filter: drop-shadow(0 0 6px rgba(196, 168, 255, 0.95)) drop-shadow(0 0 14px rgba(138, 86, 255, 0.8));
+    }
+    .arcane-flash-banner {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 60% 65% at 62% 36%, rgba(212, 192, 255, 0.52) 0%, rgba(136, 92, 255, 0.24) 44%, transparent 74%);
+      animation: arcaneFlicker 2.9s ease-in-out 0.5s infinite;
+      z-index: 6;
+    }
+    .arcane-bolt-banner {
+      pointer-events: none;
+      position: absolute;
+      top: 0;
+      right: 6%;
+      width: 48%;
+      height: 75%;
+      z-index: 7;
+      animation: boltCrack 2.9s ease-in-out 0.5s infinite;
+      filter: drop-shadow(0 0 6px rgba(212, 192, 255, 0.95)) drop-shadow(0 0 14px rgba(138, 86, 255, 0.85));
+    }
+    #skarnfall:hover .arcane-flash-banner,
+    #skarnfall:hover .arcane-bolt-banner {
+      animation-duration: 2.6s;
+    }
+
+    /* 2. Rolling Wasteland Dust Haze (Dustborn) */
+    @keyframes dustDrift {
+      0%   { transform: translateX(-16%); opacity: 0.48; }
+      50%  { transform: translateX(8%);   opacity: 0.78; }
+      100% { transform: translateX(-16%); opacity: 0.48; }
+    }
+    .dust-haze {
+      pointer-events: none;
+      position: absolute;
+      left: -22%;
+      right: -22%;
+      bottom: -6%;
+      height: 62%;
+      background:
+        radial-gradient(ellipse 48% 66% at 22% 76%, rgba(238, 174, 92, 0.58) 0%, transparent 70%),
+        radial-gradient(ellipse 56% 64% at 62% 84%, rgba(218, 148, 68, 0.50) 0%, transparent 72%),
+        radial-gradient(ellipse 42% 54% at 86% 72%, rgba(232, 166, 86, 0.44) 0%, transparent 70%);
+      filter: blur(26px);
+      animation: dustDrift 13s ease-in-out infinite;
+      z-index: 6;
+    }
+
+    /* 3. Vintage Noir Neon Flicker (Syndicate City) */
+    @keyframes neonBuzz {
+      0%, 38%, 41%, 72%, 75%, 100% { opacity: 0.58; }
+      39.5% { opacity: 0.14; }
+      73% { opacity: 0.92; }
+      73.8% { opacity: 0.2; }
+      74.4% { opacity: 0.82; }
+    }
+    .noir-neon-glow {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 46% 52% at 78% 52%, rgba(236, 78, 68, 0.42) 0%, rgba(232, 168, 72, 0.18) 46%, transparent 72%),
+        radial-gradient(ellipse 34% 40% at 58% 68%, rgba(248, 194, 96, 0.28) 0%, transparent 68%);
+      animation: neonBuzz 5.4s linear infinite;
+      z-index: 6;
+    }
+
+    /* 4. Brass Hairline Forge Ignition on Scroll */
+    .forge-divider {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 80rem;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    .forge-line {
+      flex: 1;
+      height: 1px;
+      position: relative;
+      overflow: hidden;
+      background: rgba(200, 162, 90, 0.26);
+    }
+    .forge-line::after {
+      content: "";
+      position: absolute;
+      top: -1px;
+      bottom: -1px;
+      width: 48%;
+      background: linear-gradient(90deg, transparent, #fff0ba, #e2c588, transparent);
+      opacity: 0;
+    }
+    .forge-divider.in-view .forge-line-left::after {
+      animation: igniteLeft 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .forge-divider.in-view .forge-line-right::after {
+      animation: igniteRight 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes igniteLeft {
+      0%   { right: 0%; opacity: 1; }
+      100% { right: 110%; opacity: 0; }
+    }
+    @keyframes igniteRight {
+      0%   { left: 0%; opacity: 1; }
+      100% { left: 110%; opacity: 0; }
+    }
+    .forge-gem {
+      width: 8px;
+      height: 8px;
+      margin: 0 14px;
+      background: #d9b468;
+      transform: rotate(45deg);
+      box-shadow: 0 0 12px rgba(226, 197, 136, 0.7);
+      transition: transform 0.6s ease, box-shadow 0.6s ease;
+    }
+    .forge-divider.in-view .forge-gem {
+      box-shadow: 0 0 20px rgba(255, 232, 164, 0.95);
+    }
+
+    /* 5. Sliding Nav Indicator & Tactile Magnetic Brass CTAs */
+    #desktop-nav-links {
+      position: relative;
+    }
+    #nav-indicator {
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      height: 2px;
+      width: 0;
+      background: linear-gradient(90deg, #c8a25a, #ffe299, #c8a25a);
+      box-shadow: 0 0 10px rgba(226, 197, 136, 0.8);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+    .btn-brass {
+      transition: filter 0.25s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-brass:active {
+      transform: scale(0.97) !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .arcane-flash-emblem, .arcane-flash-banner, .dust-haze, .noir-neon-glow, .emblem-aura-spin, .emblem-img-glow {
+        animation: none !important;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="assets/tailwind.css">
 </head>
-<body class="studio">
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="index.html" aria-label="ThreeLegends Gaming home"><img src="assets/three-legends-emblem-sm.webp" width="256" height="256" alt="ThreeLegends Gaming"></a>
-    <nav aria-label="Main">
-      <a href="index.html" aria-current="page" class="hide-sm">Home</a>
-      <a href="dustborn.html">Dustborn</a>
-      <span class="nav-soon is-off" aria-disabled="true">Dark Alliance <small>(In Development)</small></span>
-      <span class="nav-soon is-off" aria-disabled="true">Syndicate City <small>(Coming Soon)</small></span>
-      <a class="discord" href="https://discord.gg/jhuXgywS7g" target="_blank" rel="noopener" aria-label="Join our Discord" title="Join our Discord"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></a>
-    </nav>
+<body class="antialiased selection:bg-[#c8a25a]/30 selection:text-[#f2ece1]">
+  <div id="scroll-progress"></div>
+
+  <!-- ============================================================
+       SINGLE-LINE CINEMATIC NAVIGATION
+       ============================================================ -->
+  <nav id="main-nav" class="fixed top-0 inset-x-0 z-50 transition-colors duration-300 bg-gradient-to-b from-black/90 via-black/55 to-transparent">
+    <div class="max-w-[1680px] mx-auto px-5 sm:px-10 lg:px-14 py-4 flex items-center justify-between gap-4">
+      <a href="#home" class="flex items-center gap-2.5 shrink-0">
+        <img src="assets/threelegends-emblem-3-sm.webp"
+             alt="ThreeLegends 3 emblem"
+             class="w-10 h-8 object-contain" />
+        <span class="font-monument text-sm tracking-[0.2em] uppercase text-[#f2ece1] whitespace-nowrap hidden sm:inline">
+          ThreeLegends
+        </span>
+      </a>
+
+      <div id="desktop-nav-links" class="hidden lg:flex items-center gap-6 lg:gap-8 text-[11px] font-medium tracking-[0.18em] uppercase">
+        <a href="#home" data-nav-section="home" class="nav-link text-[#e2c588] pb-0.5 whitespace-nowrap transition-colors">Home</a>
+        <a href="#dustborn" data-nav-section="dustborn" class="nav-link text-[#a59d93] hover:text-[#f2ece1] pb-0.5 whitespace-nowrap transition-colors">Dustborn</a>
+        <a href="#skarnfall" data-nav-section="skarnfall" class="nav-link text-[#a59d93] hover:text-[#f2ece1] pb-0.5 whitespace-nowrap transition-colors">Skarnfall</a>
+        <a href="#syndicate-city" data-nav-section="syndicate-city" class="nav-link text-[#a59d93] hover:text-[#f2ece1] pb-0.5 whitespace-nowrap transition-colors">Syndicate City</a>
+        <a href="#studio" data-nav-section="studio" class="nav-link text-[#a59d93] hover:text-[#f2ece1] pb-0.5 whitespace-nowrap transition-colors">Studio</a>
+        <span id="nav-indicator"></span>
+      </div>
+
+      <div class="flex items-center gap-3 shrink-0">
+        <a href="https://discord.gg/jhuXgywS7g" target="_blank" rel="noopener"
+          class="inline-flex items-center gap-2 px-3.5 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#f2ece1] border border-white/15 hover:border-[#5865F2] bg-black/45 hover:bg-[#5865F2]/20 transition rounded-[2px] whitespace-nowrap">
+          <svg class="w-3.5 h-3.5 fill-current text-[#8ea1e1]" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/>
+          </svg>
+          <span>Discord</span>
+        </a>
+
+        <button id="btn-mobile-menu" type="button" aria-label="Menu" aria-controls="mobile-menu" aria-expanded="false"
+          class="lg:hidden p-2 border border-white/15 text-[#f2ece1]">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-[#0a090c]/[0.98] border-b border-white/10 px-6 py-5 space-y-3 text-xs tracking-[0.2em] uppercase">
+      <a href="#home" class="block text-[#e2c588]">Home</a>
+      <a href="#dustborn" class="block text-[#a59d93]">Dustborn</a>
+      <a href="#skarnfall" class="block text-[#a59d93]">Skarnfall</a>
+      <a href="#syndicate-city" class="block text-[#a59d93]">Syndicate City</a>
+      <a href="#studio" class="block text-[#a59d93]">Three Brothers Studio</a>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HERO: 3-LEFT / NAME+SLOGAN-RIGHT ON PC & LANDSCAPE, CENTERED ON PHONE
+       ============================================================ -->
+  <header id="home" class="hero-first relative overflow-hidden border-b border-[#c8a25a]/15">
+    <!-- Crisp Obsidian Atmosphere -->
+    <div class="absolute inset-0"
+         style="background:
+           radial-gradient(ellipse 48% 66% at 28% 50%, rgba(200,162,90,0.13) 0%, rgba(20,16,24,0.45) 48%, #070608 100%),
+           radial-gradient(ellipse 44% 54% at 74% 46%, rgba(181,77,66,0.06) 0%, transparent 70%),
+           #070608;">
+    </div>
+
+    <!-- Whisper-Quiet Floating Embers -->
+    <canvas id="ember-canvas" class="pointer-events-none absolute inset-0 w-full h-full opacity-60"></canvas>
+
+    <!-- Full-Scale Widescreen Split Composition -->
+    <div class="relative z-10 w-full">
+      <div class="hero-grid">
+        <!-- LEFT (PC & Landscape) / TOP (Portrait Phone): Transparent 3 Emblem + Living Forge Aura Behind -->
+          <div id="hero-emblem-tilt" class="hero-emblem-box hero-emblem-enter relative flex items-center justify-center">
+            <!-- Rotating Molten-Gold & Arcane-Violet Atmospheric Aura Behind Logo -->
+            <div class="emblem-aura-spin"></div>
+            <div class="arcane-flash-emblem"></div>
+            <!-- Rising Forge & Arcane Sparks Behind Logo -->
+            <canvas id="emblem-sparks" class="pointer-events-none absolute inset-0 w-full h-full z-0"></canvas>
+            <!-- True Transparent Emblem with Silhouette-Hugging Rim Glow -->
+            <img src="assets/threelegends-emblem-3.webp"
+                 id="hero-emblem-img" fetchpriority="high" width="1840" height="1380" alt="ThreeLegends Gaming emblem"
+                 class="emblem-img-glow relative z-10 w-full h-full object-contain" />
+            <!-- Live 3-Zone World Effects Directly on the 3 (Dustborn Sandy Mist / Skarnfall Lightning / Syndicate Rain) -->
+            <canvas id="emblem-world-fx" class="pointer-events-none absolute inset-0 w-full h-full z-20"></canvas>
+          </div>
+
+        <!-- RIGHT (PC & Landscape) / BOTTOM (Portrait Phone): Monumental Name, Slogan & CTAs -->
+        <div class="hero-copy-col">
+          <div class="hero-stagger-1 hero-title-wrap flex flex-col items-center">
+            <h1 id="hero-title" class="wordmark-glow hero-title-scale font-monument font-bold uppercase whitespace-nowrap" data-text="ThreeLegends"><span>ThreeLegends</span></h1>
+            <div class="hero-gaming-row">
+              <span class="hero-gaming-text font-semibold uppercase text-[#c8a25a]">Gaming</span>
+            </div>
+          </div>
+
+          <p class="hero-stagger-2 hero-slogan-scale font-monument italic text-[#d7cfc2] tracking-wide">
+            The Ultimate 2D Experience
+          </p>
+
+          <div class="hero-stagger-3 hero-ctas">
+            <a href="https://dustborn.threelegendsgaming.com/" target="_blank" rel="noopener" class="btn-brass w-full sm:w-auto">
+              <span>Play Dustborn Free</span>
+            </a>
+
+            <a href="https://discord.gg/jhuXgywS7g" target="_blank" rel="noopener" class="btn-ghost w-full sm:w-auto">
+              <span>Join Discord</span>
+              <span class="text-[#c8a25a] border-l border-white/15 pl-3 text-[10px] tracking-[0.14em]">Free Gift</span>
+            </a>
+          </div>
+
+          <p class="hero-stagger-4 hero-note text-xs lg:text-sm tracking-[0.12em] uppercase text-[#a59d93]">
+            Plays in your browser on phone or PC · No download needed
+          </p>
+
+          <button type="button" data-action="gplay-notice"
+            class="hero-stagger-4 hero-gplay inline-flex items-center gap-2.5 px-4 py-1.5 border border-[#c8a25a]/30 hover:border-[#c8a25a]/70 bg-black/50 hover:bg-[#c8a25a]/10 text-[11px] tracking-[0.16em] uppercase text-[#d7cfc2] transition rounded-[2px]">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#e2c588" d="M3.61 1.814L13.793 12 3.61 22.186a1.52 1.52 0 0 1-.443-1.08V2.894c0-.417.167-.795.443-1.08zm11.24 11.24l2.742 2.742-11.17 6.387 8.428-9.129zm3.896-2.228l2.502 1.43c.72.412.72 1.076 0 1.488l-2.502 1.43-3.01-3.01 3.01-1.338zM6.422 1.817l11.17 6.387-2.742 2.742-8.428-9.129z"/>
+              </svg>
+            <span>Dustborn · <strong class="text-[#e2c588] font-semibold">Coming Soon to Google Play</strong></span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       OUR GAMES: ORIGINAL FULL-RES ARTWORK ON ALL 3 BANNERS
+       ============================================================ -->
+  <section id="dustborn" class="py-16 max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <div>
+        <div class="flex items-center gap-3 mb-2">
+          <span class="w-6 h-px bg-[#b54d42]"></span>
+          <span class="text-[11px] font-semibold tracking-[0.26em] uppercase text-[#c86a5e]">Our Games</span>
+        </div>
+        <h2 class="font-monument text-3xl sm:text-4xl font-bold text-[#f2ece1]">Explore Our Worlds</h2>
+      </div>
+      <p class="text-[11px] tracking-[0.2em] uppercase text-[#867e75]">Three Worlds · One Studio</p>
+    </div>
+
+    <!-- GAME 01: DUSTBORN (Original Full-Res Art) -->
+    <article class="reveal world-banner spotlight-card min-h-[410px] sm:min-h-[450px] flex items-end sm:items-center mb-6">
+      <div class="spotlight-layer"></div>
+      <div class="dust-haze"></div>
+      <canvas class="weather-canvas" data-weather="dustborn"></canvas>
+      <img loading="lazy" src="assets/world-dustborn-banner.webp"
+           alt="Dustborn post-apocalyptic wasteland key art"
+           class="banner-art" />
+      <div class="absolute inset-0 z-[2]"
+           style="background: linear-gradient(90deg, rgba(7,6,8,0.95) 0%, rgba(7,6,8,0.75) 44%, rgba(7,6,8,0.14) 100%), linear-gradient(180deg, transparent 55%, rgba(7,6,8,0.85) 100%);"></div>
+
+      <div class="relative z-10 p-7 sm:p-12 max-w-xl space-y-4">
+        <div class="flex flex-wrap items-center gap-3 text-[11px] tracking-[0.2em] uppercase">
+          <span class="text-[#c8a25a] font-semibold">Game 01 · Post-Apocalyptic RPG</span>
+          <span class="text-white/25">/</span>
+          <span class="text-[#f2ece1]">Playtest Open Now</span>
+        </div>
+
+        <h3 class="font-monument text-5xl sm:text-6xl font-bold tracking-wider uppercase text-[#f2ece1] leading-none">
+          Dustborn
+        </h3>
+
+        <p class="font-monument italic text-base sm:text-lg text-[#e2c588]">
+          Scavenge by day. Raid by night. Trust nobody.
+        </p>
+
+        <p class="text-sm sm:text-base text-[#cfc8be] leading-relaxed">
+          Lead a crew across twenty-four regions of wasteland, from the Outskirts to the Dust Throne.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a href="https://dustborn.threelegendsgaming.com/" target="_blank" rel="noopener" class="btn-brass">
+            <span>Play Now</span>
+          </a>
+          <a href="dustborn.html" class="btn-ghost">
+            <span>Explore Dustborn</span>
+          </a>
+          <button type="button" data-action="gplay-notice"
+            class="inline-flex items-center gap-2 px-4 py-3 border border-[#c8a25a]/35 bg-black/60 hover:border-[#c8a25a] hover:bg-[#c8a25a]/10 text-[11px] font-semibold tracking-[0.15em] uppercase text-[#e2c588] rounded-[2px] transition">
+            <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#e2c588" d="M3.61 1.814L13.793 12 3.61 22.186a1.52 1.52 0 0 1-.443-1.08V2.894c0-.417.167-.795.443-1.08zm11.24 11.24l2.742 2.742-11.17 6.387 8.428-9.129zm3.896-2.228l2.502 1.43c.72.412.72 1.076 0 1.488l-2.502 1.43-3.01-3.01 3.01-1.338zM6.422 1.817l11.17 6.387-2.742 2.742-8.428-9.129z"/>
+              </svg>
+            <span>Google Play · Coming Soon</span>
+          </button>
+        </div>
+      </div>
+    </article>
+
+    <!-- GAME 02 (SKARNFALL) & GAME 03 (SYNDICATE CITY) PAIRED BANNERS -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- GAME 02: SKARNFALL -->
+      <article id="skarnfall" class="reveal world-banner spotlight-card min-h-[380px] flex items-end">
+        <div class="spotlight-layer"></div>
+        <div class="arcane-flash-banner"></div>
+        <canvas class="weather-canvas" data-weather="arcane"></canvas>
+        <img loading="lazy" src="assets/world-skarnfall-banner.webp"
+             alt="Skarnfall dark fantasy key art"
+             class="banner-art" />
+        <div class="absolute inset-0 z-[2]"
+             style="background: linear-gradient(0deg, rgba(7,6,8,0.96) 0%, rgba(7,6,8,0.70) 48%, rgba(7,6,8,0.10) 100%);"></div>
+
+        <div class="relative z-10 p-7 sm:p-9 w-full space-y-3">
+          <div class="flex items-center justify-between gap-2 text-[10px] tracking-[0.2em] uppercase">
+            <span class="text-[#c8a25a] font-semibold">Game 02 · Dark Fantasy RPG</span>
+            <span class="px-2.5 py-0.5 border border-[#c8a25a]/40 bg-black/65 text-[#e2c588] whitespace-nowrap">In Development</span>
+          </div>
+
+          <h3 class="font-monument text-4xl font-bold tracking-wide uppercase text-[#f2ece1]">
+            Skarnfall
+          </h3>
+
+          <p class="text-sm text-[#cfc8be] leading-relaxed">
+            Master missions. Break your rivals. Raise an empire from the ash. Rise from Outcast to Legend across eight blood-soaked chapters.
+          </p>
+        </div>
+      </article>
+
+      <!-- GAME 03: SYNDICATE CITY -->
+      <article id="syndicate-city" class="reveal world-banner spotlight-card min-h-[380px] flex items-end">
+        <div class="spotlight-layer"></div>
+        <div class="noir-neon-glow"></div>
+        <canvas class="weather-canvas" data-weather="rain"></canvas>
+        <img loading="lazy" src="assets/world-syndicate-banner.webp"
+             alt="Syndicate City neo-noir crime RPG key art"
+             class="banner-art" />
+        <div class="absolute inset-0 z-[2]"
+             style="background: linear-gradient(0deg, rgba(7,6,8,0.96) 0%, rgba(7,6,8,0.70) 48%, rgba(7,6,8,0.10) 100%);"></div>
+
+        <div class="relative z-10 p-7 sm:p-9 w-full space-y-3">
+          <div class="flex items-center justify-between gap-2 text-[10px] tracking-[0.2em] uppercase">
+            <span class="text-[#c8a25a] font-semibold">Game 03 · Crime-Syndicate RPG</span>
+            <span class="px-2.5 py-0.5 border border-[#c8a25a]/40 bg-black/65 text-[#e2c588] whitespace-nowrap">Coming Soon</span>
+          </div>
+
+          <h3 class="font-monument text-4xl font-bold tracking-wide uppercase text-[#f2ece1]">
+            Syndicate City
+          </h3>
+
+          <p class="text-sm text-[#cfc8be] leading-relaxed">
+            Six crime families. One city. Pick your side and rise from street rookie to kingpin.
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="reveal forge-divider" aria-hidden="true">
+    <div class="forge-line forge-line-left"></div>
+    <span class="forge-gem"></span>
+    <div class="forge-line forge-line-right"></div>
   </div>
-</header>
 
-<main id="home">
-  <section class="studio-hero" aria-label="ThreeLegends Gaming">
-    <div class="wrap studio-hero__layout">
-      <img class="studio-hero__emblem" src="assets/three-legends-emblem.webp" width="768" height="768" alt="">
-      <div class="studio-hero__copy">
-        <div class="studio-hero__branding"><img class="studio-hero__logo" src="assets/threelegends-logo-full.webp" width="1953" height="772" alt="ThreeLegends Gaming. The Ultimate 2D experience" fetchpriority="high"></div>
-        <div class="btns"><a class="btn play-btn" href="https://dustborn.threelegendsgaming.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>Play Dustborn free</span></a><span class="gift-btn"><a class="btn ghost discord-btn" href="https://discord.gg/jhuXgywS7g" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg><span>Join our Discord</span></a><small>Free joining gift</small></span></div>
-        <p class="studio-hero__note">Plays in your browser on phone or PC. No download needed.</p>
+  <!-- ============================================================
+       NEW IN DUSTBORN — WITH ORIGINAL CRISP GAME ART
+       ============================================================ -->
+  <section class="py-16 max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+      <div>
+        <div class="flex items-center gap-3 mb-2">
+          <span class="w-6 h-px bg-[#b54d42]"></span>
+          <span class="text-[11px] font-semibold tracking-[0.26em] uppercase text-[#c86a5e]">New in Dustborn</span>
+        </div>
+        <h2 class="font-monument text-3xl sm:text-4xl font-bold text-[#f2ece1]">What's New</h2>
       </div>
+      <p class="text-[11px] tracking-[0.18em] uppercase text-[#867e75]">Live &amp; Upcoming Content</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <a href="dustborn.html#season-pass" class="world-banner min-h-[260px] flex items-end">
+        <img loading="lazy" src="https://dustborn.threelegendsgaming.com/assets/pass_premium.webp"
+             alt="Dustborn Season Pass artwork" class="banner-art" />
+        <div class="absolute inset-0" style="background: linear-gradient(0deg, rgba(7,6,8,0.96) 0%, rgba(7,6,8,0.62) 55%, rgba(7,6,8,0.18) 100%);"></div>
+        <div class="relative z-10 p-6 space-y-2">
+          <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#c8a25a]">Starts 1 January 2027</span>
+          <h3 class="font-monument text-2xl font-bold text-[#f2ece1]">Season Pass</h3>
+          <p class="text-sm text-[#cfc8be] leading-relaxed">Season 1, Rust &amp; Ruin: 50 tiers of rewards, with a free track for everyone.</p>
+        </div>
+      </a>
+
+      <a href="dustborn.html#abyss-tower" class="world-banner min-h-[260px] flex items-end">
+        <img loading="lazy" src="assets/dustborn/abyss_tower_entrance.webp"
+             alt="The Abyss Tower artwork" class="banner-art" />
+        <div class="absolute inset-0" style="background: linear-gradient(0deg, rgba(7,6,8,0.96) 0%, rgba(7,6,8,0.62) 55%, rgba(7,6,8,0.18) 100%);"></div>
+        <div class="relative z-10 p-6 space-y-2">
+          <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#c8a25a]">Unlocks at Level 100</span>
+          <h3 class="font-monument text-2xl font-bold text-[#f2ece1]">The Abyss Tower</h3>
+          <p class="text-sm text-[#cfc8be] leading-relaxed">An endless tower under the wasteland. Every floor is harder than the last.</p>
+        </div>
+      </a>
+
+      <a href="dustborn.html#end-game" class="world-banner min-h-[260px] flex items-end">
+        <img loading="lazy" src="https://dustborn.threelegendsgaming.com/assets/eg_banner_siege.webp"
+             alt="Dustborn End Game Areas artwork" class="banner-art" />
+        <div class="absolute inset-0" style="background: linear-gradient(0deg, rgba(7,6,8,0.96) 0%, rgba(7,6,8,0.62) 55%, rgba(7,6,8,0.18) 100%);"></div>
+        <div class="relative z-10 p-6 space-y-2">
+          <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#c8a25a]">Levels 200, 300 &amp; 500</span>
+          <h3 class="font-monument text-2xl font-bold text-[#f2ece1]">Three End Game Areas</h3>
+          <p class="text-sm text-[#cfc8be] leading-relaxed">Faction Siege, The Deadlands and Apex Hunts, built for strong crews.</p>
+        </div>
+      </a>
     </div>
   </section>
 
+  <!-- ============================================================
+       FREE WELCOME GIFT — CRISP 3-GAME TRIPTYCH + SIDE-BY-SIDE LAYOUT
+       ============================================================ -->
+  <section class="relative overflow-hidden border-y border-[#c8a25a]/20 py-16 md:py-20">
+    <!-- Seamless All-Games Panoramic Wallpaper -->
+    <img loading="lazy" src="assets/threelegends-panorama.webp"
+         alt="" aria-hidden="true"
+         class="absolute inset-0 w-full h-full object-cover object-center opacity-35" />
+    <div class="absolute inset-0"
+         style="background: linear-gradient(180deg, rgba(7,6,8,0.90) 0%, rgba(7,6,8,0.74) 50%, rgba(7,6,8,0.92) 100%);"></div>
 
-  <section class="band" id="games" aria-labelledby="games-title">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">Our games</p>
-        <h2 id="games-title">Explore our worlds</h2>
+    <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+      <div class="md:col-span-5 space-y-4">
+        <div class="flex items-center gap-3">
+          <span class="w-6 h-px bg-[#b54d42]"></span>
+          <span class="text-[11px] font-semibold tracking-[0.26em] uppercase text-[#e2877a]">Free Welcome Gift</span>
+        </div>
+        <h2 class="font-monument text-3xl lg:text-4xl font-bold text-[#f2ece1] leading-tight">
+          Join our Discord, get free rewards
+        </h2>
+        <p class="text-sm text-[#cfc8be] leading-relaxed">
+          Join our Discord, connect it inside Dustborn and claim a one-time welcome gift. Already in the Discord? You can claim too.
+        </p>
+        <div class="pt-1">
+          <a href="https://discord.gg/jhuXgywS7g" target="_blank" rel="noopener"
+            class="inline-flex items-center gap-2.5 px-6 py-3 bg-[#5865F2] hover:bg-[#4b57d6] text-white text-xs font-semibold tracking-[0.16em] uppercase rounded-[2px] transition">
+            <span>Join the Discord</span>
+          </a>
+        </div>
       </div>
-      <div class="games">
-        <div class="gcard dust feature">
-          <img src="assets/card-dustborn.webp" alt="" loading="lazy">
-          <div class="gbody">
-            <p class="meta">Game 01 · Post-apocalyptic RPG · Playtest open now</p>
-            <h3>Dustborn</h3>
-            <p>Scavenge by day. Raid by night. Trust nobody. Lead a crew across twenty-four regions of wasteland, from the Outskirts to the Dust Throne.</p>
-            <div class="btns"><a class="btn play-btn" href="https://dustborn.threelegendsgaming.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>Play now</span></a><a class="btn ghost" href="dustborn.html">Explore Dustborn</a></div>
+
+      <div class="md:col-span-7">
+        <div class="reveal codex-frame spotlight-card p-6 sm:p-8">
+          <div class="spotlight-layer"></div>
+          <div class="flex items-center justify-between border-b border-[#c8a25a]/20 pb-3.5 mb-5">
+            <span class="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#c8a25a]">Your Dustborn Gift</span>
+            <span class="text-[11px] tracking-[0.16em] uppercase text-[#867e75]">Starter Kit</span>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
+            <div class="border-l border-[#c8a25a]/40 pl-3">
+              <div class="font-monument text-lg sm:text-xl font-bold text-[#f2ece1]" data-count-target="1000000" data-count-suffix="">1,000,000</div>
+              <div class="text-[10px] uppercase tracking-wider text-[#a59d93] mt-0.5">Caps</div>
+            </div>
+            <div class="border-l border-[#c8a25a]/40 pl-3">
+              <div class="font-monument text-lg sm:text-xl font-bold text-[#f2ece1]" data-count-target="100" data-count-suffix="">100</div>
+              <div class="text-[10px] uppercase tracking-wider text-[#a59d93] mt-0.5">Scrip</div>
+            </div>
+            <div class="border-l border-[#c8a25a]/40 pl-3">
+              <div class="font-monument text-lg sm:text-xl font-bold text-[#f2ece1]" data-count-target="2" data-count-suffix="×">2×</div>
+              <div class="text-[10px] uppercase tracking-wider text-[#a59d93] mt-0.5">Energy Refills</div>
+            </div>
+            <div class="border-l border-[#c8a25a]/40 pl-3">
+              <div class="font-monument text-lg sm:text-xl font-bold text-[#f2ece1]" data-count-target="2" data-count-suffix="×">2×</div>
+              <div class="text-[10px] uppercase tracking-wider text-[#a59d93] mt-0.5">Ammo Refills</div>
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-3 border-t border-white/10">
+            <span class="text-xs text-[#b9b1a7]">In Dustborn, tap <strong class="text-[#f2ece1]">Connect Discord</strong> to claim.</span>
+            <a href="https://dustborn.threelegendsgaming.com/#/discord-reward" target="_blank" rel="noopener" class="btn-brass py-2.5 px-6">
+              <span>Claim in Dustborn</span>
+            </a>
           </div>
         </div>
-        <div class="gcard dark is-locked" aria-disabled="true">
-          <img src="assets/card-dark-alliance.webp" alt="" loading="lazy" style="object-position:center top">
-          <div class="gbody">
-            <p class="meta">Game 02 · Dark fantasy RPG</p>
-            <h3>Dark Alliance</h3>
-            <p class="game-status">(In Development)</p>
-            <p>Master missions. Break your rivals. Raise an empire from the ash. Rise from Outcast to Legend across eight blood-soaked chapters.</p>
-          </div>
-        </div>
-        <div class="gcard soon sc is-locked" id="syndicate-city" aria-disabled="true">
-          <img src="assets/card-syndicate-city.webp" alt="" loading="lazy">
-          <div class="gbody">
-            <p class="meta">Game 03 · Crime-syndicate RPG</p>
-            <h3>Syndicate City <span class="soon-tag">(Coming Soon)</span></h3>
-            <p>Six crime families. One city. Pick your side and rise from street rookie to kingpin.</p>
-          </div>
-        </div>
       </div>
     </div>
   </section>
 
-  <section class="band" id="whats-new" aria-labelledby="new-title">
-    <div class="wrap">
-      <div class="head"><p class="eyebrow">New in Dustborn</p><h2 id="new-title">What's new</h2></div>
-      <div class="news">
-        <a class="news-card" href="dustborn.html#season-pass"><img src="https://dustborn.threelegendsgaming.com/assets/pass_premium.webp" alt="" loading="lazy" width="1500" height="500"><div class="news-card__body"><p class="eyebrow">Starts 1 January 2027</p><h3>Season Pass</h3><p>Season 1, Rust &amp; Ruin: 50 tiers of rewards, with a free track for everyone.</p></div></a>
-        <a class="news-card" href="dustborn.html#abyss-tower"><img src="assets/dustborn/abyss_tower_entrance.webp" alt="" loading="lazy" width="1200" height="500"><div class="news-card__body"><p class="eyebrow">Unlocks at level 100</p><h3>The Abyss Tower</h3><p>An endless tower under the wasteland. Every floor is harder than the last.</p></div></a>
-        <a class="news-card" href="dustborn.html#end-game"><img src="https://dustborn.threelegendsgaming.com/assets/eg_banner_siege.webp" alt="" loading="lazy" width="1500" height="500"><div class="news-card__body"><p class="eyebrow">Levels 200, 300 and 500</p><h3>Three end game areas</h3><p>Faction Siege, The Deadlands and Apex Hunts, built for strong crews.</p></div></a>
-      </div>
-    </div>
-  </section>
-
-  <section class="band rewards" id="discord-rewards" aria-labelledby="rw-title">
-    <div class="wrap">
-      <div class="head"><p class="eyebrow">Free welcome gift</p><h2 id="rw-title">Join our Discord, get free rewards</h2><p class="muted">Join our Discord, connect it inside Dustborn and claim a one-time welcome gift.</p></div>
-      <div class="rw-games"><div class="rw-game"><h3>Your Dustborn gift</h3><p>Starter Kit · 1,000,000 caps · 100 scrip · 2 energy refills + 2 ammo refills</p><a class="btn ghost" href="https://dustborn.threelegendsgaming.com/#/discord-reward" target="_blank" rel="noopener">Claim in Dustborn</a></div></div>
-      <div class="rewards__instructions"><ol class="rw-steps"><li>Join our Discord.</li><li>In the game, tap <b>Connect Discord</b> and claim. Already in the Discord? You can claim too.</li></ol>
-      <div class="btns"><a class="btn discord-btn" href="https://discord.gg/jhuXgywS7g" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg><span>Join the Discord</span></a></div></div>
-    </div>
-  </section>
-
-  <section class="band" id="about" aria-labelledby="about-title">
-    <div class="wrap">
-      <div class="studio-about__intro">
-        <div class="head">
-          <p class="eyebrow">Who we are</p>
-          <h2 id="about-title">Three brothers, one studio</h2>
-          <p class="lead muted">We grew up playing the same games, arguing over the same bosses and trading the same loot. Now we build our own.</p>
-        </div>
-        <img src="assets/studio-brothers.webp" width="1200" height="800" alt="Illustration of the three brothers" loading="lazy">
-      </div>
-      <div class="who">
-        <div><h3>Who we are</h3><p>Three brothers who share one studio and one goal: make games we would play ourselves. We design, write, draw and build everything in-house.</p></div>
-        <div><h3>What we do</h3><p>Online role-playing games that live in your browser. No download and no install (For now). Check in a few times a day, run missions, fight rivals and build something together with your friends.</p></div>
-        <div><h3>How we work</h3><p>Every game gets its own world, its own painted art and its own rules. We put playable builds in front of players early and keep changing them based on what you tell us.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" aria-labelledby="pillars-title">
-    <div class="wrap">
-      <div class="head">
-        <p class="eyebrow">In every ThreeLegends Gaming game</p>
-        <h2 id="pillars-title">Play. Explore. Conquer.</h2>
-      </div>
-      <ul class="pillars">
-        <li><b>Epic quests</b><span>Missions and boss fights that carry you through a whole world, region by region.</span></li>
-        <li><b>Powerful loot</b><span>Weapons, rides, mounts and relics. Every upgrade shows up in your next fight.</span></li>
-        <li><b>Climb the ranks</b><span>Leaderboards, titles and trophies for the players who keep pushing.</span></li>
-        <li><b>Join a community</b><span>Crews, alliances, chat and bounties. You are never playing alone.</span></li>
-        <li><b>Play anywhere</b><span>Runs in the browser on phone and PC. Pick up where you left off.</span></li>
-      </ul>
-    </div>
-  </section>
-</main>
-<footer class="top">
-  <div class="wrap">
-    <a href="index.html"><img src="assets/three-legends-emblem-sm.webp" width="256" height="256" alt="ThreeLegends Gaming"></a>
-    <nav aria-label="Footer">
-      <a href="index.html" aria-current="page" class="hide-sm">Home</a>
-      <a href="dustborn.html">Dustborn</a>
-      <span class="nav-soon is-off" aria-disabled="true">Dark Alliance <small>(In Development)</small></span>
-      <span class="nav-soon is-off" aria-disabled="true">Syndicate City <small>(Coming Soon)</small></span>
-      <a class="discord" href="https://discord.gg/jhuXgywS7g" target="_blank" rel="noopener" aria-label="Join our Discord" title="Join our Discord"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></a>
-    </nav>
-    <span>© <span id="yr">2026</span> ThreeLegends Gaming</span>
+  <div class="reveal forge-divider" aria-hidden="true">
+    <div class="forge-line forge-line-left"></div>
+    <span class="forge-gem"></span>
+    <div class="forge-line forge-line-right"></div>
   </div>
-</footer>
-<script src="assets/site.js"></script>
-<script src="assets/fx.js" defer></script>
-<script src="assets/store.js"></script>
+
+  <!-- ============================================================
+       WHO WE ARE: ORIGINAL THREE BROTHERS ART + STUDIO MANIFESTO
+       ============================================================ -->
+  <section id="studio" class="py-20 max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="max-w-3xl mx-auto text-center mb-10 space-y-4">
+      <div class="inline-flex items-center gap-3">
+        <span class="w-6 h-px bg-[#b54d42]"></span>
+        <span class="text-[11px] font-semibold tracking-[0.26em] uppercase text-[#c86a5e]">Who We Are</span>
+        <span class="w-6 h-px bg-[#b54d42]"></span>
+      </div>
+
+      <h2 class="font-monument text-4xl sm:text-5xl font-bold text-[#f2ece1]">
+        Three brothers, one studio
+      </h2>
+
+      <p class="font-monument italic text-lg text-[#cfc8be] leading-relaxed">
+        “We grew up playing the same games, arguing over the same bosses and trading the same loot. Now we build our own.”
+      </p>
+    </div>
+
+    <!-- Original Three Brothers Art — Pure Body-Contour Physical Backlight (No Background) -->
+    <div class="reveal relative max-w-2xl mx-auto mb-12 flex justify-center">
+      <div class="relative flex justify-center pt-4 w-full">
+        <canvas id="brothers-dust" class="pointer-events-none absolute inset-0 w-full h-full z-0"></canvas>
+        <img loading="lazy" width="1200" height="800" src="assets/studio-brothers.webp"
+             alt="Original illustration of the three brothers behind ThreeLegends Gaming"
+             class="brothers-rim-glow relative z-10 max-h-[430px] w-auto object-contain" />
+        <div class="pointer-events-none absolute inset-x-0 bottom-0 h-16 z-20 bg-gradient-to-t from-[#070608] via-[#070608]/55 to-transparent"></div>
+      </div>
+    </div>
+
+    <!-- 3-Column Manifesto -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-10 border-t border-[#c8a25a]/20 pt-12">
+      <div class="space-y-3">
+        <span class="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#c8a25a]">I · Who We Are</span>
+        <p class="text-sm text-[#b9b1a7] leading-relaxed">
+          Three brothers who share one studio and one goal: make games we would play ourselves. We design, write, draw and build everything in-house.
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <span class="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#c8a25a]">II · What We Do</span>
+        <p class="text-sm text-[#b9b1a7] leading-relaxed">
+          Online role-playing games that live in your browser. No download and no install (for now). Check in a few times a day, run missions, fight rivals and build something together with your friends.
+        </p>
+      </div>
+
+      <div class="space-y-3">
+        <span class="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#c8a25a]">III · How We Work</span>
+        <p class="text-sm text-[#b9b1a7] leading-relaxed">
+          Every game gets its own world, its own painted art and its own rules. We put playable builds in front of players early and keep changing them based on what you tell us.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PLAY. EXPLORE. CONQUER. — HD COLLAGE OF ALL CURRENT GAMES
+       ============================================================ -->
+  <section class="relative overflow-hidden border-t border-[#c8a25a]/25 pt-0 md:pt-24 pb-20 md:pb-24 bg-[#070608]">
+    <!-- Mobile: Full-width sharp 16:9 panoramic wallpaper at natural aspect (zero pixel zoom) -->
+    <div class="relative md:hidden w-full aspect-video overflow-hidden">
+      <img loading="lazy" src="assets/threelegends-panorama.webp"
+           alt="Seamless panoramic wallpaper of Dustborn, Skarnfall, and Syndicate City"
+           class="w-full h-full object-cover" />
+      <div class="absolute inset-0"
+           style="background: linear-gradient(180deg, rgba(7,6,8,0.65) 0%, transparent 30%, rgba(7,6,8,0.45) 70%, #070608 100%);"></div>
+    </div>
+
+    <!-- Desktop / Landscape: Full-bleed razor-sharp panoramic wallpaper across the whole section -->
+    <img loading="lazy" src="assets/threelegends-panorama.webp"
+         alt="Seamless panoramic wallpaper of Dustborn, Skarnfall, and Syndicate City"
+         id="bottom-parallax-art" class="hidden md:block absolute -inset-y-12 inset-x-0 w-full h-[calc(100%+6rem)] object-cover object-center opacity-55 will-change-transform" />
+    <div class="hidden md:block absolute inset-0"
+         style="background: linear-gradient(180deg, #070608 0%, rgba(7,6,8,0.46) 36%, rgba(7,6,8,0.78) 78%, #070608 100%);"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="mb-12">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="w-6 h-px bg-[#b54d42]"></span>
+          <span class="text-[11px] font-semibold tracking-[0.26em] uppercase text-[#e2877a]">In Every ThreeLegends Gaming Game</span>
+        </div>
+        <h2 class="font-monument text-4xl sm:text-5xl font-bold text-[#f2ece1] drop-shadow-[0_4px_18px_rgba(0,0,0,0.85)]">
+          Play. Explore. Conquer.
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5">
+        <div class="bg-[#070608]/[0.72] backdrop-blur-[2px] border-t border-[#c8a25a]/70 p-5 space-y-2">
+          <span class="text-[10px] tracking-[0.22em] text-[#c8a25a]">01</span>
+          <h3 class="font-monument text-lg font-bold text-[#f2ece1]">Epic Quests</h3>
+          <p class="text-sm text-[#d6cfc6] leading-relaxed">
+            Missions and boss fights that carry you through a whole world, region by region.
+          </p>
+        </div>
+
+        <div class="bg-[#070608]/[0.72] backdrop-blur-[2px] border-t border-[#c8a25a]/70 p-5 space-y-2">
+          <span class="text-[10px] tracking-[0.22em] text-[#c8a25a]">02</span>
+          <h3 class="font-monument text-lg font-bold text-[#f2ece1]">Powerful Loot</h3>
+          <p class="text-sm text-[#d6cfc6] leading-relaxed">
+            Weapons, rides, mounts and relics. Every upgrade shows up in your next fight.
+          </p>
+        </div>
+
+        <div class="bg-[#070608]/[0.72] backdrop-blur-[2px] border-t border-[#c8a25a]/70 p-5 space-y-2">
+          <span class="text-[10px] tracking-[0.22em] text-[#c8a25a]">03</span>
+          <h3 class="font-monument text-lg font-bold text-[#f2ece1]">Climb the Ranks</h3>
+          <p class="text-sm text-[#d6cfc6] leading-relaxed">
+            Leaderboards, titles and trophies for the players who keep pushing.
+          </p>
+        </div>
+
+        <div class="bg-[#070608]/[0.72] backdrop-blur-[2px] border-t border-[#c8a25a]/70 p-5 space-y-2">
+          <span class="text-[10px] tracking-[0.22em] text-[#c8a25a]">04</span>
+          <h3 class="font-monument text-lg font-bold text-[#f2ece1]">Join a Community</h3>
+          <p class="text-sm text-[#d6cfc6] leading-relaxed">
+            Crews, alliances, chat and bounties. You are never playing alone.
+          </p>
+        </div>
+
+        <div class="bg-[#070608]/[0.72] backdrop-blur-[2px] border-t border-[#c8a25a]/70 p-5 space-y-2">
+          <span class="text-[10px] tracking-[0.22em] text-[#c8a25a]">05</span>
+          <h3 class="font-monument text-lg font-bold text-[#f2ece1]">Play Anywhere</h3>
+          <p class="text-sm text-[#d6cfc6] leading-relaxed">
+            Runs in the browser on phone and PC. Pick up where you left off.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="border-t border-white/10 bg-[#050406] py-10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] tracking-[0.16em] uppercase text-[#7c756d]">
+      <div class="flex items-center gap-3">
+        <img loading="lazy" src="assets/threelegends-emblem-3-sm.webp"
+             alt="ThreeLegends emblem" class="w-9 h-7 object-contain" />
+        <span class="font-monument text-[#cfc8be]">ThreeLegends Gaming</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-6">
+        <a href="#home" class="hover:text-[#e2c588] transition">Home</a>
+        <a href="dustborn.html" class="hover:text-[#e2c588] transition">Dustborn</a>
+        <a href="#skarnfall" class="hover:text-[#e2c588] transition">Skarnfall</a>
+        <a href="#syndicate-city" class="hover:text-[#e2c588] transition">Syndicate City</a>
+      </div>
+      <div>© <span id="yr">2026</span> ThreeLegends Gaming</div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="pointer-events-none fixed bottom-6 right-6 z-50 translate-y-4 opacity-0 transition-all duration-300 border border-[#c8a25a]/40 bg-[#0d0b10] px-4 py-3 text-xs tracking-wide text-[#f2ece1] shadow-2xl"></div>
+
+  <script>
+    (function () {
+      const scrollBar = document.getElementById('scroll-progress');
+      const mainNav = document.getElementById('main-nav');
+      document.getElementById('yr').textContent = new Date().getFullYear();
+      function fillSoftEllipse(g, e) {
+        g.save();
+        g.translate(e.x, e.y);
+        g.scale(1, e.ry / e.rx);
+        g.translate(-e.x, -e.y);
+        g.beginPath();
+        g.arc(e.x, e.y, e.rx, 0, Math.PI * 2);
+        g.fill();
+        g.restore();
+      }
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      window.addEventListener('scroll', () => {
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - doc.clientHeight;
+        scrollBar.style.width = (max > 0 ? (doc.scrollTop / max) * 100 : 0).toFixed(1) + '%';
+        if (doc.scrollTop > 40) {
+          mainNav.classList.add('bg-[#070608]/95', 'border-b', 'border-white/10');
+          mainNav.classList.remove('bg-gradient-to-b', 'from-black/90', 'via-black/55', 'to-transparent');
+        } else {
+          mainNav.classList.remove('bg-[#070608]/95', 'border-b', 'border-white/10');
+          mainNav.classList.add('bg-gradient-to-b', 'from-black/90', 'via-black/55', 'to-transparent');
+        }
+      }, { passive: true });
+
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.remove('translate-y-4', 'opacity-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.add('translate-y-4', 'opacity-0'), 2600);
+      }
+
+      const mobileBtn = document.getElementById('btn-mobile-menu');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileBtn.addEventListener('click', () => mobileBtn.setAttribute('aria-expanded', String(!mobileMenu.classList.toggle('hidden'))));
+      mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { mobileMenu.classList.add('hidden'); mobileBtn.setAttribute('aria-expanded', 'false'); }));
+
+      document.querySelectorAll('[data-action="gplay-notice"]').forEach(el =>
+        el.addEventListener('click', () => showToast('Dustborn for Android is coming soon to Google Play — join our Discord for launch updates.'))
+      );
+
+      const canvas = document.getElementById('ember-canvas');
+      const ctx = canvas.getContext('2d');
+      let embers = [];
+      let rafId = null;
+
+      function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        canvas.width = Math.max(1, Math.floor(rect.width));
+        canvas.height = Math.max(1, Math.floor(rect.height));
+        embers = Array.from({ length: 28 }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: 0.6 + Math.random() * 1.4,
+          vy: -(0.12 + Math.random() * 0.28),
+          vx: (Math.random() - 0.5) * 0.14,
+          a: 0.12 + Math.random() * 0.36
+        }));
+      }
+      function tickEmbers() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        for (const p of embers) {
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.y < -10) { p.y = canvas.height + 10; p.x = Math.random() * canvas.width; }
+          if (p.x < -10) p.x = canvas.width + 10;
+          if (p.x > canvas.width + 10) p.x = -10;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(218, 178, 102, ${p.a})`;
+          ctx.fill();
+        }
+        rafId = requestAnimationFrame(tickEmbers);
+      }
+      function startEmbers() {
+        resizeCanvas();
+        if (rafId) cancelAnimationFrame(rafId);
+        tickEmbers();
+      }
+      window.addEventListener('resize', resizeCanvas);
+      if (!calm) window.addEventListener('load', startEmbers);
+      if (!calm) startEmbers();
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealEls.forEach(el => io.observe(el));
+      } else {
+        revealEls.forEach(el => el.classList.add('in-view'));
+      }
+
+      // === A. Interactive 3D Tilt on Forged 3 Emblem ===
+      const heroSection = document.getElementById('home');
+      const emblemTilt = document.getElementById('hero-emblem-tilt');
+      let tiltTargetX = 0, tiltTargetY = 0, tiltCurrX = 0, tiltCurrY = 0;
+      if (heroSection && emblemTilt && !calm && window.matchMedia('(pointer: fine)').matches) {
+        heroSection.addEventListener('mousemove', (e) => {
+          const r = heroSection.getBoundingClientRect();
+          const nx = (e.clientX - r.left) / r.width - 0.5;
+          const ny = (e.clientY - r.top) / r.height - 0.5;
+          tiltTargetY = nx * 14;
+          tiltTargetX = -ny * 11;
+        });
+        heroSection.addEventListener('mouseleave', () => {
+          tiltTargetX = 0;
+          tiltTargetY = 0;
+        });
+        (function tiltLoop() {
+          tiltCurrX += (tiltTargetX - tiltCurrX) * 0.08;
+          tiltCurrY += (tiltTargetY - tiltCurrY) * 0.08;
+          emblemTilt.style.transform = `perspective(950px) rotateX(${tiltCurrX.toFixed(2)}deg) rotateY(${tiltCurrY.toFixed(2)}deg)`;
+          requestAnimationFrame(tiltLoop);
+        })();
+      }
+
+      // The name fills its column exactly, whatever serif font the device has
+      const heroTitle = document.getElementById('hero-title');
+      function fitTitle() {
+        const room = heroTitle.parentElement.clientWidth;
+        heroTitle.style.fontSize = '100px';
+        const size = 100 * room / heroTitle.offsetWidth;
+        heroTitle.style.fontSize = Math.floor(size * 0.985) + 'px';
+      }
+      fitTitle();
+      window.addEventListener('resize', fitTitle);
+
+      // === F. Live Sliding Gold Nav Indicator (Scrollspy) ===
+      const navLinks = Array.from(document.querySelectorAll('#desktop-nav-links .nav-link'));
+      const navIndicator = document.getElementById('nav-indicator');
+      const sectionIds = ['home', 'dustborn', 'skarnfall', 'syndicate-city', 'studio'];
+
+      function moveIndicator(activeLink) {
+        if (!navIndicator || !activeLink) return;
+        navLinks.forEach(l => {
+          l.classList.toggle('text-[#e2c588]', l === activeLink);
+          l.classList.toggle('text-[#a59d93]', l !== activeLink);
+        });
+        if (activeLink.offsetWidth > 0) {
+          navIndicator.style.width = activeLink.offsetWidth + 'px';
+          navIndicator.style.transform = `translateX(${activeLink.offsetLeft}px)`;
+        }
+      }
+
+      function updateScrollspy() {
+        const scrollPos = window.scrollY + window.innerHeight * 0.35;
+        let currentId = 'home';
+        for (const id of sectionIds) {
+          const sec = document.getElementById(id);
+          if (sec && sec.offsetTop <= scrollPos) currentId = id;
+        }
+        const match = navLinks.find(l => l.getAttribute('data-nav-section') === currentId) || navLinks[0];
+        moveIndicator(match);
+      }
+
+      window.addEventListener('scroll', updateScrollspy, { passive: true });
+      window.addEventListener('resize', updateScrollspy);
+      window.addEventListener('load', updateScrollspy);
+      navLinks.forEach(l => l.addEventListener('click', () => moveIndicator(l)));
+      updateScrollspy();
+      requestAnimationFrame(updateScrollspy);
+      setTimeout(updateScrollspy, 250);
+
+      // === G. Subtle Magnetic Pull on Brass CTAs (Desktop Fine Pointer) ===
+      if (window.matchMedia('(pointer: fine)').matches) {
+        document.querySelectorAll('.btn-brass').forEach(btn => {
+          btn.addEventListener('mousemove', (e) => {
+            const r = btn.getBoundingClientRect();
+            const dx = ((e.clientX - r.left) / r.width - 0.5) * 7;
+            const dy = ((e.clientY - r.top) / r.height - 0.5) * 5;
+            btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+          });
+          btn.addEventListener('mouseleave', () => {
+            btn.style.transform = 'translate3d(0, 0, 0)';
+          });
+        });
+      }
+
+      // === B. Cursor Lantern Sheen on Banners & Codex Cards ===
+      document.querySelectorAll('.spotlight-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        });
+      });
+
+      // === C. Scroll-Linked Parallax on Bottom Panoramic Wallpaper ===
+      const parallaxArt = document.getElementById('bottom-parallax-art');
+      if (parallaxArt && !calm) {
+        const parallaxSection = parallaxArt.parentElement;
+        window.addEventListener('scroll', () => {
+          const r = parallaxSection.getBoundingClientRect();
+          const vh = window.innerHeight || 800;
+          if (r.bottom > 0 && r.top < vh) {
+            const progress = (vh - r.top) / (vh + r.height) - 0.5;
+            parallaxArt.style.transform = `translate3d(0, ${(progress * -48).toFixed(1)}px, 0)`;
+          }
+        }, { passive: true });
+      }
+
+      // === D. Starter Kit Animated Count-Up on Scroll ===
+      const countEls = document.querySelectorAll('[data-count-target]');
+      if (countEls.length && !calm && 'IntersectionObserver' in window) {
+        const countIO = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            const target = Number(el.getAttribute('data-count-target')) || 0;
+            const suffix = el.getAttribute('data-count-suffix') || '';
+            const duration = target >= 1000 ? 1150 : 750;
+            const start = performance.now();
+            function step(now) {
+              const t = Math.min(1, (now - start) / duration);
+              const eased = 1 - Math.pow(1 - t, 3);
+              el.textContent = Math.round(target * eased).toLocaleString() + suffix;
+              if (t < 1) requestAnimationFrame(step);
+            }
+            requestAnimationFrame(step);
+            countIO.unobserve(el);
+          });
+        }, { threshold: 0.35 });
+        countEls.forEach(el => countIO.observe(el));
+      }
+
+      // === E. Living World Weather Canvases + Brothers Spotlight Dust Motes ===
+      const fxCanvases = [];
+      function buildBannerBolt(x1, y1, x2, y2, displace, depth) {
+        if (depth === 0) return [[x1, y1], [x2, y2]];
+        const mx = (x1 + x2) * 0.5 + (Math.random() - 0.5) * displace;
+        const my = (y1 + y2) * 0.5 + (Math.random() - 0.5) * displace;
+        const left = buildBannerBolt(x1, y1, mx, my, displace * 0.55, depth - 1);
+        const right = buildBannerBolt(mx, my, x2, y2, displace * 0.55, depth - 1);
+        return left.concat(right.slice(1));
+      }
+      function strokeBannerPoly(g, pts) {
+        g.beginPath();
+        g.moveTo(pts[0][0], pts[0][1]);
+        for (let i = 1; i < pts.length; i++) g.lineTo(pts[i][0], pts[i][1]);
+        g.stroke();
+      }
+
+      function setupFxCanvas(c, type) {
+        const ctx2 = c.getContext('2d');
+        const obj = {
+          el: c, ctx: ctx2, type, visible: false,
+          parts: [], clouds: [], roadDust: [], roadSand: [],
+          bolts: [], nextBoltAt: performance.now() + 500, flashAlpha: 0, flashX: 0.65, flashY: 0.25
+        };
+        function initSize() {
+          const r = c.parentElement.getBoundingClientRect();
+          c.width = Math.max(1, Math.floor(r.width));
+          c.height = Math.max(1, Math.floor(r.height));
+          const w = c.width, h = c.height;
+          const count = type === 'rain' ? 96 : type === 'brothers' ? 26 : 36;
+          obj.parts = Array.from({ length: count }, () => ({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: type === 'rain' ? (10 + Math.random() * 14) : (0.7 + Math.random() * 1.6),
+            vx: type === 'rain' ? -1.1 : (Math.random() - 0.5) * 0.35,
+            vy: type === 'rain' ? (5.5 + Math.random() * 4.5) : -(0.18 + Math.random() * 0.45),
+            a: 0.14 + Math.random() * 0.42,
+            phase: Math.random() * Math.PI * 2
+          }));
+
+          if (type === 'dustborn') {
+            // Moving warm wasteland sky clouds (upper half)
+            obj.clouds = Array.from({ length: 11 }, (_, i) => ({
+              x: (i / 11) * (w + 260) - 130,
+              y: h * (0.06 + Math.random() * 0.34),
+              rx: w * (0.14 + Math.random() * 0.14),
+              ry: h * (0.08 + Math.random() * 0.08),
+              vx: 0.28 + Math.random() * 0.38,
+              a: 0.09 + Math.random() * 0.09,
+              phase: Math.random() * Math.PI * 2
+            }));
+            // Sweeping low dust plumes rolling across the wasteland road (lower half)
+            obj.roadDust = Array.from({ length: 14 }, (_, i) => ({
+              x: (i / 14) * (w + 220) - 110,
+              y: h * (0.64 + Math.random() * 0.34),
+              rx: w * (0.11 + Math.random() * 0.13),
+              ry: h * (0.055 + Math.random() * 0.065),
+              vx: 0.75 + Math.random() * 0.95,
+              a: 0.11 + Math.random() * 0.11,
+              phase: Math.random() * Math.PI * 2
+            }));
+            // Fast blowing road grit/sand streaks across lower half
+            obj.roadSand = Array.from({ length: 48 }, () => ({
+              x: Math.random() * w,
+              y: h * (0.58 + Math.random() * 0.42),
+              r: 0.65 + Math.random() * 1.45,
+              vx: 1.5 + Math.random() * 2.1,
+              vy: (Math.random() - 0.5) * 0.28,
+              a: 0.18 + Math.random() * 0.34
+            }));
+          } else if (type === 'arcane') {
+            // Clearly visible rolling storm clouds across Skarnfall sky (silver-mist & arcane-violet)
+            obj.clouds = Array.from({ length: 14 }, (_, i) => ({
+              x: (i / 14) * (w + 260) - 130,
+              y: h * (0.05 + Math.random() * 0.44),
+              rx: w * (0.16 + Math.random() * 0.15),
+              ry: h * (0.08 + Math.random() * 0.08),
+              vx: 0.55 + Math.random() * 0.55,
+              a: 0.20 + Math.random() * 0.14,
+              tint: Math.random() > 0.42 ? 'violet' : 'mist',
+              phase: Math.random() * Math.PI * 2
+            }));
+          }
+        }
+        obj.initSize = initSize;
+        initSize();
+        fxCanvases.push(obj);
+      }
+
+      document.querySelectorAll('.weather-canvas').forEach(c => {
+        setupFxCanvas(c, c.getAttribute('data-weather'));
+      });
+      const brothersDust = document.getElementById('brothers-dust');
+      if (brothersDust) setupFxCanvas(brothersDust, 'brothers');
+      const emblemSparks = document.getElementById('emblem-sparks');
+      if (emblemSparks) { setupFxCanvas(emblemSparks, 'embers'); fxCanvases[fxCanvases.length - 1].visible = true; }
+
+      if ('IntersectionObserver' in window) {
+        const fxIO = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            const match = fxCanvases.find(o => o.el === entry.target);
+            if (match) match.visible = entry.isIntersecting;
+          });
+        }, { threshold: 0.05 });
+        fxCanvases.forEach(o => fxIO.observe(o.el));
+      } else {
+        fxCanvases.forEach(o => { o.visible = true; });
+      }
+
+      function resizeAllFx() { fxCanvases.forEach(o => o.initSize()); }
+      window.addEventListener('resize', resizeAllFx);
+      window.addEventListener('load', resizeAllFx);
+      setTimeout(resizeAllFx, 300);
+
+      let fxFrame = 0;
+      (function fxLoop(now) {
+        if (calm) return;
+        fxFrame += 0.025;
+        const vh = window.innerHeight || 900;
+        for (const o of fxCanvases) {
+          const parentRect = o.el.parentElement.getBoundingClientRect();
+          const inViewport = parentRect.bottom > -120 && parentRect.top < vh + 120;
+          if (!o.visible && !inViewport) continue;
+          const pw = Math.max(1, Math.floor(parentRect.width));
+          const ph = Math.max(1, Math.floor(parentRect.height));
+          if (Math.abs(o.el.width - pw) > 4 || Math.abs(o.el.height - ph) > 4) {
+            o.initSize();
+          }
+          const { ctx: g, el, type, parts } = o;
+          const w = el.width, h = el.height;
+          g.clearRect(0, 0, w, h);
+
+          // 1) Dustborn banner: moving sky clouds + sweeping road dust + blowing grit
+          if (type === 'dustborn') {
+            for (const c of o.clouds) {
+              c.x += c.vx;
+              if (c.x - c.rx > w + 40) { c.x = -c.rx - 20; c.y = h * (0.06 + Math.random() * 0.34); }
+              const p = 0.85 + 0.15 * Math.sin(fxFrame + c.phase);
+              const grad = g.createRadialGradient(c.x, c.y, 2, c.x, c.y, c.rx);
+              grad.addColorStop(0, `rgba(222, 168, 108, ${(c.a * p).toFixed(3)})`);
+              grad.addColorStop(0.55, `rgba(176, 118, 66, ${(c.a * 0.45 * p).toFixed(3)})`);
+              grad.addColorStop(1, 'rgba(176, 118, 66, 0)');
+              g.fillStyle = grad;
+              fillSoftEllipse(g, c);
+            }
+            for (const d of o.roadDust) {
+              d.x += d.vx;
+              if (d.x - d.rx > w + 40) { d.x = -d.rx - 20; d.y = h * (0.64 + Math.random() * 0.34); }
+              const p = 0.82 + 0.18 * Math.sin(fxFrame * 1.3 + d.phase);
+              const grad = g.createRadialGradient(d.x, d.y, 2, d.x, d.y, d.rx);
+              grad.addColorStop(0, `rgba(235, 178, 104, ${(d.a * p).toFixed(3)})`);
+              grad.addColorStop(0.55, `rgba(204, 136, 62, ${(d.a * 0.52 * p).toFixed(3)})`);
+              grad.addColorStop(1, 'rgba(204, 136, 62, 0)');
+              g.fillStyle = grad;
+              fillSoftEllipse(g, d);
+            }
+            for (const s of o.roadSand) {
+              s.x += s.vx;
+              s.y += s.vy + Math.sin(fxFrame * 1.6 + s.x * 0.015) * 0.22;
+              if (s.x > w + 10) { s.x = -10; s.y = h * (0.58 + Math.random() * 0.42); }
+              g.fillStyle = `rgba(246, 206, 136, ${s.a.toFixed(2)})`;
+              g.beginPath();
+              g.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+              g.fill();
+            }
+          }
+
+          // 2) Skarnfall banner: clearly moving storm clouds + frequent procedural forked arcane lightning
+          if (type === 'arcane') {
+            for (const c of o.clouds) {
+              c.x += c.vx;
+              if (c.x - c.rx > w + 40) { c.x = -c.rx - 20; c.y = h * (0.05 + Math.random() * 0.42); }
+              const pulse = 0.85 + 0.15 * Math.sin(fxFrame + c.phase);
+              const boost = 1 + o.flashAlpha * 1.15;
+              const grad = g.createRadialGradient(c.x, c.y, 2, c.x, c.y, c.rx);
+              if (c.tint === 'violet') {
+                grad.addColorStop(0, `rgba(168, 140, 224, ${Math.min(0.55, c.a * pulse * boost).toFixed(3)})`);
+                grad.addColorStop(0.55, `rgba(104, 82, 156, ${(c.a * 0.52 * pulse).toFixed(3)})`);
+                grad.addColorStop(1, 'rgba(60, 46, 96, 0)');
+              } else {
+                grad.addColorStop(0, `rgba(182, 174, 212, ${Math.min(0.46, c.a * 0.85 * pulse * boost).toFixed(3)})`);
+                grad.addColorStop(0.55, `rgba(98, 92, 128, ${(c.a * 0.45 * pulse).toFixed(3)})`);
+                grad.addColorStop(1, 'rgba(42, 38, 58, 0)');
+              }
+              g.fillStyle = grad;
+              fillSoftEllipse(g, c);
+            }
+
+            if (now >= o.nextBoltAt) {
+              const count = Math.random() < 0.55 ? 2 : 1;
+              o.flashX = 0.22 + Math.random() * 0.64;
+              o.flashY = 0.12 + Math.random() * 0.28;
+              o.flashAlpha = 0.52 + Math.random() * 0.30;
+              for (let k = 0; k < count; k++) {
+                const sx = w * (o.flashX + (Math.random() - 0.5) * 0.18);
+                const sy = h * (0.02 + Math.random() * 0.10);
+                const ex = sx + (Math.random() - 0.5) * w * 0.28;
+                const ey = h * (0.46 + Math.random() * 0.28);
+                const pts = buildBannerBolt(sx, sy, ex, ey, w * 0.085, 4);
+                const branches = [];
+                if (pts.length > 6) {
+                  const bi = 3 + Math.floor(Math.random() * (pts.length - 6));
+                  const bp = pts[bi];
+                  const bx = bp[0] + (Math.random() > 0.5 ? 1 : -1) * (w * (0.07 + Math.random() * 0.09));
+                  const by = bp[1] + h * (0.10 + Math.random() * 0.15);
+                  branches.push(buildBannerBolt(bp[0], bp[1], bx, by, w * 0.045, 3));
+                }
+                o.bolts.push({ pts, branches, born: now, ttl: 210 + Math.random() * 190, width: 1.5 + Math.random() * 0.9 });
+              }
+              o.nextBoltAt = now + (Math.random() < 0.42 ? (180 + Math.random() * 260) : (850 + Math.random() * 1050));
+            }
+            if (o.flashAlpha > 0.01) {
+              const fg = g.createRadialGradient(w * o.flashX, h * o.flashY, 4, w * o.flashX, h * o.flashY, w * 0.36);
+              fg.addColorStop(0, `rgba(226, 212, 255, ${(o.flashAlpha * 0.42).toFixed(3)})`);
+              fg.addColorStop(0.5, `rgba(142, 96, 255, ${(o.flashAlpha * 0.20).toFixed(3)})`);
+              fg.addColorStop(1, 'rgba(120, 76, 240, 0)');
+              g.fillStyle = fg;
+              g.fillRect(0, 0, w, h);
+              o.flashAlpha *= 0.85;
+            }
+            o.bolts = o.bolts.filter(b => now - b.born < b.ttl);
+            if (o.bolts.length) {
+              g.save();
+              g.lineCap = 'round';
+              g.lineJoin = 'round';
+              for (const b of o.bolts) {
+                const life = 1 - (now - b.born) / b.ttl;
+                const flick = 0.68 + 0.32 * Math.sin(now * 0.09);
+                const alpha = Math.min(1, life * 1.4) * flick;
+                g.shadowColor = 'rgba(156, 102, 255, 0.95)';
+                g.shadowBlur = 14;
+                g.strokeStyle = `rgba(186, 148, 255, ${(alpha * 0.82).toFixed(3)})`;
+                g.lineWidth = b.width * 2.2;
+                strokeBannerPoly(g, b.pts);
+
+                g.shadowBlur = 5;
+                g.strokeStyle = `rgba(248, 244, 255, ${(alpha * 0.95).toFixed(3)})`;
+                g.lineWidth = b.width;
+                strokeBannerPoly(g, b.pts);
+
+                for (const br of b.branches) {
+                  g.strokeStyle = `rgba(218, 194, 255, ${(alpha * 0.72).toFixed(3)})`;
+                  g.lineWidth = Math.max(0.75, b.width * 0.58);
+                  strokeBannerPoly(g, br);
+                }
+              }
+              g.restore();
+            }
+          }
+
+          // 3) Particles (Rain / Embers / Arcane Sparks / Brothers Dust)
+          for (const p of parts) {
+            p.x += p.vx;
+            p.y += p.vy;
+            if (type === 'rain') {
+              if (p.y > h + 20) { p.y = -20; p.x = Math.random() * (w + 60); }
+              if (p.x < -20) p.x = w + 10;
+              g.strokeStyle = `rgba(216, 228, 248, ${p.a * 0.65})`;
+              g.lineWidth = 1;
+              g.beginPath();
+              g.moveTo(p.x, p.y);
+              g.lineTo(p.x - 2.6, p.y + p.r);
+              g.stroke();
+            } else {
+              if (p.y < -12) { p.y = h + 12; p.x = Math.random() * w; }
+              if (p.x < -12) p.x = w + 12;
+              if (p.x > w + 12) p.x = -12;
+              const flicker = 0.65 + 0.35 * Math.sin(fxFrame + p.phase);
+              const alpha = p.a * flicker;
+              if (type === 'arcane') {
+                g.fillStyle = `rgba(176, 146, 255, ${alpha})`;
+              } else if (type === 'brothers') {
+                g.fillStyle = `rgba(244, 206, 126, ${alpha * 0.8})`;
+              } else {
+                g.fillStyle = `rgba(245, 162, 66, ${alpha})`;
+              }
+              g.beginPath();
+              g.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+              g.fill();
+            }
+          }
+        }
+        requestAnimationFrame(fxLoop);
+      })(performance.now());
+
+      // === H. Live 3-Zone World Effects Strictly Inside the Recessed Interior of the 3 ===
+      // Erodes the 3 PNG alpha inward so zero mist/lightning/rain spills onto the outer bevel or outside the 3.
+      const emblemWorldCanvas = document.getElementById('emblem-world-fx');
+      const heroEmblemImg = document.getElementById('hero-emblem-img');
+      if (emblemWorldCanvas && heroEmblemImg && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const ectx = emblemWorldCanvas.getContext('2d');
+        let ew = 1, eh = 1;
+        let sandClouds = [], sandGrains = [], logoRain = [], rainSplashes = [], activeBolts = [];
+        let nextBoltAt = performance.now() + 650;
+        let boltFlashAlpha = 0;
+        let erodedMaskCanvas = null;
+
+        function buildErodedMask() {
+          if (!heroEmblemImg.complete || !heroEmblemImg.naturalWidth) return null;
+          const mw = 240, mh = 180;
+          const c = document.createElement('canvas');
+          c.width = mw; c.height = mh;
+          const g = c.getContext('2d');
+          g.drawImage(heroEmblemImg, 0, 0, mw, mh);
+          const imgData = g.getImageData(0, 0, mw, mh);
+          const src = imgData.data;
+          const solid = new Uint8Array(mw * mh);
+          for (let i = 0; i < mw * mh; i++) solid[i] = src[i * 4 + 3] >= 242 ? 1 : 0;
+          // Erode inward by 5px (~24px at full res) so effects stay cleanly inside the recessed 3 chambers
+          const rad = 5;
+          const out = new Uint8ClampedArray(src.length);
+          for (let y = 0; y < mh; y++) {
+            for (let x = 0; x < mw; x++) {
+              let ok = 1;
+              if (x < rad || x >= mw - rad || y < rad || y >= mh - rad) {
+                ok = 0;
+              } else {
+                for (let dy = -rad; dy <= rad && ok; dy += 2) {
+                  const row = (y + dy) * mw;
+                  for (let dx = -rad; dx <= rad; dx += 2) {
+                    if (!solid[row + x + dx]) { ok = 0; break; }
+                  }
+                }
+              }
+              const idx = (y * mw + x) * 4;
+              out[idx] = 255; out[idx + 1] = 255; out[idx + 2] = 255;
+              out[idx + 3] = ok ? 255 : 0;
+            }
+          }
+          g.putImageData(new ImageData(out, mw, mh), 0, 0);
+          return c;
+        }
+
+        function getContainRect() {
+          const nw = heroEmblemImg.naturalWidth || 4;
+          const nh = heroEmblemImg.naturalHeight || 3;
+          const scale = Math.min(ew / nw, eh / nh);
+          const dw = nw * scale;
+          const dh = nh * scale;
+          return { dx: (ew - dw) * 0.5, dy: (eh - dh) * 0.5, dw, dh };
+        }
+
+        function initEmblemWorldFx() {
+          const r = emblemWorldCanvas.parentElement.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2);
+          ew = Math.max(1, Math.floor(r.width));
+          eh = Math.max(1, Math.floor(r.height));
+          emblemWorldCanvas.width = Math.floor(ew * dpr);
+          emblemWorldCanvas.height = Math.floor(eh * dpr);
+          ectx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+          // Top zone: very light, subtle warm sandy mist strictly inside upper Dustborn chamber
+          sandClouds = Array.from({ length: 6 }, (_, i) => ({
+            x: ew * (0.26 + (i / 6) * 0.36),
+            y: eh * (0.18 + Math.random() * 0.13),
+            rx: ew * (0.06 + Math.random() * 0.045),
+            ry: eh * (0.028 + Math.random() * 0.02),
+            vx: 0.20 + Math.random() * 0.22,
+            a: 0.055 + Math.random() * 0.05,
+            phase: Math.random() * Math.PI * 2
+          }));
+          sandGrains = Array.from({ length: 16 }, () => ({
+            x: ew * (0.26 + Math.random() * 0.36),
+            y: eh * (0.16 + Math.random() * 0.16),
+            r: 0.45 + Math.random() * 0.85,
+            vx: 0.55 + Math.random() * 0.75,
+            vy: (Math.random() - 0.5) * 0.12,
+            a: 0.11 + Math.random() * 0.19
+          }));
+
+          // Bottom zone: very light, steady & consistent noir drizzle strictly inside bottom Syndicate City chamber
+          logoRain = Array.from({ length: 56 }, (_, i) => ({
+            x: ew * (0.26 + ((i % 14) / 14) * 0.36 + (Math.random() - 0.5) * 0.025),
+            y: eh * (0.65 + (Math.floor(i / 14) / 4) * 0.21 + Math.random() * 0.04),
+            len: 6 + Math.random() * 6.5,
+            vx: -0.78 - Math.random() * 0.22,
+            vy: 3.9 + Math.random() * 1.4,
+            a: 0.11 + Math.random() * 0.11
+          }));
+          rainSplashes = Array.from({ length: 5 }, () => ({
+            x: ew * (0.29 + Math.random() * 0.30),
+            y: eh * (0.81 + Math.random() * 0.04),
+            r: Math.random() * 2.5,
+            maxR: 2.0 + Math.random() * 2.2,
+            a: Math.random() * 0.35
+          }));
+        }
+
+        function buildBoltPath(x1, y1, x2, y2, displace, depth) {
+          if (depth === 0) return [[x1, y1], [x2, y2]];
+          const mx = (x1 + x2) * 0.5 + (Math.random() - 0.5) * displace;
+          const my = (y1 + y2) * 0.5 + (Math.random() - 0.5) * displace;
+          const left = buildBoltPath(x1, y1, mx, my, displace * 0.55, depth - 1);
+          const right = buildBoltPath(mx, my, x2, y2, displace * 0.55, depth - 1);
+          return left.concat(right.slice(1));
+        }
+
+        function spawnArcaneBurst() {
+          const cx = ew * (0.50 + (Math.random() - 0.5) * 0.04);
+          const cy = eh * (0.49 + (Math.random() - 0.5) * 0.035);
+          const boltCount = Math.random() < 0.55 ? 1 : 2;
+          const ttl = 135 + Math.random() * 130;
+          const born = performance.now();
+          boltFlashAlpha = 0.22 + Math.random() * 0.14;
+
+          for (let i = 0; i < boltCount; i++) {
+            const angle = Math.random() * Math.PI * 2;
+            const dist = Math.min(ew, eh) * (0.07 + Math.random() * 0.075);
+            const sx = cx + (Math.random() - 0.5) * ew * 0.045;
+            const sy = cy + (Math.random() - 0.5) * eh * 0.04;
+            const ex = cx + Math.cos(angle) * dist * 1.05;
+            const ey = cy + Math.sin(angle) * dist * 0.82;
+            const mainPts = buildBoltPath(sx, sy, ex, ey, Math.min(ew, eh) * 0.042, 4);
+            const branches = [];
+            if (mainPts.length > 6) {
+              const bIdx = 3 + Math.floor(Math.random() * (mainPts.length - 6));
+              const bp = mainPts[bIdx];
+              const ba = angle + (Math.random() > 0.5 ? 0.6 : -0.6);
+              const bd = dist * (0.35 + Math.random() * 0.2);
+              branches.push(buildBoltPath(bp[0], bp[1], bp[0] + Math.cos(ba) * bd, bp[1] + Math.sin(ba) * bd, Math.min(ew, eh) * 0.024, 3));
+            }
+            activeBolts.push({ pts: mainPts, branches, born, ttl, width: 0.85 + Math.random() * 0.5 });
+          }
+        }
+
+        function strokePoly(pts) {
+          ectx.beginPath();
+          ectx.moveTo(pts[0][0], pts[0][1]);
+          for (let i = 1; i < pts.length; i++) ectx.lineTo(pts[i][0], pts[i][1]);
+          ectx.stroke();
+        }
+
+        initEmblemWorldFx();
+        window.addEventListener('resize', initEmblemWorldFx);
+        window.addEventListener('load', initEmblemWorldFx);
+
+        let eTick = 0;
+        (function emblemFxLoop(now) {
+          eTick += 0.02;
+          ectx.clearRect(0, 0, ew, eh);
+
+          if (heroEmblemImg.complete && heroEmblemImg.naturalWidth > 0) {
+            if (!erodedMaskCanvas) erodedMaskCanvas = buildErodedMask();
+            ectx.globalCompositeOperation = 'source-over';
+
+            // 1) TOP ZONE: Subtle Dustborn Sandy Mist strictly inside upper chamber of the 3
+            ectx.save();
+            ectx.beginPath();
+            ectx.rect(ew * 0.24, eh * 0.14, ew * 0.40, eh * 0.20);
+            ectx.clip();
+            for (const c of sandClouds) {
+              c.x += c.vx;
+              if (c.x - c.rx > ew * 0.66) {
+                c.x = ew * 0.24 - c.rx;
+                c.y = eh * (0.17 + Math.random() * 0.13);
+              }
+              const pulse = 0.82 + 0.18 * Math.sin(eTick + c.phase);
+              const grad = ectx.createRadialGradient(c.x, c.y, 1, c.x, c.y, c.rx);
+              grad.addColorStop(0, `rgba(236, 184, 114, ${(c.a * pulse).toFixed(3)})`);
+              grad.addColorStop(0.55, `rgba(214, 148, 72, ${(c.a * 0.45 * pulse).toFixed(3)})`);
+              grad.addColorStop(1, 'rgba(214, 148, 72, 0)');
+              ectx.fillStyle = grad;
+              fillSoftEllipse(ectx, c);
+            }
+            for (const s of sandGrains) {
+              s.x += s.vx;
+              s.y += s.vy + Math.sin(eTick * 1.2 + s.x * 0.03) * 0.1;
+              if (s.x > ew * 0.65) { s.x = ew * 0.24; s.y = eh * (0.16 + Math.random() * 0.16); }
+              ectx.fillStyle = `rgba(246, 212, 146, ${s.a.toFixed(2)})`;
+              ectx.beginPath();
+              ectx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+              ectx.fill();
+            }
+            ectx.restore();
+
+            // 2) MIDDLE ZONE: Crisp, Restrained Arcane Lightning strictly inside middle chamber
+            if (now >= nextBoltAt) {
+              spawnArcaneBurst();
+              nextBoltAt = now + (Math.random() < 0.30 ? (210 + Math.random() * 260) : (1350 + Math.random() * 1250));
+            }
+            ectx.save();
+            ectx.beginPath();
+            ectx.rect(ew * 0.35, eh * 0.35, ew * 0.30, eh * 0.28);
+            ectx.clip();
+            if (boltFlashAlpha > 0.01) {
+              const g = ectx.createRadialGradient(ew * 0.50, eh * 0.49, 2, ew * 0.50, eh * 0.49, Math.min(ew, eh) * 0.14);
+              g.addColorStop(0, `rgba(235, 224, 255, ${(boltFlashAlpha * 0.42).toFixed(3)})`);
+              g.addColorStop(0.5, `rgba(154, 104, 255, ${(boltFlashAlpha * 0.24).toFixed(3)})`);
+              g.addColorStop(1, 'rgba(130, 80, 255, 0)');
+              ectx.fillStyle = g;
+              ectx.beginPath();
+              ectx.arc(ew * 0.50, eh * 0.49, Math.min(ew, eh) * 0.14, 0, Math.PI * 2);
+              ectx.fill();
+              boltFlashAlpha *= 0.84;
+            }
+            activeBolts = activeBolts.filter(b => now - b.born < b.ttl);
+            if (activeBolts.length) {
+              ectx.lineCap = 'round';
+              ectx.lineJoin = 'round';
+              for (const b of activeBolts) {
+                const life = 1 - (now - b.born) / b.ttl;
+                const flicker = 0.72 + 0.28 * Math.sin(now * 0.09);
+                const alpha = Math.min(1, life * 1.25) * flicker;
+
+                ectx.shadowColor = 'rgba(158, 102, 255, 0.85)';
+                ectx.shadowBlur = 7;
+                ectx.strokeStyle = `rgba(186, 148, 255, ${(alpha * 0.65).toFixed(3)})`;
+                ectx.lineWidth = b.width * 1.9;
+                strokePoly(b.pts);
+
+                ectx.shadowBlur = 3;
+                ectx.strokeStyle = `rgba(250, 245, 255, ${(alpha * 0.85).toFixed(3)})`;
+                ectx.lineWidth = b.width;
+                strokePoly(b.pts);
+
+                for (const br of b.branches) {
+                  ectx.strokeStyle = `rgba(220, 196, 255, ${(alpha * 0.58).toFixed(3)})`;
+                  ectx.lineWidth = Math.max(0.6, b.width * 0.55);
+                  strokePoly(br);
+                }
+              }
+            }
+            ectx.restore();
+
+            // 3) BOTTOM ZONE: Very Light, Consistent Noir Drizzle strictly inside bottom chamber
+            ectx.save();
+            ectx.beginPath();
+            ectx.rect(ew * 0.24, eh * 0.65, ew * 0.40, eh * 0.23);
+            ectx.clip();
+            ectx.lineCap = 'round';
+            for (const drop of logoRain) {
+              drop.x += drop.vx;
+              drop.y += drop.vy;
+              if (drop.y > eh * 0.88 || drop.x < ew * 0.23) {
+                drop.x = ew * (0.25 + Math.random() * 0.40);
+                drop.y = eh * (0.64 + Math.random() * 0.04);
+              }
+              ectx.strokeStyle = `rgba(222, 234, 250, ${drop.a.toFixed(2)})`;
+              ectx.lineWidth = 0.65;
+              ectx.beginPath();
+              ectx.moveTo(drop.x, drop.y);
+              ectx.lineTo(drop.x + drop.vx * 1.5, drop.y + drop.len);
+              ectx.stroke();
+            }
+            for (const sp of rainSplashes) {
+              sp.r += 0.16;
+              sp.a -= 0.028;
+              if (sp.a <= 0 || sp.r >= sp.maxR) {
+                sp.x = ew * (0.28 + Math.random() * 0.32);
+                sp.y = eh * (0.81 + Math.random() * 0.04);
+                sp.r = 0.35;
+                sp.a = 0.28;
+              }
+              ectx.strokeStyle = `rgba(235, 208, 156, ${(sp.a * 0.4).toFixed(2)})`;
+              ectx.lineWidth = 0.55;
+              ectx.beginPath();
+              ectx.ellipse(sp.x, sp.y, sp.r * 1.4, sp.r * 0.45, 0, 0, Math.PI * 2);
+              ectx.stroke();
+            }
+            ectx.restore();
+
+            // 4) ERODED INTERIOR PIXEL MASK: Strictly inside the 3, zero bleed onto outer bevel or background
+            const rect = getContainRect();
+            ectx.globalCompositeOperation = 'destination-in';
+            ectx.drawImage(erodedMaskCanvas || heroEmblemImg, rect.dx, rect.dy, rect.dw, rect.dh);
+            ectx.globalCompositeOperation = 'source-over';
+          }
+
+          requestAnimationFrame(emblemFxLoop);
+        })(performance.now());
+      }
+    })();
+  </script>
 </body>
 </html>
