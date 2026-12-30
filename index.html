@@ -215,20 +215,21 @@
     @media (min-width: 700px) and (min-aspect-ratio: 1/1) {
       .hero-first {
         --pad: clamp(16px, 2.2vw, 48px);
-        --box: min(64vw, (100svh - var(--nav) - 16px) * 1.3333);
+        --gap: 2.2vw;
+        --box: min(54vw, (100svh - var(--nav) - 16px) * 1.3333);
         display: flex;
         align-items: center;
         padding-bottom: 16px;
       }
       .hero-grid { flex-direction: row; align-items: center; width: 100%; }
-      .hero-emblem-box { margin: 0 calc(var(--box) * -0.135) 0 calc(var(--box) * -0.19); }
-      /* The dragon's wing reaches over the start of the name, so the name sits just under it */
-      .hero-copy-col { flex: 1; padding-top: calc(var(--box) * 0.09); }
-      .hero-title-scale { font-size: calc((100vw - var(--box) * 0.675 - var(--pad) * 2) / 9.2); }
+      .hero-emblem-box { margin: 0 calc(var(--gap) - var(--box) * 0.055) 0 calc(var(--box) * -0.19); }
+      /* The name starts to the right of the dragon's wing tip and the whole block is centred on the 3 */
+      .hero-copy-col { flex: 1; }
+      .hero-title-scale { font-size: calc((100vw - var(--box) * 0.755 - var(--gap) - var(--pad) * 2) / 9.2); }
       .hero-gaming-text { font-size: clamp(0.8rem, min(1.9vw, 3.4svh), 2.2rem); }
-      .hero-slogan-scale { font-size: clamp(1rem, min(2.1vw, 4svh), 2.5rem); margin: min(1.8svh, 1.2rem) 0 min(3.2svh, 2.2rem); }
-      .hero-note { margin-top: min(2.6svh, 1.5rem); }
-      .hero-gplay { margin-top: min(1.8svh, 0.9rem); }
+      .hero-slogan-scale { font-size: clamp(1rem, min(2.4vw, 4.6svh), 3rem); margin: min(2.4svh, 1.6rem) 0 min(4svh, 2.6rem); }
+      .hero-note { margin-top: min(3.2svh, 2rem); }
+      .hero-gplay { margin-top: min(2.2svh, 1.2rem); }
     }
     @media (min-width: 1100px) and (min-height: 700px) and (min-aspect-ratio: 1/1) {
       .hero-ctas { gap: 0.9vw; }
@@ -236,23 +237,8 @@
       #home .hero-note { font-size: clamp(14px, 0.95vw, 22px); }
       #home .hero-gplay { font-size: clamp(11px, 0.8vw, 19px); padding: 0.45vw 1.2vw; }
     }
-    /* PC and laptop: the name sits in the open space above the dragon's wing (which starts 25% down
-       the picture), the slogan and buttons sit below it, level with the lower half of the 3 */
-    @media (min-width: 700px) and (min-height: 481px) and (min-aspect-ratio: 1/1) {
-      .hero-emblem-box { margin-right: calc(var(--box) * -0.16); }
-      .hero-copy-col {
-        height: calc(var(--box) * 0.75);
-        padding: calc(var(--box) * 0.012) 0 calc(var(--box) * 0.075); /* ends level with the foot of the 3 */
-      }
-      .hero-title-scale { font-size: min(var(--box) * 0.12, (100vw - var(--box) * 0.65 - var(--pad) * 2) / 9.2); }
-      .hero-gaming-row { margin-top: 0; }
-      .hero-slogan-scale { font-size: clamp(1.2rem, min(2.7vw, 5svh), 3.1rem); margin: auto 0 min(4.4svh, 2.8rem); }
-      .hero-note { margin-top: min(4svh, 2.4rem); }
-      .hero-gplay { margin-top: min(2.6svh, 1.4rem); }
-    }
     @media (max-height: 480px) and (min-aspect-ratio: 1/1) {
       .hero-first { --nav: 60px; }
-      .hero-copy-col { padding-top: 0; }
       .hero-emblem-box { margin-right: calc(var(--box) * -0.05); }
       .hero-title-scale { font-size: calc((100vw - var(--box) * 0.76 - var(--pad) * 2) / 9.2); }
       .hero-ctas > a { padding: 10px 16px; font-size: 11px; }
@@ -1401,13 +1387,10 @@
 
       // The name fills its column exactly, whatever serif font the device has
       const heroTitle = document.getElementById('hero-title');
-      const wideHero = window.matchMedia('(min-width: 700px) and (min-height: 481px) and (min-aspect-ratio: 1/1)');
       function fitTitle() {
         const room = heroTitle.parentElement.clientWidth;
         heroTitle.style.fontSize = '100px';
-        let size = 100 * room / heroTitle.offsetWidth;
-        // On PC the name must also stay above the dragon's wing
-        if (wideHero.matches) size = Math.min(size, emblemTilt.offsetWidth * 0.12);
+        const size = 100 * room / heroTitle.offsetWidth;
         heroTitle.style.fontSize = Math.floor(size * 0.985) + 'px';
       }
       fitTitle();
