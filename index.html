@@ -121,64 +121,56 @@
       transform: scale(1.035);
     }
 
-    /* Responsive Hero Layout: Stacked on portrait phone, 3-Left / Text-Right on landscape phone + PC */
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 2rem;
-      align-items: center;
+    /* First screen. --box is the width of the emblem picture, which has empty space around the 3:
+       the art itself runs from 19% to 94.5% across it. */
+    .hero-first {
+      --nav: 68px;
+      --pad: 16px;
+      --box: min(130vw, (100svh - var(--nav) - 300px) * 1.3333);
+      min-height: 100svh;
+      padding: var(--nav) 0 20px;
     }
-    .hero-logo-col {
+    .hero-grid {
       display: flex;
-      justify-content: center;
+      flex-direction: column;
+      align-items: center;
+      padding: 0 var(--pad);
+    }
+    .hero-emblem-box {
+      width: var(--box);
+      aspect-ratio: 4 / 3;
+      flex: none;
+      margin: 0 -50vw -4% calc(-50vw - var(--box) * 0.10);
     }
     .hero-copy-col {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      min-width: 0;
       display: flex;
       flex-direction: column;
       align-items: center;
       text-align: center;
     }
-    .hero-rule {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      width: 13rem;
-      margin: 1.15rem 0;
-    }
-    .hero-rule::before,
-    .hero-rule::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: linear-gradient(90deg, transparent, rgba(200, 162, 90, 0.45), transparent);
-    }
-    .hero-ctas {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.75rem;
-      width: 100%;
-    }
-
+    .hero-title-wrap { width: 100%; }
+    /* The script sizes the name to fill its column; this is the size before it runs */
     .hero-title-scale {
-      font-size: clamp(2.1rem, 5.2vw, 5.6rem);
-      letter-spacing: 0.08em;
-      line-height: 0.98;
+      font-size: 10.4vw;
+      letter-spacing: 0.02em;
+      line-height: 1;
     }
     .hero-gaming-row {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 1rem;
-      margin-top: 0.75rem;
+      margin-top: 0.4rem;
       width: 100%;
     }
     .hero-gaming-row::before,
     .hero-gaming-row::after {
       content: "";
       flex: 1;
-      max-width: 110px;
       height: 1px;
       background: linear-gradient(90deg, transparent, rgba(200, 162, 90, 0.7));
     }
@@ -186,16 +178,67 @@
       background: linear-gradient(90deg, rgba(200, 162, 90, 0.7), transparent);
     }
     .hero-gaming-text {
-      font-size: clamp(0.85rem, 1.45vw, 1.65rem);
+      font-size: 1.05rem;
       letter-spacing: 0.48em;
       text-indent: 0.48em;
     }
     .hero-slogan-scale {
-      font-size: clamp(1.05rem, 1.55vw, 1.75rem);
+      font-size: 1.3rem;
+      line-height: 1.2;
+      margin: 0.6rem 0 1.1rem;
     }
-    .hero-emblem-box {
-      width: clamp(18rem, 42vw, 43rem);
-      aspect-ratio: 4 / 3;
+    .hero-ctas {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      width: 100%;
+    }
+    .hero-note { margin-top: 0.9rem; text-wrap: balance; }
+    .hero-gplay { margin-top: 0.7rem; }
+
+    @media (max-width: 479px) {
+      #home .hero-note { font-size: 10px; letter-spacing: 0.05em; }
+      #home .hero-gplay { font-size: 10px; letter-spacing: 0.07em; }
+    }
+    @media (min-width: 480px) {
+      .hero-ctas { flex-direction: row; justify-content: center; width: auto; }
+    }
+
+    /* Tablet held upright: still stacked, with room to breathe */
+    @media (min-width: 700px) {
+      .hero-first { --box: min(112vw, (100svh - var(--nav) - 400px) * 1.3333); }
+      .hero-gaming-text { font-size: 1.5rem; }
+      .hero-slogan-scale { font-size: 1.8rem; margin: 0.9rem 0 1.5rem; }
+    }
+
+    /* PC, laptop and phone held sideways: big 3 on the left, name and everything else to its right */
+    @media (min-width: 700px) and (min-aspect-ratio: 1/1) {
+      .hero-first {
+        --pad: clamp(16px, 2.2vw, 48px);
+        --box: min(64vw, (100svh - var(--nav) - 16px) * 1.3333);
+        display: flex;
+        align-items: center;
+        padding-bottom: 16px;
+      }
+      .hero-grid { flex-direction: row; align-items: center; width: 100%; }
+      .hero-emblem-box { margin: 0 calc(var(--box) * -0.135) 0 calc(var(--box) * -0.19); }
+      /* The dragon's wing reaches over the start of the name, so the name sits just under it */
+      .hero-copy-col { flex: 1; padding-top: calc(var(--box) * 0.09); }
+      .hero-title-scale { font-size: calc((100vw - var(--box) * 0.675 - var(--pad) * 2) / 9.2); }
+      .hero-gaming-text { font-size: clamp(0.8rem, min(1.9vw, 3.4svh), 2.2rem); }
+      .hero-slogan-scale { font-size: clamp(1rem, min(2.1vw, 4svh), 2.5rem); margin: min(1.8svh, 1.2rem) 0 min(3.2svh, 2.2rem); }
+      .hero-note { margin-top: min(2.6svh, 1.5rem); }
+      .hero-gplay { margin-top: min(1.8svh, 0.9rem); }
+    }
+    @media (min-width: 1100px) and (min-height: 700px) and (min-aspect-ratio: 1/1) {
+      .hero-ctas > a { padding: 18px 34px; font-size: 14px; }
+    }
+    @media (max-height: 480px) and (min-aspect-ratio: 1/1) {
+      .hero-first { --nav: 60px; }
+      .hero-copy-col { padding-top: 0; }
+      .hero-emblem-box { margin-right: calc(var(--box) * -0.05); }
+      .hero-title-scale { font-size: calc((100vw - var(--box) * 0.76 - var(--pad) * 2) / 9.2); }
+      .hero-ctas > a { padding: 10px 16px; font-size: 11px; }
     }
     @keyframes auraSpin {
       from { transform: translate(-50%, -50%) rotate(0deg); }
@@ -236,27 +279,7 @@
       animation: emblemContourPulse 4.6s ease-in-out infinite;
     }
 
-    @media (min-width: 700px) {
-      .hero-grid {
-        grid-template-columns: minmax(260px, 5fr) minmax(380px, 7fr);
-        gap: clamp(2rem, 4vw, 4.5rem);
-      }
-      .hero-logo-col {
-        justify-content: center;
-      }
-      .hero-copy-col {
-        align-items: center;
-        text-align: center;
-      }
-      .hero-ctas {
-        flex-direction: row;
-        justify-content: center;
-        width: auto;
-      }
-    }
-
     @media (max-width: 480px) {
-      .hero-title-scale { font-size: min(2.1rem, 8.2vw); letter-spacing: 0.05em; }
       #dustborn h3 { font-size: min(3rem, 11.5vw); }
     }
 
@@ -333,29 +356,50 @@
         grid-template-rows: repeat(3, 1fr);
       }
     }
-    @keyframes wordmarkSweep {
-      0% { background-position: 200% 50%; }
-      45% { background-position: -80% 50%; }
-      100% { background-position: -80% 50%; }
+    /* The name: a band of light runs through all the letters, with a glow that travels along with it */
+    @keyframes nameShine {
+      0% { background-position: 100% 0, 0 0; }
+      55%, 100% { background-position: 0% 0, 0 0; }
+    }
+    @keyframes nameHalo {
+      0% { background-position: 100% 0; }
+      55%, 100% { background-position: 0% 0; }
+    }
+    @keyframes nameGlow {
+      0%, 100% { filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 6px rgba(255, 170, 70, 0.12)); }
+      50% { filter: drop-shadow(0 3px 10px rgba(0, 0, 0, 0.8)) drop-shadow(0 0 20px rgba(255, 170, 70, 0.5)); }
     }
     .wordmark-glow {
-      background: linear-gradient(
-        110deg,
-        #b99c6b 0%,
-        #e9dec8 28%,
-        #fffaf0 42%,
-        #ffe39b 50%,
-        #fffaf0 58%,
-        #e9dec8 72%,
-        #b99c6b 100%
-      );
-      background-size: 240% 100%;
+      position: relative;
+      display: inline-block;
+      animation: nameGlow 4.5s ease-in-out infinite;
+    }
+    .wordmark-glow > span,
+    .wordmark-glow::after {
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
       -webkit-text-fill-color: transparent;
-      animation: wordmarkSweep 5.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
-      filter: drop-shadow(0 0 18px rgba(208, 162, 82, 0.24));
+      background-repeat: no-repeat;
+    }
+    .wordmark-glow > span {
+      display: inline-block;
+      background-image:
+        linear-gradient(105deg, transparent 41%, rgba(255, 226, 150, 0.9) 47%, #ffffff 50%, rgba(255, 226, 150, 0.9) 53%, transparent 59%),
+        linear-gradient(180deg, #f6ecd8 12%, #e0c796 48%, #b98f48 78%, #8f6a30 100%);
+      background-size: 250% 100%, 100% 100%;
+      animation: nameShine 4.5s ease-in-out 1s infinite both;
+    }
+    .wordmark-glow::after {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background-image: linear-gradient(105deg, transparent 38%, rgba(255, 190, 90, 0.95) 50%, transparent 62%);
+      background-size: 250% 100%;
+      filter: blur(12px);
+      mix-blend-mode: screen;
+      animation: nameHalo 4.5s ease-in-out 1s infinite both;
     }
 
     @keyframes rimBreath {
@@ -483,7 +527,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       .hero-emblem-enter, .hero-stagger-1, .hero-stagger-2, .hero-stagger-3, .hero-stagger-4,
-      .wordmark-glow, .brothers-rim-glow, .emblem-glow, .btn-brass::after {
+      .wordmark-glow, .wordmark-glow > span, .wordmark-glow::after, .brothers-rim-glow, .emblem-glow, .btn-brass::after {
         animation: none !important;
       }
       .reveal { opacity: 1 !important; transform: none !important; }
@@ -734,7 +778,7 @@
   <!-- ============================================================
        HERO: 3-LEFT / NAME+SLOGAN-RIGHT ON PC & LANDSCAPE, CENTERED ON PHONE
        ============================================================ -->
-  <header id="home" class="relative min-h-[92vh] flex items-center overflow-hidden pt-20 pb-12 border-b border-[#c8a25a]/15">
+  <header id="home" class="hero-first relative overflow-hidden border-b border-[#c8a25a]/15">
     <!-- Crisp Obsidian Atmosphere -->
     <div class="absolute inset-0"
          style="background:
@@ -747,10 +791,9 @@
     <canvas id="ember-canvas" class="pointer-events-none absolute inset-0 w-full h-full opacity-60"></canvas>
 
     <!-- Full-Scale Widescreen Split Composition -->
-    <div class="relative z-10 max-w-[1680px] w-full mx-auto px-5 sm:px-10 lg:px-14">
+    <div class="relative z-10 w-full">
       <div class="hero-grid">
         <!-- LEFT (PC & Landscape) / TOP (Portrait Phone): Transparent 3 Emblem + Living Forge Aura Behind -->
-        <div class="hero-logo-col">
           <div id="hero-emblem-tilt" class="hero-emblem-box hero-emblem-enter relative flex items-center justify-center">
             <!-- Rotating Molten-Gold & Arcane-Violet Atmospheric Aura Behind Logo -->
             <div class="emblem-aura-spin"></div>
@@ -759,45 +802,42 @@
             <canvas id="emblem-sparks" class="pointer-events-none absolute inset-0 w-full h-full z-0"></canvas>
             <!-- True Transparent Emblem with Silhouette-Hugging Rim Glow -->
             <img src="assets/threelegends-emblem-3.webp"
-                 id="hero-emblem-img" alt="ThreeLegends Gaming emblem"
+                 id="hero-emblem-img" fetchpriority="high" width="1840" height="1380" alt="ThreeLegends Gaming emblem"
                  class="emblem-img-glow relative z-10 w-full h-full object-contain" />
             <!-- Live 3-Zone World Effects Directly on the 3 (Dustborn Sandy Mist / Skarnfall Lightning / Syndicate Rain) -->
             <canvas id="emblem-world-fx" class="pointer-events-none absolute inset-0 w-full h-full z-20"></canvas>
           </div>
-        </div>
 
         <!-- RIGHT (PC & Landscape) / BOTTOM (Portrait Phone): Monumental Name, Slogan & CTAs -->
         <div class="hero-copy-col">
-          <div class="hero-stagger-1 w-full flex flex-col items-center">
-            <h1 class="wordmark-glow hero-title-scale font-monument font-bold uppercase pr-1 whitespace-nowrap">
-              ThreeLegends
-            </h1>
+          <div class="hero-stagger-1 hero-title-wrap flex flex-col items-center">
+            <h1 id="hero-title" class="wordmark-glow hero-title-scale font-monument font-bold uppercase whitespace-nowrap" data-text="ThreeLegends"><span>ThreeLegends</span></h1>
             <div class="hero-gaming-row">
               <span class="hero-gaming-text font-semibold uppercase text-[#c8a25a]">Gaming</span>
             </div>
           </div>
 
-          <p class="hero-stagger-2 hero-slogan-scale font-monument italic text-[#d7cfc2] tracking-wide mt-5 mb-8">
+          <p class="hero-stagger-2 hero-slogan-scale font-monument italic text-[#d7cfc2] tracking-wide">
             The Ultimate 2D Experience
           </p>
 
           <div class="hero-stagger-3 hero-ctas">
-            <a href="https://dustborn.threelegendsgaming.com/" target="_blank" rel="noopener" class="btn-brass lg:px-8 lg:py-4 lg:text-[13px] w-full sm:w-auto">
+            <a href="https://dustborn.threelegendsgaming.com/" target="_blank" rel="noopener" class="btn-brass w-full sm:w-auto">
               <span>Play Dustborn Free</span>
             </a>
 
-            <a href="https://discord.gg/jhuXgywS7g" target="_blank" rel="noopener" class="btn-ghost lg:px-7 lg:py-4 lg:text-[13px] w-full sm:w-auto">
+            <a href="https://discord.gg/jhuXgywS7g" target="_blank" rel="noopener" class="btn-ghost w-full sm:w-auto">
               <span>Join Discord</span>
               <span class="text-[#c8a25a] border-l border-white/15 pl-3 text-[10px] tracking-[0.14em]">Free Gift</span>
             </a>
           </div>
 
-          <p class="hero-stagger-4 mt-6 text-xs lg:text-sm tracking-[0.12em] uppercase text-[#867e75]">
+          <p class="hero-stagger-4 hero-note text-xs lg:text-sm tracking-[0.12em] uppercase text-[#a59d93]">
             Plays in your browser on phone or PC · No download needed
           </p>
 
           <button type="button" data-action="gplay-notice"
-            class="hero-stagger-4 mt-3.5 inline-flex items-center gap-2.5 px-4 py-1.5 border border-[#c8a25a]/30 hover:border-[#c8a25a]/70 bg-black/50 hover:bg-[#c8a25a]/10 text-[11px] tracking-[0.16em] uppercase text-[#d7cfc2] transition rounded-[2px]">
+            class="hero-stagger-4 hero-gplay inline-flex items-center gap-2.5 px-4 py-1.5 border border-[#c8a25a]/30 hover:border-[#c8a25a]/70 bg-black/50 hover:bg-[#c8a25a]/10 text-[11px] tracking-[0.16em] uppercase text-[#d7cfc2] transition rounded-[2px]">
             <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                 <path fill="#e2c588" d="M3.61 1.814L13.793 12 3.61 22.186a1.52 1.52 0 0 1-.443-1.08V2.894c0-.417.167-.795.443-1.08zm11.24 11.24l2.742 2.742-11.17 6.387 8.428-9.129zm3.896-2.228l2.502 1.43c.72.412.72 1.076 0 1.488l-2.502 1.43-3.01-3.01 3.01-1.338zM6.422 1.817l11.17 6.387-2.742 2.742-8.428-9.129z"/>
               </svg>
@@ -1341,6 +1381,17 @@
           requestAnimationFrame(tiltLoop);
         })();
       }
+
+      // The name fills its column exactly, whatever serif font the device has
+      const heroTitle = document.getElementById('hero-title');
+      function fitTitle() {
+        const room = heroTitle.parentElement.clientWidth;
+        heroTitle.style.fontSize = '100px';
+        const size = 100 * room / heroTitle.offsetWidth;
+        heroTitle.style.fontSize = Math.floor(size * 0.985) + 'px';
+      }
+      fitTitle();
+      window.addEventListener('resize', fitTitle);
 
       // === F. Live Sliding Gold Nav Indicator (Scrollspy) ===
       const navLinks = Array.from(document.querySelectorAll('#desktop-nav-links .nav-link'));
