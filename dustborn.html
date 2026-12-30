@@ -1,188 +1,1614 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Dustborn · ThreeLegends Gaming</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Dustborn: a post-apocalyptic online RPG by ThreeLegends Gaming. Scavenge by day. Raid by night. Trust nobody.">
-<meta name="theme-color" content="#0d0b0f">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Teko:wght@500;600;700&family=Archivo:wght@400;500;600;700&family=Archivo+Narrow:wght@500;600;700&family=Big+Shoulders+Stencil+Display:wght@700;800;900&family=Saira+Semi+Condensed:wght@400;500;600;700&family=Special+Elite&family=Pirata+One&family=Alegreya:wght@400;700&family=Limelight&family=Libre+Franklin:wght@400;600&display=swap">
-<link rel="stylesheet" href="assets/site.css">
-<link rel="stylesheet" href="assets/fx.css">
-<link rel="icon" href="favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
-<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-<meta property="og:image" content="https://www.threelegendsgaming.com/assets/og-emblem.png">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Dustborn · ThreeLegends Gaming</title>
+  <meta name="claude:viewport-fit-sides" content="cover">
+  <meta name="description" content="Dustborn: a post-apocalyptic online RPG by ThreeLegends Gaming. Scavenge by day. Raid by night. Trust nobody.">
+  <meta name="theme-color" content="#070608">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta property="og:image" content="assets/og-emblem.png">
+  <style>
+    :root {
+      --obsidian: #070608;
+      --obsidian-2: #0e0c10;
+      --brass: #c8a25a;
+      --brass-soft: #e2c588;
+      --brass-line: rgba(200, 162, 90, 0.24);
+      --ivory: #f2ece1;
+      --ash: #a59d93;
+      --crimson: #b54d42;
+      --discord: #5865F2;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      background-color: var(--obsidian);
+      color: var(--ivory);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    .font-monument {
+      font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, "Times New Roman", serif;
+    }
+
+    #scroll-progress {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      z-index: 80;
+      background: linear-gradient(90deg, rgba(200, 162, 90, 0.25), var(--brass-soft));
+    }
+
+    /* Architectural RPG Codex Frame */
+    .codex-frame {
+      position: relative;
+      border: 1px solid var(--brass-line);
+      background: rgba(13, 11, 15, 0.86);
+      transition: border-color 0.35s ease;
+    }
+    .codex-frame::before,
+    .codex-frame::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      pointer-events: none;
+      z-index: 20;
+    }
+    .codex-frame::before {
+      top: -1px;
+      left: -1px;
+      border-top: 1px solid var(--brass);
+      border-left: 1px solid var(--brass);
+    }
+    .codex-frame::after {
+      bottom: -1px;
+      right: -1px;
+      border-bottom: 1px solid var(--brass);
+      border-right: 1px solid var(--brass);
+    }
+    .codex-frame:hover {
+      border-color: rgba(200, 162, 90, 0.52);
+    }
+
+    /* Cursor Lantern Sheen */
+    .spotlight-card {
+      --mx: 50%;
+      --my: 50%;
+    }
+    .spotlight-card .spotlight-layer {
+      pointer-events: none;
+      position: absolute;
+      inset: 0;
+      z-index: 15;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      background: radial-gradient(360px circle at var(--mx) var(--my), rgba(226, 197, 136, 0.11), transparent 65%);
+    }
+    .spotlight-card:hover .spotlight-layer {
+      opacity: 1;
+    }
+
+    /* Magnetic Brass & Ghost Buttons */
+    .btn-brass {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 26px;
+      background: linear-gradient(180deg, #d7b269 0%, #b78d3e 100%);
+      color: #09080a;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      border: 1px solid #e7cb8d;
+      border-radius: 2px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: filter 0.25s ease, transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .btn-brass:hover { filter: brightness(1.08); }
+    .btn-brass:active { transform: scale(0.97) !important; }
+    .btn-brass::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 30%, rgba(255, 250, 232, 0.42) 50%, transparent 70%);
+      transform: translateX(-130%);
+      animation: btnGlint 6s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes btnGlint {
+      0%, 72% { transform: translateX(-130%); }
+      100% { transform: translateX(130%); }
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 22px;
+      background: rgba(10, 9, 12, 0.65);
+      color: var(--ivory);
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      border: 1px solid rgba(242, 236, 225, 0.24);
+      border-radius: 2px;
+      white-space: nowrap;
+      backdrop-filter: blur(6px);
+      transition: border-color 0.25s ease, background 0.25s ease;
+      cursor: pointer;
+    }
+    .btn-ghost:hover {
+      border-color: var(--brass);
+      background: rgba(200, 162, 90, 0.1);
+    }
+
+    /* Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Forge Hairline Ignition Dividers */
+    .forge-divider {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 80rem;
+      margin: 0 auto;
+      padding: 0 2rem;
+    }
+    .forge-line {
+      flex: 1;
+      height: 1px;
+      position: relative;
+      overflow: hidden;
+      background: rgba(200, 162, 90, 0.26);
+    }
+    .forge-line::after {
+      content: "";
+      position: absolute;
+      top: -1px;
+      bottom: -1px;
+      width: 48%;
+      background: linear-gradient(90deg, transparent, #fff0ba, #e2c588, transparent);
+      opacity: 0;
+    }
+    .forge-divider.in-view .forge-line-left::after {
+      animation: igniteLeft 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .forge-divider.in-view .forge-line-right::after {
+      animation: igniteRight 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes igniteLeft {
+      0%   { right: 0%; opacity: 1; }
+      100% { right: 110%; opacity: 0; }
+    }
+    @keyframes igniteRight {
+      0%   { left: 0%; opacity: 1; }
+      100% { left: 110%; opacity: 0; }
+    }
+    .forge-gem {
+      width: 8px;
+      height: 8px;
+      margin: 0 14px;
+      background: #d9b468;
+      transform: rotate(45deg);
+      box-shadow: 0 0 12px rgba(226, 197, 136, 0.7);
+    }
+
+    /* Sliding Nav Indicator */
+    #desktop-nav-links { position: relative; }
+    #nav-indicator {
+      position: absolute;
+      bottom: -4px;
+      left: 0;
+      height: 2px;
+      width: 0;
+      background: linear-gradient(90deg, #c8a25a, #ffe299, #c8a25a);
+      box-shadow: 0 0 10px rgba(226, 197, 136, 0.8);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    /* Emblem Glow + Entrance */
+    @keyframes heroFadeUp {
+      from { opacity: 0; transform: translateY(18px) scale(0.985); }
+      to   { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes dbEmblemPulse {
+      0%, 100% { filter: drop-shadow(0 0 14px rgba(226, 158, 66, 0.38)) drop-shadow(0 16px 32px rgba(0, 0, 0, 0.85)); }
+      50%      { filter: drop-shadow(0 0 26px rgba(242, 184, 88, 0.62)) drop-shadow(0 16px 32px rgba(0, 0, 0, 0.85)); }
+    }
+    .db-emblem-glow {
+      animation: dbEmblemPulse 4.6s ease-in-out infinite;
+    }
+    .hero-stagger-1 { animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both; }
+    .hero-stagger-2 { animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.22s both; }
+    .hero-stagger-3 { animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.34s both; }
+    .hero-stagger-4 { animation: heroFadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.46s both; }
+
+    /* Hide scrollbar for clean horizontal screenshot rail */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Zoomable Art Cards */
+    .zoom-card img {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .zoom-card:hover img {
+      transform: scale(1.04);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-stagger-1, .hero-stagger-2, .hero-stagger-3, .hero-stagger-4, .db-emblem-glow, .btn-brass::after {
+        animation: none !important;
+      }
+      .reveal { opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="assets/tailwind.css">
 </head>
-<body class="dustborn">
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="index.html" aria-label="ThreeLegends Gaming home"><img src="assets/three-legends-emblem-sm.webp" width="256" height="256" alt="ThreeLegends Gaming"></a>
-    <nav aria-label="Main">
-      <a href="index.html" class="hide-sm">Home</a>
-      <a href="dustborn.html" aria-current="page">Dustborn</a>
-      <span class="nav-soon is-off" aria-disabled="true">Dark Alliance <small>(In Development)</small></span>
-      <span class="nav-soon is-off" aria-disabled="true">Syndicate City <small>(Coming Soon)</small></span>
-      <a class="discord" href="https://discord.gg/jhuXgywS7g" target="_blank" rel="noopener" aria-label="Join our Discord" title="Join our Discord"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg></a>
-    </nav>
+<body class="antialiased selection:bg-[#c8a25a]/30 selection:text-[#f2ece1]">
+  <div id="scroll-progress"></div>
+
+  <!-- ============================================================
+       SINGLE-LINE STUDIO NAVIGATION
+       ============================================================ -->
+  <nav id="main-nav" class="fixed top-0 inset-x-0 z-50 transition-colors duration-300 bg-gradient-to-b from-black/90 via-black/60 to-transparent">
+    <div class="max-w-[1680px] mx-auto px-5 sm:px-10 lg:px-14 py-4 flex items-center justify-between gap-4">
+      <a href="index.html" class="flex items-center gap-2.5 shrink-0">
+        <img src="assets/threelegends-emblem-3-sm.webp"
+             alt="ThreeLegends 3 emblem"
+             class="w-10 h-8 object-contain" />
+        <span class="font-monument text-sm tracking-[0.2em] uppercase text-[#f2ece1] whitespace-nowrap hidden sm:inline">
+          ThreeLegends
+        </span>
+      </a>
+
+      <div id="desktop-nav-links" class="hidden xl:flex items-center gap-6 lg:gap-7 text-[11px] font-medium tracking-[0.18em] uppercase">
+        <a href="#hero" data-nav-section="hero" class="nav-link text-[#e2c588] pb-0.5 whitespace-nowrap transition-colors">Overview</a>
+        <a href="#screens" data-nav-section="screens" class="nav-link text-[#a59d93] hover:text-[#f2ece1] pb-0.5 whitespace-nowrap transition-colors">Screenshots</a>
+        <a href="#season-pass" data-nav-section="season-pass" class="nav-link text-[#a59d93] hover:text-[#f2ece1] pb-0.5 whitespace-nowrap transition-colors">Season Pass</a>
+        <a href="#abyss-tower" data-nav-section="abyss-tower" class="nav-link text-[#a59d93] hover:text-[#f2ece1] pb-0.5 whitespace-nowrap transition-colors">Abyss &amp; Endgame</a>
+        <a href="#heroes" data-nav-section="heroes" class="nav-link text-[#a59d93] hover:text-[#f2ece1] pb-0.5 whitespace-nowrap transition-colors">Heroes &amp; Art</a>
+        <span id="nav-indicator"></span>
+      </div>
+
+      <div class="flex items-center gap-2.5 shrink-0">
+        <a href="shop.html"
+          class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#e2c588] border border-[#c8a25a]/35 hover:border-[#c8a25a] bg-black/50 hover:bg-[#c8a25a]/10 transition rounded-[2px] whitespace-nowrap">
+          <span>Shop</span>
+        </a>
+        <a href="https://discord.gg/jhuXgywS7g" target="_blank" rel="noopener"
+          class="inline-flex items-center gap-2 px-3.5 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#f2ece1] border border-white/15 hover:border-[#5865F2] bg-black/45 hover:bg-[#5865F2]/20 transition rounded-[2px] whitespace-nowrap">
+          <svg class="w-3.5 h-3.5 fill-current text-[#8ea1e1]" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994.021-.041.001-.09-.041-.106a13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028z"/>
+          </svg>
+          <span>Discord</span>
+        </a>
+        <button id="btn-mobile-menu" type="button" aria-label="Menu" aria-controls="mobile-menu" aria-expanded="false"
+          class="xl:hidden p-2 border border-white/15 text-[#f2ece1]">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden xl:hidden bg-[#0a090c]/[0.98] border-b border-white/10 px-6 py-5 space-y-3 text-xs tracking-[0.2em] uppercase">
+      <a href="#hero" class="block text-[#e2c588]">Overview</a>
+      <a href="#screens" class="block text-[#a59d93]">Screenshots</a>
+      <a href="#season-pass" class="block text-[#a59d93]">Season Pass</a>
+      <a href="#abyss-tower" class="block text-[#a59d93]">The Abyss Tower</a>
+      <a href="#end-game" class="block text-[#a59d93]">End Game</a>
+      <a href="#heroes" class="block text-[#a59d93]">Heroes &amp; Art</a>
+      <a href="shop.html" class="block text-[#a59d93]">Shop</a>
+      <a href="index.html" class="block text-[#a59d93]">ThreeLegends Home</a>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       CINEMATIC DUSTBORN HERO + LIVE WASTELAND WEATHER
+       ============================================================ -->
+  <header id="hero" class="relative min-h-[92vh] flex items-center overflow-hidden pt-24 pb-16 border-b border-[#c8a25a]/20">
+    <!-- Full-Bleed Real Dustborn Loading Art -->
+    <picture class="absolute inset-0 w-full h-full">
+      <source media="(max-aspect-ratio: 4/5)" srcset="assets/dustborn/load_mobile.webp" />
+      <img src="assets/dustborn/load_pc.webp"
+           alt="Dustborn wasteland loading artwork"
+           class="w-full h-full object-cover object-center opacity-70" />
+    </picture>
+
+    <!-- Atmospheric Dark Vignette Scrim -->
+    <div class="absolute inset-0 z-[2]"
+         style="background:
+           radial-gradient(ellipse 64% 64% at 50% 42%, rgba(7,6,8,0.28) 0%, rgba(7,6,8,0.82) 72%, #070608 100%),
+           linear-gradient(180deg, rgba(7,6,8,0.75) 0%, rgba(7,6,8,0.22) 34%, rgba(7,6,8,0.78) 82%, #070608 100%);">
+    </div>
+
+    <!-- Live Wasteland Clouds, Road Dust & Rising Embers -->
+    <canvas id="hero-wasteland-fx" class="pointer-events-none absolute inset-0 w-full h-full z-[5]"></canvas>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-5 sm:px-8 w-full text-center flex flex-col items-center">
+      <div class="hero-stagger-1 inline-flex items-center gap-3 mb-6">
+        <span class="w-7 h-px bg-[#b54d42]"></span>
+        <span class="text-[11px] font-semibold tracking-[0.26em] uppercase text-[#e2c588]">Game 01 · A ThreeLegends Gaming Game</span>
+        <span class="w-7 h-px bg-[#b54d42]"></span>
+      </div>
+
+      <!-- Dustborn Official Emblem + Wordmark + Tagline Lockup -->
+      <div class="hero-stagger-1 flex flex-col md:flex-row items-center justify-center gap-5 md:gap-8 mb-6">
+        <div id="db-emblem-tilt" class="w-36 h-36 sm:w-44 sm:h-44 md:w-48 md:h-48 shrink-0 flex items-center justify-center">
+          <img src="assets/dustborn/emblem.webp"
+               alt="Dustborn emblem"
+               class="db-emblem-glow w-full h-full object-contain" />
+        </div>
+        <div class="flex flex-col items-center md:items-start text-center md:text-left">
+          <h1 class="sr-only">Dustborn</h1>
+          <img src="assets/dustborn/wordmark.webp"
+               alt="Dustborn"
+               class="max-w-[290px] sm:max-w-[420px] md:max-w-[480px] w-full h-auto drop-shadow-[0_8px_28px_rgba(0,0,0,0.9)]" />
+          <img src="assets/dustborn/tagline.webp"
+               alt="Scavenge by day. Raid by night. Trust nobody."
+               class="max-w-[260px] sm:max-w-[360px] w-full h-auto mt-2 opacity-95 drop-shadow-[0_4px_14px_rgba(0,0,0,0.9)]" />
+        </div>
+      </div>
+
+      <!-- Grounded Fact Strip -->
+      <div class="hero-stagger-2 flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-8 text-[11px] tracking-[0.18em] uppercase text-[#e6dfd5]">
+        <span class="px-3 py-1.5 border border-[#c8a25a]/30 bg-black/55 backdrop-blur-sm">Post-Apocalyptic RPG</span>
+        <span class="px-3 py-1.5 border border-[#c8a25a]/30 bg-black/55 backdrop-blur-sm">Online Multiplayer</span>
+        <span class="px-3 py-1.5 border border-[#c8a25a]/30 bg-black/55 backdrop-blur-sm">Phone &amp; PC Browser</span>
+        <span class="px-3 py-1.5 border border-[#b54d42]/60 bg-[#b54d42]/15 text-[#f2c4bd]">Status: Playtest Open</span>
+      </div>
+
+      <!-- Primary CTAs -->
+      <div class="hero-stagger-3 flex flex-wrap items-center justify-center gap-3 w-full">
+        <a href="https://dustborn.threelegendsgaming.com/" target="_blank" rel="noopener" class="btn-brass px-8 py-4 text-[13px]">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <span>Play Dustborn Free</span>
+        </a>
+        <a href="#screens" class="btn-ghost py-4">
+          <span>See It in Action</span>
+        </a>
+        <a href="https://discord.gg/jhuXgywS7g" target="_blank" rel="noopener" class="btn-ghost py-4">
+          <span>Join Discord</span>
+          <span class="text-[#c8a25a] border-l border-white/15 pl-3 text-[10px] tracking-[0.14em]">Free Gift</span>
+        </a>
+      </div>
+
+      <p class="hero-stagger-4 mt-6 text-xs tracking-[0.14em] uppercase text-[#a59d93]">
+        Free in your browser on phone or PC · No download needed
+      </p>
+
+      <button type="button" data-action="gplay-notice"
+        class="hero-stagger-4 mt-3 inline-flex items-center gap-2.5 px-4 py-1.5 border border-[#c8a25a]/35 hover:border-[#c8a25a]/80 bg-black/55 hover:bg-[#c8a25a]/10 text-[11px] tracking-[0.16em] uppercase text-[#d7cfc2] transition rounded-[2px]">
+        <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="#e2c588" d="M3.61 1.814L13.793 12 3.61 22.186a1.52 1.52 0 0 1-.443-1.08V2.894c0-.417.167-.795.443-1.08zm11.24 11.24l2.742 2.742-11.17 6.387 8.428-9.129zm3.896-2.228l2.502 1.43c.72.412.72 1.076 0 1.488l-2.502 1.43-3.01-3.01 3.01-1.338zM6.422 1.817l11.17 6.387-2.742 2.742-8.428-9.129z"/>
+        </svg>
+        <span>Android App · <strong class="text-[#e2c588] font-semibold">Coming Soon to Google Play</strong></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ============================================================
+       THE GAME: INTRO + KEY ART
+       ============================================================ -->
+  <section id="the-game" class="py-16 sm:py-20 max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-6 space-y-5 reveal">
+        <div class="flex items-center gap-3">
+          <span class="w-6 h-px bg-[#b54d42]"></span>
+          <span class="text-[11px] font-semibold tracking-[0.26em] uppercase text-[#c86a5e]">The Game</span>
+        </div>
+        <h2 class="font-monument text-3xl sm:text-5xl font-bold text-[#f2ece1] leading-tight">
+          The old world is buried. You were born on top of it.
+        </h2>
+        <p class="text-base text-[#e2dbd0] leading-relaxed">
+          Dustborn is an online RPG set in a burned-out wasteland. You lead a crew of scavengers, take jobs for caps and salvage, and fight your way through twenty-four regions, each one guarded by a boss.
+        </p>
+        <p class="text-sm sm:text-base text-[#a59d93] leading-relaxed">
+          Other players are out there too. Raid their camps for caps, put a price on their heads, or team up to bring down the roaming hordes. Build outposts that earn while you sleep, and turn salvage into guns and war rigs at the Workbench.
+        </p>
+      </div>
+
+      <div class="lg:col-span-6 reveal">
+        <button type="button"
+          class="codex-frame spotlight-card zoom-card block w-full overflow-hidden text-left cursor-zoom-in"
+          data-lightbox-src="https://dustborn.threelegendsgaming.com/assets/splash_ashes.webp"
+          data-lightbox-cap="War rigs on the road to the citadel">
+          <div class="spotlight-layer"></div>
+          <div class="aspect-video w-full overflow-hidden">
+            <img loading="lazy" src="https://dustborn.threelegendsgaming.com/assets/splash_ashes.webp"
+                 alt="Armored war rigs racing through the dust below a burning citadel"
+                 class="w-full h-full object-cover" />
+          </div>
+          <div class="px-5 py-3 flex items-center justify-between text-[11px] tracking-[0.16em] uppercase text-[#b9b1a7] bg-[#0b090d]">
+            <span>War rigs on the road to the citadel</span>
+            <span class="text-[#c8a25a]">Tap to Zoom</span>
+          </div>
+        </button>
+      </div>
+    </div>
+
+    <!-- LIFE IN THE WASTES: 8 CORE GAMEPLAY SYSTEMS -->
+    <div class="mt-16 sm:mt-20">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+        <div>
+          <div class="flex items-center gap-3 mb-2">
+            <span class="w-6 h-px bg-[#b54d42]"></span>
+            <span class="text-[11px] font-semibold tracking-[0.26em] uppercase text-[#c86a5e]">How It Plays</span>
+          </div>
+          <h3 class="font-monument text-3xl sm:text-4xl font-bold text-[#f2ece1]">Life in the Wastes</h3>
+        </div>
+        <p class="text-[11px] tracking-[0.2em] uppercase text-[#867e75]">Eight Core Systems</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="reveal codex-frame spotlight-card p-5 space-y-2">
+          <div class="spotlight-layer"></div>
+          <span class="text-[10px] tracking-[0.22em] text-[#c8a25a] uppercase">01 · Scavenge</span>
+          <h4 class="font-monument text-xl font-bold text-[#f2ece1]">Jobs</h4>
+          <p class="text-sm text-[#b9b1a7] leading-relaxed">Spend energy on jobs to earn caps, XP and salvage. Clear a whole region for a big payout.</p>
+        </div>
+        <div class="reveal codex-frame spotlight-card p-5 space-y-2">
+          <div class="spotlight-layer"></div>
+          <span class="text-[10px] tracking-[0.22em] text-[#c8a25a] uppercase">02 · Strength</span>
+          <h4 class="font-monument text-xl font-bold text-[#f2ece1]">Your Crew</h4>
+          <p class="text-sm text-[#b9b1a7] leading-relaxed">Everyone in your crew carries your best guns and rides. Hire drifters or bring friends to grow.</p>
+        </div>
+        <div class="reveal codex-frame spotlight-card p-5 space-y-2">
+          <div class="spotlight-layer"></div>
+          <span class="text-[10px] tracking-[0.22em] text-[#c8a25a] uppercase">03 · PvP</span>
+          <h4 class="font-monument text-xl font-bold text-[#f2ece1]">Raids</h4>
+          <p class="text-sm text-[#b9b1a7] leading-relaxed">From level 4, raid other crews. If your attack beats their defense, you take part of their unprotected caps.</p>
+        </div>
+        <div class="reveal codex-frame spotlight-card p-5 space-y-2">
+          <div class="spotlight-layer"></div>
+          <span class="text-[10px] tracking-[0.22em] text-[#c8a25a] uppercase">04 · Bounties</span>
+          <h4 class="font-monument text-xl font-bold text-[#f2ece1]">Hit List</h4>
+          <p class="text-sm text-[#b9b1a7] leading-relaxed">Put a price on a crew. Anyone who knocks them out claims the reward, whatever their level.</p>
+        </div>
+        <div class="reveal codex-frame spotlight-card p-5 space-y-2">
+          <div class="spotlight-layer"></div>
+          <span class="text-[10px] tracking-[0.22em] text-[#c8a25a] uppercase">05 · Alliances</span>
+          <h4 class="font-monument text-xl font-bold text-[#f2ece1]">Factions</h4>
+          <p class="text-sm text-[#b9b1a7] leading-relaxed">From level 5, join or start a faction. Share a treasury, go to war and hold regions together.</p>
+        </div>
+        <div class="reveal codex-frame spotlight-card p-5 space-y-2">
+          <div class="spotlight-layer"></div>
+          <span class="text-[10px] tracking-[0.22em] text-[#c8a25a] uppercase">06 · Passive Income</span>
+          <h4 class="font-monument text-xl font-bold text-[#f2ece1]">Outposts</h4>
+          <p class="text-sm text-[#b9b1a7] leading-relaxed">Outposts earn caps every hour, even while you are offline. Your safe protects them from raids.</p>
+        </div>
+        <div class="reveal codex-frame spotlight-card p-5 space-y-2">
+          <div class="spotlight-layer"></div>
+          <span class="text-[10px] tracking-[0.22em] text-[#c8a25a] uppercase">07 · Crafting</span>
+          <h4 class="font-monument text-xl font-bold text-[#f2ece1]">Workshop &amp; Bazaar</h4>
+          <p class="text-sm text-[#b9b1a7] leading-relaxed">Buy gear from the Trader, build stronger gear at the Workbench, or buy rare gear with scrip.</p>
+        </div>
+        <div class="reveal codex-frame spotlight-card p-5 space-y-2">
+          <div class="spotlight-layer"></div>
+          <span class="text-[10px] tracking-[0.22em] text-[#c8a25a] uppercase">08 · Daily Loop</span>
+          <h4 class="font-monument text-xl font-bold text-[#f2ece1]">Every Day</h4>
+          <p class="text-sm text-[#b9b1a7] leading-relaxed">Spin the Scav Wheel, check in to grow your streak, and finish contracts for scrip and grit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="reveal forge-divider" aria-hidden="true">
+    <div class="forge-line forge-line-left"></div>
+    <span class="forge-gem"></span>
+    <div class="forge-line forge-line-right"></div>
   </div>
-</header>
 
-<main>
-  <section class="ghero" aria-labelledby="db-title">
-    <picture class="bg"><source media="(max-aspect-ratio: 4/5)" srcset="assets/dustborn/load_mobile.webp"><img src="assets/dustborn/load_pc.webp" alt="" fetchpriority="high"></picture>
-    <video class="bg vid" autoplay muted loop playsinline preload="metadata" poster="assets/dustborn/load_pc.webp" aria-hidden="true" data-pc="assets/dustborn/load_pc.mp4" data-mobile="assets/dustborn/load_mobile.mp4" data-poster-mobile="assets/dustborn/load_mobile.webp"></video>
-    <div class="wrap">
-      <p class="eyebrow">Game 01 · A ThreeLegends Gaming game</p>
-      <div class="dbbrand"><img class="dbemblem" src="assets/dustborn/emblem.webp" alt="" width="512" height="512"><div class="dbname"><h1 id="db-title"><img class="dbword" src="assets/dustborn/wordmark.webp" alt="Dustborn"></h1><p class="tagline"><img class="dbtag" src="assets/dustborn/tagline.webp" alt="Scavenge by day. Raid by night. Trust nobody."></p></div></div>
-      <div class="facts"><span>Post-apocalyptic RPG</span><span>Online multiplayer</span><span>Phone &amp; PC browser</span><span>Status: playtest</span></div>
-      <div class="btns"><a class="btn play-btn" href="https://dustborn.threelegendsgaming.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>Play Dustborn</span></a><a class="btn ghost" href="#screens">See it in action</a><span class="gift-btn"><a class="btn ghost discord-btn" href="https://discord.gg/jhuXgywS7g" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg><span>Join our Discord</span></a><small>Free joining gift</small></span><a class="btn shop-btn" href="shop.html"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M7 4V3a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v1h3a1 1 0 0 1 1 1.1l-1.4 14A2 2 0 0 1 17.6 21H6.4a2 2 0 0 1-2-1.9L3 5.1A1 1 0 0 1 4 4h3zm2 0h6V4H9zm-1 4a1 1 0 0 0-1 1 5 5 0 0 0 10 0 1 1 0 1 0-2 0 3 3 0 0 1-6 0 1 1 0 0 0-1-1z"/></svg><span>Shop</span></a></div>
-      <p class="playnote">Free in your browser on phone or PC. No download needed.</p>
-    </div>
-  </section>
-
-  <section class="band" aria-labelledby="db-about">
-    <div class="wrap split">
-      <div class="stack">
-        <p class="eyebrow">The game</p>
-        <h2 id="db-about" style="font-family:var(--f-display);font-weight:400;font-size:clamp(2rem,4.4vw,3.2rem)">The old world is buried. You were born on top of it.</h2>
-        <p class="lead">Dustborn is an online RPG set in a burned-out wasteland. You lead a crew of scavengers, take jobs for caps and salvage, and fight your way through twenty-four regions, each one guarded by a boss.</p>
-        <p class="muted">Other players are out there too. Raid their camps for caps, put a price on their heads, or team up to bring down the roaming hordes. Build outposts that earn while you sleep, and turn salvage into guns and war rigs at the Workbench.</p>
+  <!-- ============================================================
+       IN-GAME SCREENSHOTS: INTERACTIVE PHONE / DESKTOP SWITCHER
+       ============================================================ -->
+  <section id="screens" class="py-16 sm:py-20 max-w-7xl mx-auto px-5 sm:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+      <div>
+        <div class="flex items-center gap-3 mb-2">
+          <span class="w-6 h-px bg-[#b54d42]"></span>
+          <span class="text-[11px] font-semibold tracking-[0.26em] uppercase text-[#c86a5e]">In-Game</span>
+        </div>
+        <h2 class="font-monument text-3xl sm:text-4xl font-bold text-[#f2ece1]">Screenshots</h2>
+        <p id="screens-subtitle" class="text-sm text-[#a59d93] mt-1.5 max-w-xl">
+          Taken from the newest build. Slide to explore, or tap any screen to inspect it full-size.
+        </p>
       </div>
-      <button type="button" class="phone" style="border-radius:18px;cursor:zoom-in" data-full="https://dustborn.threelegendsgaming.com/assets/splash_ashes.webp" data-cap="War rigs on the road to the citadel"><img src="https://dustborn.threelegendsgaming.com/assets/splash_ashes.webp" alt="Armored war rigs racing through the dust below a burning citadel" width="1920" height="1080" style="aspect-ratio:16/9;object-fit:cover"></button>
-    </div>
-  </section>
 
-  <section class="band" aria-labelledby="db-play">
-    <div class="wrap">
-      <div class="head"><p class="eyebrow">How it plays</p><h2 id="db-play">Life in the wastes</h2></div>
-      <ul class="feats"><li><b>Jobs</b><p>Spend energy on jobs to earn caps, XP and salvage. Clear a whole region for a big payout.</p></li><li><b>Your crew</b><p>Everyone in your crew carries your best guns and rides. Hire drifters or bring friends to grow.</p></li><li><b>Raids</b><p>From level 4, raid other crews. If your attack beats their defense, you take part of their unprotected caps.</p></li><li><b>Hit List</b><p>Put a price on a crew. Anyone who knocks them out claims the reward, whatever their level.</p></li><li><b>Factions</b><p>From level 5, join or start a faction. Share a treasury, go to war and hold regions together.</p></li><li><b>Outposts</b><p>Outposts earn caps every hour, even while you are offline. Your safe protects them from raids.</p></li><li><b>Workshop &amp; Bazaar</b><p>Buy gear from the Trader, build stronger gear at the Workbench, or buy rare gear with scrip.</p></li><li><b>Every day</b><p>Spin the Scav Wheel, check in to grow your streak, and finish contracts for scrip and grit.</p></li></ul>
-    </div>
-  </section>
+      <div class="flex items-center gap-3">
+        <!-- Segmented Phone / Desktop Toggle -->
+        <div class="inline-flex border border-[#c8a25a]/35 bg-[#0c0a0e] p-1 rounded-[2px]">
+          <button type="button" id="tab-phone" data-screen-mode="phone"
+            class="px-4 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase bg-[#c8a25a] text-[#09080a] transition rounded-[1px]">
+            Phone View
+          </button>
+          <button type="button" id="tab-desktop" data-screen-mode="desktop"
+            class="px-4 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#a59d93] hover:text-[#f2ece1] transition rounded-[1px]">
+            Desktop View
+          </button>
+        </div>
 
-
-  <section class="band" id="screens" aria-labelledby="db-shots">
-    <div class="wrap">
-      <div class="head"><p class="eyebrow">In-game</p><h2 id="db-shots">Screenshots</h2><p class="muted">Taken from the newest build. Slide to see more, tap a screen to see it larger.</p></div>
-      <div class="shots">
-        <figure><button type="button" class="phone" data-full="assets/shots/db_load.webp" data-cap="Loading screen"><img src="assets/shots/db_load.webp" alt="Dustborn loading screen" loading="lazy" width="520" height="1066"></button><figcaption><b>Loading screen</b>The wasteland greets you in any browser, no download.</figcaption></figure>
-        <figure><button type="button" class="phone" data-full="assets/shots/db_camp.webp" data-cap="Camp"><img src="assets/shots/db_camp.webp" alt="Camp screen" loading="lazy" width="520" height="1066"></button><figcaption><b>Camp</b>Your home base: wheel, check-in, contracts and every place in the wasteland.</figcaption></figure>
-        <figure><button type="button" class="phone" data-full="assets/shots/db_jobs.webp" data-cap="Jobs"><img src="assets/shots/db_jobs.webp" alt="Jobs screen" loading="lazy" width="520" height="1066"></button><figcaption><b>Jobs</b>The living wasteland: weather, reputation, supplies and jobs by region.</figcaption></figure>
-        <figure><button type="button" class="phone" data-full="assets/shots/db_raids.webp" data-cap="Raids"><img src="assets/shots/db_raids.webp" alt="Raids screen" loading="lazy" width="520" height="1066"></button><figcaption><b>Raids</b>Warzones, revenge, outlaws and war logs. Pick a crew nearby and raid.</figcaption></figure>
-        <figure><button type="button" class="phone" data-full="assets/shots/db_wanted.webp" data-cap="Wanted"><img src="assets/shots/db_wanted.webp" alt="Wanted screen" loading="lazy" width="520" height="1066"></button><figcaption><b>Wanted</b>The Hit List, bounties, roaming hordes and the world boss.</figcaption></figure>
-        <figure><button type="button" class="phone" data-full="assets/shots/db_abyss.webp" data-cap="The Abyss Tower"><img src="assets/shots/db_abyss.webp" alt="The Abyss Tower screen" loading="lazy" width="520" height="1066"></button><figcaption><b>The Abyss Tower</b>Climb floor by floor, from the Lower Levels down to The Abyss.</figcaption></figure>
-        <figure><button type="button" class="phone" data-full="assets/shots/db_dustborn.webp" data-cap="Your Dustborn"><img src="assets/shots/db_dustborn.webp" alt="Your Dustborn screen" loading="lazy" width="520" height="1066"></button><figcaption><b>Your Dustborn</b>Your hero: loadout, inventory, perks and the Fighting Pit.</figcaption></figure>
-        <figure><button type="button" class="phone" data-full="assets/shots/db_bazaar.webp" data-cap="The Bazaar"><img src="assets/shots/db_bazaar.webp" alt="The Bazaar screen" loading="lazy" width="520" height="1066"></button><figcaption><b>The Bazaar</b>Rare gear for scrip, grit trades, boosts and services.</figcaption></figure>
-        <figure><button type="button" class="phone" data-full="assets/shots/db_outposts.webp" data-cap="Outposts"><img src="assets/shots/db_outposts.webp" alt="Outposts screen" loading="lazy" width="520" height="1066"></button><figcaption><b>Outposts</b>Buy settlements that earn caps while you are away.</figcaption></figure>
-        <figure><button type="button" class="phone" data-full="assets/shots/db_crew.webp" data-cap="Crew profile"><img src="assets/shots/db_crew.webp" alt="Crew profile screen" loading="lazy" width="520" height="1066"></button><figcaption><b>Crew profile</b>Your crew, look, support, training and prestige.</figcaption></figure>
+        <!-- Rail Scroll Buttons -->
+        <div class="hidden sm:flex items-center gap-1.5">
+          <button type="button" id="rail-prev" aria-label="Scroll left"
+            class="w-9 h-9 flex items-center justify-center border border-[#c8a25a]/30 hover:border-[#c8a25a] bg-[#0c0a0e] text-[#e2c588] transition">
+            ‹
+          </button>
+          <button type="button" id="rail-next" aria-label="Scroll right"
+            class="w-9 h-9 flex items-center justify-center border border-[#c8a25a]/30 hover:border-[#c8a25a] bg-[#0c0a0e] text-[#e2c588] transition">
+            ›
+          </button>
+        </div>
       </div>
     </div>
+
+    <!-- Scrollable Screenshot Rail (Populated by JS from verified assets) -->
+    <div id="screens-rail" class="flex gap-5 overflow-x-auto no-scrollbar snap-x snap-mandatory pb-4"></div>
   </section>
 
-  <section class="band" id="desktop" aria-labelledby="db-desk">
-    <div class="wrap">
-      <div class="head"><p class="eyebrow">On a big screen</p><h2 id="db-desk">Desktop view</h2><p class="muted">On a PC the game opens up into a side menu, the main screen and a live radio and activity panel. Slide to see more, click a screen to see it larger.</p></div>
-      <div class="deskshots">
-        <figure><button type="button" class="desk" data-full="assets/shots/dk_load.webp" data-cap="Loading screen"><img src="assets/shots/dk_load.webp" alt="Dustborn loading screen" loading="lazy" width="1280" height="720"></button><figcaption><b>Loading screen</b>The wasteland greets you in any browser, no download.</figcaption></figure>
-        <figure><button type="button" class="desk" data-full="assets/shots/dk_camp.webp" data-cap="Camp"><img src="assets/shots/dk_camp.webp" alt="Camp screen" loading="lazy" width="1280" height="720"></button><figcaption><b>Camp</b>Your home base: wheel, check-in, contracts and every place in the wasteland.</figcaption></figure>
-        <figure><button type="button" class="desk" data-full="assets/shots/dk_jobs.webp" data-cap="Jobs"><img src="assets/shots/dk_jobs.webp" alt="Jobs screen" loading="lazy" width="1280" height="720"></button><figcaption><b>Jobs</b>The living wasteland: weather, reputation, supplies and jobs by region.</figcaption></figure>
-        <figure><button type="button" class="desk" data-full="assets/shots/dk_raids.webp" data-cap="Raids"><img src="assets/shots/dk_raids.webp" alt="Raids screen" loading="lazy" width="1280" height="720"></button><figcaption><b>Raids</b>Warzones, revenge, outlaws and war logs. Pick a crew nearby and raid.</figcaption></figure>
-        <figure><button type="button" class="desk" data-full="assets/shots/dk_wanted.webp" data-cap="Wanted"><img src="assets/shots/dk_wanted.webp" alt="Wanted screen" loading="lazy" width="1280" height="720"></button><figcaption><b>Wanted</b>The Hit List, bounties, roaming hordes and the world boss.</figcaption></figure>
-        <figure><button type="button" class="desk" data-full="assets/shots/dk_abyss.webp" data-cap="The Abyss Tower"><img src="assets/shots/dk_abyss.webp" alt="The Abyss Tower screen" loading="lazy" width="1280" height="720"></button><figcaption><b>The Abyss Tower</b>Climb floor by floor, from the Lower Levels down to The Abyss.</figcaption></figure>
-        <figure><button type="button" class="desk" data-full="assets/shots/dk_dustborn.webp" data-cap="Your Dustborn"><img src="assets/shots/dk_dustborn.webp" alt="Your Dustborn screen" loading="lazy" width="1280" height="720"></button><figcaption><b>Your Dustborn</b>Your hero: loadout, inventory, perks and the Fighting Pit.</figcaption></figure>
-        <figure><button type="button" class="desk" data-full="assets/shots/dk_bazaar.webp" data-cap="The Bazaar"><img src="assets/shots/dk_bazaar.webp" alt="The Bazaar screen" loading="lazy" width="1280" height="720"></button><figcaption><b>The Bazaar</b>Rare gear for scrip, grit trades, boosts and services.</figcaption></figure>
-        <figure><button type="button" class="desk" data-full="assets/shots/dk_outposts.webp" data-cap="Outposts"><img src="assets/shots/dk_outposts.webp" alt="Outposts screen" loading="lazy" width="1280" height="720"></button><figcaption><b>Outposts</b>Buy settlements that earn caps while you are away.</figcaption></figure>
-        <figure><button type="button" class="desk" data-full="assets/shots/dk_crew.webp" data-cap="Crew profile"><img src="assets/shots/dk_crew.webp" alt="Crew profile screen" loading="lazy" width="1280" height="720"></button><figcaption><b>Crew profile</b>Your crew, look, support, training and prestige.</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" id="season-pass" aria-labelledby="db-pass">
-    <div class="wrap stack" style="gap:28px">
-      <div class="head" style="margin:0"><p class="eyebrow">New · Starts 1 January 2027</p><h2 id="db-pass">Season Pass</h2><p class="muted">Season 1, Rust &amp; Ruin, opens on Friday 1 January 2027 at 18:00 South Africa time and runs to the end of January. After that, a new season starts every month.</p></div>
-      <img src="https://dustborn.threelegendsgaming.com/assets/pass_premium.webp" alt="A golden treasure chest and crown at sunset in the wasteland" loading="lazy" width="1500" height="500" style="width:100%;height:auto;border-radius:14px">
-      <ul class="feats"><li><b>50 tiers</b><p>Every 1,000 Pass XP opens a new tier with a reward to claim.</p></li><li><b>Quests</b><p>5 new quests every day, 6 every week, and milestones that last all month.</p></li><li><b>Free track</b><p>Caps, grit, scrip, refills, gear up to Elite, and a season portrait, banner and border.</p></li><li><b>Premium track</b><p>Paid. Bigger rewards on every tier, with gear up to Apex, living borders and extra XP.</p></li></ul>
-    </div>
-  </section>
-
-  <section class="band" id="abyss-tower" aria-labelledby="db-abyss">
-    <div class="wrap stack" style="gap:28px">
-      <div class="head" style="margin:0"><p class="eyebrow">New · Unlocks at level 100</p><h2 id="db-abyss">The Abyss Tower</h2><p class="muted">You unlock the Abyss Tower at level 100. It is an endless tower under the wasteland: one fight per floor, and every floor is harder than the last.</p></div>
-      <img src="assets/dustborn/abyss_tower_entrance.webp" alt="The entrance to the Abyss Tower" loading="lazy" width="1200" height="500" style="width:100%;height:auto;border-radius:14px">
-      <ul class="feats"><li><b>Five sectors</b><p>Lower Levels, Contaminated Zone, Military Sector, Forgotten Core and The Abyss.</p></li><li><b>Bosses</b><p>A miniboss every 5 floors, a boss every 10 and an Abyss Guardian every 25.</p></li><li><b>Rewards</b><p>Abyss Tokens for upgrades, plus Tower-only gear up to Abyss rarity.</p></li><li><b>Rankings</b><p>Climb the daily, weekly and monthly rankings for prizes.</p></li></ul>
-    </div>
-  </section>
-
-  <section class="band" id="end-game" aria-labelledby="db-end">
-    <div class="wrap">
-      <div class="head"><p class="eyebrow">New · End game</p><h2 id="db-end">Three new places to fight</h2><p class="muted">Built for strong crews. If you Prestige, these and the Abyss Tower lock until you climb back to their level.</p></div>
-      <div class="wb-grid three">
-        <article class="wb" id="faction-siege"><img class="wb-art" src="https://dustborn.threelegendsgaming.com/assets/eg_banner_siege.webp" alt="An army storming a burning fortress" loading="lazy" width="1500" height="500"><div class="wb-body"><p class="eyebrow">Unlocks at level 200</p><h3>Faction Siege</h3><p>Attack a fortress with your whole faction. Break five walls a week as a Breacher, Sapper or Defender.</p><div class="wb-drop"><img src="https://dustborn.threelegendsgaming.com/assets/siege_wall_5.webp" alt="A warlord on his throne" loading="lazy"><span><small>The last wall</small><b>The Warlord's Throne</b><em>Opens Saturday and Sunday, 19:00 SA time</em></span></div></div></article>
-        <article class="wb" id="deadlands"><img class="wb-art" src="https://dustborn.threelegendsgaming.com/assets/eg_banner_deadlands.webp" alt="A hooded wanderer above a red wasteland" loading="lazy" width="1500" height="500"><div class="wb-body"><p class="eyebrow">Unlocks at level 300</p><h3>The Deadlands</h3><p>Fight through two areas of ten rooms, reset every Monday. Read the enemy's next move and answer it.</p><div class="wb-drop"><img src="https://dustborn.threelegendsgaming.com/assets/deadlands_the_heart_of_dust.webp" alt="The Heart of Dust" loading="lazy"><span><small>The final boss</small><b>The Heart of Dust</b><em>Win Ashcores, Relics and Mythic parts</em></span></div></div></article>
-        <article class="wb" id="apex-hunts"><img class="wb-art" src="https://dustborn.threelegendsgaming.com/assets/eg_banner_apex.webp" alt="A lone hunter facing a giant horned beast" loading="lazy" width="1500" height="500"><div class="wb-body"><p class="eyebrow">Unlocks at level 500</p><h3>Apex Hunts</h3><p>Hunt one giant beast a day. Break its head, claws and heart, then face its stronger Prime.</p><div class="wb-drop"><img src="https://dustborn.threelegendsgaming.com/assets/apex_dune_leviathan.webp" alt="The Dune Leviathan" loading="lazy"><span><small>One of five beasts</small><b>The Dune Leviathan</b><em>Win Apex gear, the top rarity</em></span></div></div></article>
-      </div>
-    </div>
-  </section>
-
-  <section class="band" id="world-boss" aria-labelledby="db-wb">
-    <div class="wrap">
-      <div class="head"><p class="eyebrow">Every Monday · New art</p><h2 id="db-wb">7 World Bosses</h2><p class="muted">Seven world bosses take turns, one each Monday, and every crew fights the same one. Beat its 3 mini bosses in time and the big boss steps out. The top five crews by damage win boss parts, scrip and a trophy.</p></div>
-      <div class="wb-grid one"><article class="wb"><img class="wb-art" src="assets/dustborn/wb_grimtooth.webp" alt="Warlord Grimtooth" loading="lazy"><div class="wb-minis"><figure><img src="assets/dustborn/wbmini_grimtooth_1.webp" alt="Drum Herald" loading="lazy"><figcaption>Drum Herald</figcaption></figure><figure><img src="assets/dustborn/wbmini_grimtooth_2.webp" alt="Spiked Rider" loading="lazy"><figcaption>Spiked Rider</figcaption></figure><figure><img src="assets/dustborn/wbmini_grimtooth_3.webp" alt="Grimtooth's Champion" loading="lazy"><figcaption>Grimtooth's Champion</figcaption></figure></div><div class="wb-body"><h3>Warlord Grimtooth</h3><p>A thousand raiders follow his war drums.</p><div class="wb-drop"><img src="assets/dustborn/wbitem_grimtooth.webp" alt="Grimtooth War-Wagon" loading="lazy"><span><small>Build it from 5 Grimtooth Banners</small><b>Grimtooth War-Wagon</b><em>Ride · only from this boss</em></span></div></div></article></div>
-    </div>
-  </section>
-
-  <section class="band" aria-labelledby="db-route">
-    <div class="wrap roadsplit">
-      <div class="head"><p class="eyebrow">The road ahead</p><h2 id="db-route">Twenty-four regions, twenty-four bosses</h2><p class="muted">From the Outskirts at level 1 to the last region at level 470. Each region unlocks at a level and ends with a boss who guards Workbench blueprints.</p></div>
-      <ol class="route two"><li><span class="lv">Lv<b>1</b></span><img src="assets/dustborn/boss_junk.webp" alt="Operation Junk King" loading="lazy"><span class="nm">The Outskirts<small>Boss: Operation Junk King</small></span></li><li><span class="lv">Lv<b>470</b></span><img src="assets/dustborn/boss_dustking.webp" alt="The Dustborn King" loading="lazy"><span class="nm">The Dust Throne<small>Boss: The Dustborn King</small></span></li></ol>
-    </div>
-  </section>
-
-  <section class="band" id="dustborn-heroes" aria-labelledby="db-heroes">
-    <div class="wrap stack" style="gap:28px">
-      <div class="head"><p class="eyebrow">New art</p><h2 id="db-heroes">Your Dustborn</h2><p class="muted">Your Dustborn is the hero who leads your crew, as a man or a woman. The Warlord brings more attack and defense, and every piece of gear you put on makes that perk stronger.</p></div><div class="herosplit"><div class="gal heroes duo"><button type="button" data-full="assets/dustborn/char_warlord_m.webp" data-cap="Warlord (male)"><img src="assets/dustborn/char_warlord_m.webp" alt="Warlord (male)" loading="lazy"><span class="cap"><b>Warlord (male)</b><small>More attack and defense</small></span></button><button type="button" data-full="assets/dustborn/char_warlord_f.webp" data-cap="Warlord (female)"><img src="assets/dustborn/char_warlord_f.webp" alt="Warlord (female)" loading="lazy"><span class="cap"><b>Warlord (female)</b><small>More attack and defense</small></span></button></div><div class="stack herogear"><h3 class="eyebrow">Gear you craft for him</h3><p class="muted">Collect parts on Boneyard runs and craft his gear at the Workbench, from Common all the way up to Mythic. Every craft rolls its own stats, so no two pieces are quite the same.</p><div class="gal four gear srcgal craft"><button type="button" data-full="assets/dustborn/dbn_v2_rope_rigger_harness.webp" data-cap="Rope Rigger Harness"><span class="src src-common">Common</span><img src="assets/dustborn/dbn_v2_rope_rigger_harness.webp" alt="Rope Rigger Harness" loading="lazy"><span class="cap"><b>Rope Rigger Harness</b><small>Chest · first craft</small></span></button><button type="button" data-full="assets/dustborn/dbn_v2_switchyard_prybar.webp" data-cap="Switchyard Prybar"><span class="src src-common">Common</span><img src="assets/dustborn/dbn_v2_switchyard_prybar.webp" alt="Switchyard Prybar" loading="lazy"><span class="cap"><b>Switchyard Prybar</b><small>Weapon · first craft</small></span></button><button type="button" data-full="assets/dustborn/dbn_v2_eclipse_monarch_mask.webp" data-cap="Eclipse Monarch Mask"><span class="src src-mythic">Mythic</span><img src="assets/dustborn/dbn_v2_eclipse_monarch_mask.webp" alt="Eclipse Monarch Mask" loading="lazy"><span class="cap"><b>Eclipse Monarch Mask</b><small>Head · top craft</small></span></button><button type="button" data-full="assets/dustborn/dbn_v2_molten_script_plate.webp" data-cap="Molten Script Plate"><span class="src src-mythic">Mythic</span><img src="assets/dustborn/dbn_v2_molten_script_plate.webp" alt="Molten Script Plate" loading="lazy"><span class="cap"><b>Molten Script Plate</b><small>Chest · top craft</small></span></button></div></div></div>
-    </div>
-  </section>
-
-  <section class="band" aria-labelledby="db-art">
-    <div class="wrap stack" style="gap:40px">
-      <div class="head" style="margin:0"><p class="eyebrow">Art</p><h2 id="db-art">The wasteland, painted</h2></div>
-      <div class="stack"><h3 class="eyebrow">Living borders <span class="tag-new">New</span></h3>
-        <div class="lvgrid"><figure class="lvtile"><span class="lvart big" data-lv="lv_blood"><img src="assets/dustborn/pt_lv_blood.webp" alt="Sunscorch King portrait" loading="lazy"><img src="assets/dustborn/border_lv_blood.webp" alt="Crimson Throne border" loading="lazy"><canvas class="lvb" data-t="0" width="320" height="320"></canvas></span><figcaption><b>Crimson Throne</b><small>Living border · Sunscorch King portrait · tap it</small></figcaption></figure><figure class="lvtile"><span class="lvart big" data-lv="lv_abyss"><img src="assets/dustborn/pt_lv_abyss.webp" alt="Swamp Tyrant portrait" loading="lazy"><img src="assets/dustborn/border_lv_abyss.webp" alt="Toxic Maw border" loading="lazy"><canvas class="lvb" data-t="1" width="320" height="320"></canvas></span><figcaption><b>Toxic Maw</b><small>Living border · Swamp Tyrant portrait · tap it</small></figcaption></figure><figure class="lvtile"><span class="lvart big" data-lv="lv_diamond"><img src="assets/dustborn/pt_lv_diamond.webp" alt="Ice Widow portrait" loading="lazy"><img src="assets/dustborn/border_lv_diamond.webp" alt="Frostfang Crown border" loading="lazy"><canvas class="lvb" data-t="2" width="320" height="320"></canvas></span><figcaption><b>Frostfang Crown</b><small>Living border · Ice Widow portrait · tap it</small></figcaption></figure><figure class="lvtile"><span class="lvart big" data-lv="lv_rose"><img src="assets/dustborn/pt_lv_rose.webp" alt="Neon Reaper portrait" loading="lazy"><img src="assets/dustborn/border_lv_rose.webp" alt="Thornheart border" loading="lazy"><canvas class="lvb" data-t="3" width="320" height="320"></canvas></span><figcaption><b>Thornheart</b><small>Living border · Neon Reaper portrait · tap it</small></figcaption></figure></div>
-      </div>
-      <div class="stack"><h3 class="eyebrow">Places</h3>
-        <div class="gal pan"><button type="button" data-full="assets/dustborn/scene_neon_ruins.webp" data-cap="Neon Ruins"><img src="assets/dustborn/scene_neon_ruins.webp" alt="Neon Ruins" loading="lazy"><span class="cap"><b>Neon Ruins</b><small></small></span></button><button type="button" data-full="assets/dustborn/scene_red_canyon.webp" data-cap="Red Canyon"><img src="assets/dustborn/scene_red_canyon.webp" alt="Red Canyon" loading="lazy"><span class="cap"><b>Red Canyon</b><small></small></span></button></div>
-      </div>
-      <div class="stack"><h3 class="eyebrow">Out in the wastes</h3>
-        <div class="gal four srcgal full"><button type="button" data-full="https://dustborn.threelegendsgaming.com/assets/invasion_ember_kings.webp" data-cap="The Ember Kings"><span class="src src-crafted">Roaming horde</span><img src="https://dustborn.threelegendsgaming.com/assets/invasion_ember_kings.webp" alt="The Ember Kings" loading="lazy"><span class="cap"><b>The Ember Kings</b><small>Fights crews level 350–450</small></span></button><button type="button" data-full="assets/dustborn/outpost_water_still.webp" data-cap="Water Still"><span class="src src-trader">Outpost</span><img src="assets/dustborn/outpost_water_still.webp" alt="Water Still" loading="lazy"><span class="cap"><b>Water Still</b><small>Level 4 · earns 1,200 caps an hour</small></span></button><button type="button" data-full="https://dustborn.threelegendsgaming.com/assets/invasion_main_banner.webp" data-cap="Horde Invasion"><span class="src src-event">Event</span><img src="https://dustborn.threelegendsgaming.com/assets/invasion_main_banner.webp" alt="Horde Invasion" loading="lazy" style="object-position:6% center"><span class="cap"><b>Horde Invasion</b><small>Fight hordes and win event gear</small></span></button><button type="button" data-full="https://dustborn.threelegendsgaming.com/assets/wanderer_ember.webp" data-cap="Ember"><span class="src src-bazaar">Wanderer</span><img src="https://dustborn.threelegendsgaming.com/assets/wanderer_ember.webp" alt="Ember" loading="lazy"><span class="cap"><b>Ember</b><small>Level 50 · more damage to hordes and world bosses</small></span></button></div>
-      </div>
-      <div class="stack"><h3 class="eyebrow">The best gear</h3><p class="muted">Apex is the top rarity in Dustborn. These three are 60% stronger than the best Abyss or world boss gear, and you win them in Apex Hunts.</p>
-        <div class="gal three gear srcgal apexgal"><button type="button" data-full="https://dustborn.threelegendsgaming.com/assets/item_apex_fang.webp" data-cap="Leviathan Fang"><span class="src src-apex">Weapon</span><img src="https://dustborn.threelegendsgaming.com/assets/item_apex_fang.webp" alt="Leviathan Fang" loading="lazy"><span class="cap"><b>Leviathan Fang</b><small>Apex weapon</small></span></button><button type="button" data-full="https://dustborn.threelegendsgaming.com/assets/item_apex_tusker.webp" data-cap="Mammoth Tusker"><span class="src src-apex">Ride</span><img src="https://dustborn.threelegendsgaming.com/assets/item_apex_tusker.webp" alt="Mammoth Tusker" loading="lazy"><span class="cap"><b>Mammoth Tusker</b><small>Apex ride</small></span></button><button type="button" data-full="https://dustborn.threelegendsgaming.com/assets/item_apex_scale.webp" data-cap="Crownscale Aegis"><span class="src src-apex">Armor</span><img src="https://dustborn.threelegendsgaming.com/assets/item_apex_scale.webp" alt="Crownscale Aegis" loading="lazy"><span class="cap"><b>Crownscale Aegis</b><small>Apex armor</small></span></button></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="strip"><div class="wrap"><p>The wasteland is waiting. Join the playtest crew.</p><div class="btns"><a class="btn play-btn dark" href="https://dustborn.threelegendsgaming.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>Play Dustborn</span></a><a class="btn discord-btn" href="https://discord.gg/jhuXgywS7g" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg><span>Join our Discord</span></a></div></div></section>
-</main>
-<footer>
-  <div class="wrap">
-    <a href="index.html"><img src="assets/three-legends-emblem-sm.webp" width="256" height="256" alt="ThreeLegends Gaming"></a>
-    <nav aria-label="Footer">
-      <a href="index.html">Home</a>
-      <a href="dustborn.html">Dustborn</a>
-      <span class="nav-soon is-off" aria-disabled="true">Dark Alliance <small>(In Development)</small></span>
-      <span class="nav-soon is-off" aria-disabled="true">Syndicate City <small>(Coming Soon)</small></span>
-      <a href="https://discord.gg/jhuXgywS7g" target="_blank" rel="noopener" class="fdiscord"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.291a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg><span>Discord</span></a>
-    </nav>
-    <span>© <span id="yr">2026</span> ThreeLegends Gaming</span>
+  <div class="reveal forge-divider" aria-hidden="true">
+    <div class="forge-line forge-line-left"></div>
+    <span class="forge-gem"></span>
+    <div class="forge-line forge-line-right"></div>
   </div>
-</footer>
-<script src="assets/site.js"></script>
-<script src="assets/fx.js" defer></script>
-<script src="assets/living.js" defer></script>
-<script>(()=>{const v=document.querySelector('.ghero video.vid');if(!v)return;if(matchMedia('(prefers-reduced-motion: reduce)').matches){v.remove();return}const m=matchMedia('(max-aspect-ratio: 4/5)').matches;if(m)v.poster=v.dataset.posterMobile;v.src=m?v.dataset.mobile:v.dataset.pc;v.addEventListener('playing',()=>v.classList.add('on'),{once:true});v.play&&v.play().catch(()=>{})})();</script>
+
+  <!-- ============================================================
+       SEASON PASS: SEASON 1 RUST & RUIN
+       ============================================================ -->
+  <section id="season-pass" class="py-16 sm:py-20 max-w-7xl mx-auto px-5 sm:px-8 space-y-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div class="max-w-2xl">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="w-6 h-px bg-[#b54d42]"></span>
+          <span class="text-[11px] font-semibold tracking-[0.26em] uppercase text-[#e2c588]">New · Starts 1 January 2027</span>
+        </div>
+        <h2 class="font-monument text-3xl sm:text-5xl font-bold text-[#f2ece1]">Season Pass</h2>
+        <p class="text-sm sm:text-base text-[#b9b1a7] mt-2 leading-relaxed">
+          Season 1, <strong class="text-[#f2ece1]">Rust &amp; Ruin</strong>, opens on Friday 1 January 2027 at 18:00 South Africa time and runs to the end of January. After that, a new season starts every month.
+        </p>
+      </div>
+      <span class="text-[11px] tracking-[0.2em] uppercase text-[#c8a25a] border border-[#c8a25a]/35 px-3.5 py-1.5 bg-black/50 self-start md:self-end">
+        Monthly Seasons
+      </span>
+    </div>
+
+    <div class="reveal codex-frame overflow-hidden">
+      <img loading="lazy" src="https://dustborn.threelegendsgaming.com/assets/pass_premium.webp"
+           width="1500" height="500" alt="A golden treasure chest and crown at sunset in the wasteland"
+           class="w-full h-auto max-h-[420px] object-cover" />
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="reveal codex-frame spotlight-card p-5 space-y-1.5">
+        <div class="spotlight-layer"></div>
+        <h3 class="font-monument text-xl font-bold text-[#e2c588]">50 Tiers</h3>
+        <p class="text-sm text-[#b9b1a7] leading-relaxed">Every 1,000 Pass XP opens a new tier with a reward to claim.</p>
+      </div>
+      <div class="reveal codex-frame spotlight-card p-5 space-y-1.5">
+        <div class="spotlight-layer"></div>
+        <h3 class="font-monument text-xl font-bold text-[#e2c588]">Quests</h3>
+        <p class="text-sm text-[#b9b1a7] leading-relaxed">5 new quests every day, 6 every week, and milestones that last all month.</p>
+      </div>
+      <div class="reveal codex-frame spotlight-card p-5 space-y-1.5">
+        <div class="spotlight-layer"></div>
+        <h3 class="font-monument text-xl font-bold text-[#e2c588]">Free Track</h3>
+        <p class="text-sm text-[#b9b1a7] leading-relaxed">Caps, grit, scrip, refills, gear up to Elite, and a season portrait, banner and border.</p>
+      </div>
+      <div class="reveal codex-frame spotlight-card p-5 space-y-1.5">
+        <div class="spotlight-layer"></div>
+        <h3 class="font-monument text-xl font-bold text-[#e2c588]">Premium Track</h3>
+        <p class="text-sm text-[#b9b1a7] leading-relaxed">Paid. Bigger rewards on every tier, with gear up to Apex, living borders and extra XP.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       THE ABYSS TOWER + THREE END GAME AREAS + 7 WORLD BOSSES
+       ============================================================ -->
+  <section id="abyss-tower" class="py-16 sm:py-20 border-y border-[#c8a25a]/15 bg-[#09080b]">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 space-y-20">
+      <!-- ABYSS TOWER -->
+      <div class="space-y-8">
+        <div class="max-w-2xl">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="w-6 h-px bg-[#b54d42]"></span>
+            <span class="text-[11px] font-semibold tracking-[0.26em] uppercase text-[#c86a5e]">New · Unlocks at Level 100</span>
+          </div>
+          <h2 class="font-monument text-3xl sm:text-5xl font-bold text-[#f2ece1]">The Abyss Tower</h2>
+          <p class="text-sm sm:text-base text-[#b9b1a7] mt-2 leading-relaxed">
+            You unlock the Abyss Tower at level 100. It is an endless tower under the wasteland: one fight per floor, and every floor is harder than the last.
+          </p>
+        </div>
+
+        <div class="reveal codex-frame relative overflow-hidden">
+          <img loading="lazy" src="assets/dustborn/abyss_tower_entrance.webp"
+               width="1200" height="500" alt="The entrance to the Abyss Tower"
+               class="w-full h-auto max-h-[420px] object-cover" />
+          <canvas id="abyss-ember-fx" class="pointer-events-none absolute inset-0 w-full h-full z-10"></canvas>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="reveal codex-frame p-5 space-y-1.5">
+            <h3 class="font-monument text-lg font-bold text-[#f2ece1]">Five Sectors</h3>
+            <p class="text-sm text-[#a59d93] leading-relaxed">Lower Levels, Contaminated Zone, Military Sector, Forgotten Core and The Abyss.</p>
+          </div>
+          <div class="reveal codex-frame p-5 space-y-1.5">
+            <h3 class="font-monument text-lg font-bold text-[#f2ece1]">Bosses</h3>
+            <p class="text-sm text-[#a59d93] leading-relaxed">A miniboss every 5 floors, a boss every 10 and an Abyss Guardian every 25.</p>
+          </div>
+          <div class="reveal codex-frame p-5 space-y-1.5">
+            <h3 class="font-monument text-lg font-bold text-[#f2ece1]">Rewards</h3>
+            <p class="text-sm text-[#a59d93] leading-relaxed">Abyss Tokens for upgrades, plus Tower-only gear up to Abyss rarity.</p>
+          </div>
+          <div class="reveal codex-frame p-5 space-y-1.5">
+            <h3 class="font-monument text-lg font-bold text-[#f2ece1]">Rankings</h3>
+            <p class="text-sm text-[#a59d93] leading-relaxed">Climb the daily, weekly and monthly rankings for prizes.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- THREE END GAME AREAS -->
+      <div id="end-game" class="space-y-8">
+        <div class="max-w-2xl">
+          <div class="flex items-center gap-3 mb-2">
+            <span class="w-6 h-px bg-[#b54d42]"></span>
+            <span class="text-[11px] font-semibold tracking-[0.26em] uppercase text-[#c86a5e]">New · End Game</span>
+          </div>
+          <h2 class="font-monument text-3xl sm:text-5xl font-bold text-[#f2ece1]">Three New Places to Fight</h2>
+          <p class="text-sm sm:text-base text-[#b9b1a7] mt-2 leading-relaxed">
+            Built for strong crews. If you Prestige, these and the Abyss Tower lock until you climb back to their level.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Faction Siege -->
+          <article class="reveal codex-frame spotlight-card flex flex-col overflow-hidden">
+            <div class="spotlight-layer"></div>
+            <div class="aspect-[16/7] overflow-hidden">
+              <img loading="lazy" src="https://dustborn.threelegendsgaming.com/assets/eg_banner_siege.webp" alt="An army storming a burning fortress" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between gap-5">
+              <div class="space-y-2">
+                <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#c8a25a]">Unlocks at Level 200</span>
+                <h3 class="font-monument text-2xl font-bold text-[#f2ece1]">Faction Siege</h3>
+                <p class="text-sm text-[#b9b1a7] leading-relaxed">Attack a fortress with your whole faction. Break five walls a week as a Breacher, Sapper or Defender.</p>
+              </div>
+              <div class="flex items-center gap-3.5 border-t border-white/10 pt-4">
+                <img loading="lazy" src="https://dustborn.threelegendsgaming.com/assets/siege_wall_5.webp" alt="The Warlord's Throne" class="w-16 h-16 object-cover border border-[#c8a25a]/35 shrink-0" />
+                <div class="text-xs leading-snug">
+                  <div class="text-[10px] uppercase tracking-wider text-[#867e75]">The Last Wall</div>
+                  <div class="font-monument text-sm font-bold text-[#f2ece1]">The Warlord's Throne</div>
+                  <div class="text-[#c8a25a] italic mt-0.5">Opens Saturday &amp; Sunday, 19:00 SA time</div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- The Deadlands -->
+          <article class="reveal codex-frame spotlight-card flex flex-col overflow-hidden">
+            <div class="spotlight-layer"></div>
+            <div class="aspect-[16/7] overflow-hidden">
+              <img loading="lazy" src="https://dustborn.threelegendsgaming.com/assets/eg_banner_deadlands.webp" alt="A hooded wanderer above a red wasteland" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between gap-5">
+              <div class="space-y-2">
+                <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#c8a25a]">Unlocks at Level 300</span>
+                <h3 class="font-monument text-2xl font-bold text-[#f2ece1]">The Deadlands</h3>
+                <p class="text-sm text-[#b9b1a7] leading-relaxed">Fight through two areas of ten rooms, reset every Monday. Read the enemy's next move and answer it.</p>
+              </div>
+              <div class="flex items-center gap-3.5 border-t border-white/10 pt-4">
+                <img loading="lazy" src="https://dustborn.threelegendsgaming.com/assets/deadlands_the_heart_of_dust.webp" alt="The Heart of Dust" class="w-16 h-16 object-cover border border-[#c8a25a]/35 shrink-0" />
+                <div class="text-xs leading-snug">
+                  <div class="text-[10px] uppercase tracking-wider text-[#867e75]">The Final Boss</div>
+                  <div class="font-monument text-sm font-bold text-[#f2ece1]">The Heart of Dust</div>
+                  <div class="text-[#c8a25a] italic mt-0.5">Win Ashcores, Relics and Mythic parts</div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Apex Hunts -->
+          <article class="reveal codex-frame spotlight-card flex flex-col overflow-hidden">
+            <div class="spotlight-layer"></div>
+            <div class="aspect-[16/7] overflow-hidden">
+              <img loading="lazy" src="https://dustborn.threelegendsgaming.com/assets/eg_banner_apex.webp" alt="A lone hunter facing a giant horned beast" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-6 flex-1 flex flex-col justify-between gap-5">
+              <div class="space-y-2">
+                <span class="text-[10px] font-semibold tracking-[0.2em] uppercase text-[#c8a25a]">Unlocks at Level 500</span>
+                <h3 class="font-monument text-2xl font-bold text-[#f2ece1]">Apex Hunts</h3>
+                <p class="text-sm text-[#b9b1a7] leading-relaxed">Hunt one giant beast a day. Break its head, claws and heart, then face its stronger Prime.</p>
+              </div>
+              <div class="flex items-center gap-3.5 border-t border-white/10 pt-4">
+                <img loading="lazy" src="https://dustborn.threelegendsgaming.com/assets/apex_dune_leviathan.webp" alt="The Dune Leviathan" class="w-16 h-16 object-cover border border-[#c8a25a]/35 shrink-0" />
+                <div class="text-xs leading-snug">
+                  <div class="text-[10px] uppercase tracking-wider text-[#867e75]">One of Five Beasts</div>
+                  <div class="font-monument text-sm font-bold text-[#f2ece1]">The Dune Leviathan</div>
+                  <div class="text-[#c8a25a] italic mt-0.5">Win Apex gear, the top rarity</div>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 7 WORLD BOSSES + 24 REGIONS ROAD -->
+      <div id="world-boss" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <!-- Warlord Grimtooth -->
+        <div class="lg:col-span-7 reveal codex-frame overflow-hidden">
+          <div class="relative aspect-[16/8] overflow-hidden">
+            <img loading="lazy" src="assets/dustborn/wb_grimtooth.webp" alt="Warlord Grimtooth" class="w-full h-full object-cover" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0d0b0f] via-transparent to-black/40"></div>
+            <div class="absolute bottom-4 left-6 right-6">
+              <span class="text-[10px] font-semibold tracking-[0.22em] uppercase text-[#e2c588]">Every Monday · 7 World Bosses</span>
+              <h3 class="font-monument text-3xl font-bold text-[#f2ece1]">Warlord Grimtooth</h3>
+              <p class="text-sm text-[#d6cfc6]">A thousand raiders follow his war drums.</p>
+            </div>
+          </div>
+
+          <div class="p-6 space-y-5">
+            <p class="text-sm text-[#a59d93] leading-relaxed">
+              Seven world bosses take turns, one each Monday, and every crew fights the same one. Beat its 3 mini bosses in time and the big boss steps out. The top five crews by damage win boss parts, scrip and a trophy.
+            </p>
+
+            <!-- 3 Mini Bosses -->
+            <div class="grid grid-cols-3 gap-3">
+              <figure class="border border-white/10 bg-black/40 overflow-hidden">
+                <img loading="lazy" src="assets/dustborn/wbmini_grimtooth_1.webp" alt="Drum Herald" class="w-full aspect-square object-cover" />
+                <figcaption class="px-2.5 py-2 text-[11px] text-center text-[#d7cfc2]">Drum Herald</figcaption>
+              </figure>
+              <figure class="border border-white/10 bg-black/40 overflow-hidden">
+                <img loading="lazy" src="assets/dustborn/wbmini_grimtooth_2.webp" alt="Spiked Rider" class="w-full aspect-square object-cover" />
+                <figcaption class="px-2.5 py-2 text-[11px] text-center text-[#d7cfc2]">Spiked Rider</figcaption>
+              </figure>
+              <figure class="border border-white/10 bg-black/40 overflow-hidden">
+                <img loading="lazy" src="assets/dustborn/wbmini_grimtooth_3.webp" alt="Grimtooth's Champion" class="w-full aspect-square object-cover" />
+                <figcaption class="px-2.5 py-2 text-[11px] text-center text-[#d7cfc2]">Grimtooth's Champion</figcaption>
+              </figure>
+            </div>
+
+            <!-- Exclusive Boss Drop -->
+            <div class="flex items-center gap-4 border border-[#c8a25a]/30 bg-black/50 p-3.5">
+              <img loading="lazy" src="assets/dustborn/wbitem_grimtooth.webp" alt="Grimtooth War-Wagon" class="w-16 h-16 object-cover border border-[#c8a25a]/40 shrink-0" />
+              <div class="text-xs">
+                <div class="text-[10px] uppercase tracking-wider text-[#867e75]">Build it from 5 Grimtooth Banners</div>
+                <div class="font-monument text-base font-bold text-[#e2c588]">Grimtooth War-Wagon</div>
+                <div class="text-[#b9b1a7] italic">Ride · only from this boss</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- The Road Ahead: 24 Regions -->
+        <div class="lg:col-span-5 reveal codex-frame p-6 sm:p-7 space-y-6">
+          <div>
+            <div class="flex items-center gap-3 mb-2">
+              <span class="w-6 h-px bg-[#b54d42]"></span>
+              <span class="text-[11px] font-semibold tracking-[0.26em] uppercase text-[#c86a5e]">The Road Ahead</span>
+            </div>
+            <h3 class="font-monument text-3xl font-bold text-[#f2ece1]">24 Regions, 24 Bosses</h3>
+            <p class="text-sm text-[#a59d93] mt-2 leading-relaxed">
+              From the Outskirts at level 1 to the last region at level 470. Each region unlocks at a level and ends with a boss who guards Workbench blueprints.
+            </p>
+          </div>
+
+          <div class="space-y-4">
+            <div class="flex items-center gap-4 border border-white/10 bg-black/45 p-3.5">
+              <div class="w-14 text-center shrink-0">
+                <div class="text-[10px] uppercase tracking-widest text-[#867e75]">Lv</div>
+                <div class="font-monument text-2xl font-bold text-[#e2c588]">1</div>
+              </div>
+              <img loading="lazy" src="assets/dustborn/boss_junk.webp" alt="Operation Junk King" class="w-16 h-16 object-cover border border-[#c8a25a]/35 shrink-0" />
+              <div>
+                <div class="font-monument text-lg font-bold text-[#f2ece1]">The Outskirts</div>
+                <div class="text-xs text-[#a59d93]">Boss: Operation Junk King</div>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-center gap-2 py-1 text-[10px] tracking-[0.26em] uppercase text-[#c8a25a]">
+              <span class="h-6 w-px bg-gradient-to-b from-[#c8a25a]/60 to-[#b54d42]/60"></span>
+              <span>22 Wasteland Regions Between</span>
+            </div>
+
+            <div class="flex items-center gap-4 border border-[#c8a25a]/45 bg-black/55 p-3.5">
+              <div class="w-14 text-center shrink-0">
+                <div class="text-[10px] uppercase tracking-widest text-[#867e75]">Lv</div>
+                <div class="font-monument text-2xl font-bold text-[#e2c588]">470</div>
+              </div>
+              <img loading="lazy" src="assets/dustborn/boss_dustking.webp" alt="The Dustborn King" class="w-16 h-16 object-cover border border-[#c8a25a]/55 shrink-0" />
+              <div>
+                <div class="font-monument text-lg font-bold text-[#f2ece1]">The Dust Throne</div>
+                <div class="text-xs text-[#e2c588]">Boss: The Dustborn King</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       YOUR DUSTBORN (HEROES & CRAFTED GEAR) + LIVING BORDERS & ART
+       ============================================================ -->
+  <section id="heroes" class="py-16 sm:py-20 max-w-7xl mx-auto px-5 sm:px-8 space-y-20">
+    <!-- HEROES & CRAFTED GEAR -->
+    <div class="space-y-8">
+      <div class="max-w-2xl">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="w-6 h-px bg-[#b54d42]"></span>
+          <span class="text-[11px] font-semibold tracking-[0.26em] uppercase text-[#c86a5e]">New Art</span>
+        </div>
+        <h2 class="font-monument text-3xl sm:text-5xl font-bold text-[#f2ece1]">Your Dustborn</h2>
+        <p class="text-sm sm:text-base text-[#b9b1a7] mt-2 leading-relaxed">
+          Your Dustborn is the hero who leads your crew, as a man or a woman. The Warlord brings more attack and defense, and every piece of gear you put on makes that perk stronger.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <!-- Warlord Male & Female -->
+        <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+          <button type="button" class="reveal codex-frame zoom-card overflow-hidden text-left cursor-zoom-in"
+            data-lightbox-src="assets/dustborn/char_warlord_m.webp"
+            data-lightbox-cap="Warlord (male) — More attack and defense">
+            <div class="aspect-[3/4] overflow-hidden">
+              <img loading="lazy" src="assets/dustborn/char_warlord_m.webp" alt="Warlord (male)" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-3.5 bg-[#0c0a0e]">
+              <div class="font-monument text-base font-bold text-[#f2ece1]">Warlord (Male)</div>
+              <div class="text-[11px] text-[#a59d93]">More attack and defense</div>
+            </div>
+          </button>
+          <button type="button" class="reveal codex-frame zoom-card overflow-hidden text-left cursor-zoom-in"
+            data-lightbox-src="assets/dustborn/char_warlord_f.webp"
+            data-lightbox-cap="Warlord (female) — More attack and defense">
+            <div class="aspect-[3/4] overflow-hidden">
+              <img loading="lazy" src="assets/dustborn/char_warlord_f.webp" alt="Warlord (female)" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-3.5 bg-[#0c0a0e]">
+              <div class="font-monument text-base font-bold text-[#f2ece1]">Warlord (Female)</div>
+              <div class="text-[11px] text-[#a59d93]">More attack and defense</div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Crafted Gear Grid -->
+        <div class="lg:col-span-7 reveal codex-frame p-6 flex flex-col justify-between gap-5">
+          <div>
+            <span class="text-[11px] font-semibold tracking-[0.22em] uppercase text-[#c8a25a]">Gear You Craft at the Workbench</span>
+            <p class="text-sm text-[#a59d93] mt-1.5 leading-relaxed">
+              Collect parts on Boneyard runs and craft gear from Common all the way up to Mythic. Every craft rolls its own stats, so no two pieces are quite the same.
+            </p>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+            <button type="button" class="zoom-card border border-white/10 hover:border-[#c8a25a]/60 bg-black/50 overflow-hidden text-left cursor-zoom-in"
+              data-lightbox-src="assets/dustborn/dbn_v2_rope_rigger_harness.webp" data-lightbox-cap="Rope Rigger Harness (Common)">
+              <div class="relative aspect-square overflow-hidden">
+                <span class="absolute top-2 left-2 z-10 px-2 py-0.5 text-[9px] uppercase tracking-wider bg-black/80 text-[#c9c3ba] border border-white/20">Common</span>
+                <img loading="lazy" src="assets/dustborn/dbn_v2_rope_rigger_harness.webp" alt="Rope Rigger Harness" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-2.5"><div class="text-xs font-semibold text-[#f2ece1]">Rope Rigger Harness</div><div class="text-[10px] text-[#867e75]">Chest · first craft</div></div>
+            </button>
+            <button type="button" class="zoom-card border border-white/10 hover:border-[#c8a25a]/60 bg-black/50 overflow-hidden text-left cursor-zoom-in"
+              data-lightbox-src="assets/dustborn/dbn_v2_switchyard_prybar.webp" data-lightbox-cap="Switchyard Prybar (Common)">
+              <div class="relative aspect-square overflow-hidden">
+                <span class="absolute top-2 left-2 z-10 px-2 py-0.5 text-[9px] uppercase tracking-wider bg-black/80 text-[#c9c3ba] border border-white/20">Common</span>
+                <img loading="lazy" src="assets/dustborn/dbn_v2_switchyard_prybar.webp" alt="Switchyard Prybar" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-2.5"><div class="text-xs font-semibold text-[#f2ece1]">Switchyard Prybar</div><div class="text-[10px] text-[#867e75]">Weapon · first craft</div></div>
+            </button>
+            <button type="button" class="zoom-card border border-[#c8a25a]/35 hover:border-[#e2c588] bg-black/50 overflow-hidden text-left cursor-zoom-in"
+              data-lightbox-src="assets/dustborn/dbn_v2_eclipse_monarch_mask.webp" data-lightbox-cap="Eclipse Monarch Mask (Mythic)">
+              <div class="relative aspect-square overflow-hidden">
+                <span class="absolute top-2 left-2 z-10 px-2 py-0.5 text-[9px] uppercase tracking-wider bg-[#4a1834]/90 text-[#ff9ad5] border border-[#ff70c0]/50">Mythic</span>
+                <img loading="lazy" src="assets/dustborn/dbn_v2_eclipse_monarch_mask.webp" alt="Eclipse Monarch Mask" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-2.5"><div class="text-xs font-semibold text-[#f2ece1]">Eclipse Monarch Mask</div><div class="text-[10px] text-[#c8a25a]">Head · top craft</div></div>
+            </button>
+            <button type="button" class="zoom-card border border-[#c8a25a]/35 hover:border-[#e2c588] bg-black/50 overflow-hidden text-left cursor-zoom-in"
+              data-lightbox-src="assets/dustborn/dbn_v2_molten_script_plate.webp" data-lightbox-cap="Molten Script Plate (Mythic)">
+              <div class="relative aspect-square overflow-hidden">
+                <span class="absolute top-2 left-2 z-10 px-2 py-0.5 text-[9px] uppercase tracking-wider bg-[#4a1834]/90 text-[#ff9ad5] border border-[#ff70c0]/50">Mythic</span>
+                <img loading="lazy" src="assets/dustborn/dbn_v2_molten_script_plate.webp" alt="Molten Script Plate" class="w-full h-full object-cover" />
+              </div>
+              <div class="p-2.5"><div class="text-xs font-semibold text-[#f2ece1]">Molten Script Plate</div><div class="text-[10px] text-[#c8a25a]">Chest · top craft</div></div>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="reveal forge-divider" aria-hidden="true">
+      <div class="forge-line forge-line-left"></div>
+      <span class="forge-gem"></span>
+      <div class="forge-line forge-line-right"></div>
+    </div>
+
+    <!-- THE WASTELAND, PAINTED: LIVING BORDERS, PLACES, OUT IN THE WASTES, APEX GEAR -->
+    <div id="art" class="space-y-14">
+      <div>
+        <div class="flex items-center gap-3 mb-2">
+          <span class="w-6 h-px bg-[#b54d42]"></span>
+          <span class="text-[11px] font-semibold tracking-[0.26em] uppercase text-[#c86a5e]">Art Gallery</span>
+        </div>
+        <h2 class="font-monument text-3xl sm:text-5xl font-bold text-[#f2ece1]">The Wasteland, Painted</h2>
+      </div>
+
+      <!-- INTERACTIVE LIVING BORDERS -->
+      <div class="space-y-4">
+        <div class="flex items-center justify-between gap-4">
+          <div class="flex items-center gap-2.5">
+            <h3 class="text-xs font-semibold tracking-[0.22em] uppercase text-[#e2c588]">Living Borders</h3>
+            <span class="px-2 py-0.5 text-[9px] uppercase tracking-widest bg-[#b54d42]/25 border border-[#b54d42]/60 text-[#f5c4bc]">New · Tap Any Border</span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-5">
+          <figure class="reveal lv-card codex-frame p-4 text-center cursor-pointer select-none" data-lv-theme="crimson">
+            <div class="relative aspect-square mx-auto overflow-hidden">
+              <img loading="lazy" src="assets/dustborn/pt_lv_blood.webp" alt="Sunscorch King portrait" class="absolute inset-[13%] w-[74%] h-[74%] object-cover rounded-sm" />
+              <img loading="lazy" src="assets/dustborn/border_lv_blood.webp" alt="Crimson Throne border" class="relative z-10 w-full h-full object-contain pointer-events-none" />
+              <canvas class="lv-canvas pointer-events-none absolute inset-0 w-full h-full z-20"></canvas>
+            </div>
+            <figcaption class="mt-3">
+              <div class="font-monument text-base font-bold text-[#f2ece1]">Crimson Throne</div>
+              <div class="text-[11px] text-[#a59d93]">Sunscorch King · Tap to pulse</div>
+            </figcaption>
+          </figure>
+
+          <figure class="reveal lv-card codex-frame p-4 text-center cursor-pointer select-none" data-lv-theme="toxic">
+            <div class="relative aspect-square mx-auto overflow-hidden">
+              <img loading="lazy" src="assets/dustborn/pt_lv_abyss.webp" alt="Swamp Tyrant portrait" class="absolute inset-[13%] w-[74%] h-[74%] object-cover rounded-sm" />
+              <img loading="lazy" src="assets/dustborn/border_lv_abyss.webp" alt="Toxic Maw border" class="relative z-10 w-full h-full object-contain pointer-events-none" />
+              <canvas class="lv-canvas pointer-events-none absolute inset-0 w-full h-full z-20"></canvas>
+            </div>
+            <figcaption class="mt-3">
+              <div class="font-monument text-base font-bold text-[#f2ece1]">Toxic Maw</div>
+              <div class="text-[11px] text-[#a59d93]">Swamp Tyrant · Tap to pulse</div>
+            </figcaption>
+          </figure>
+
+          <figure class="reveal lv-card codex-frame p-4 text-center cursor-pointer select-none" data-lv-theme="frost">
+            <div class="relative aspect-square mx-auto overflow-hidden">
+              <img loading="lazy" src="assets/dustborn/pt_lv_diamond.webp" alt="Ice Widow portrait" class="absolute inset-[13%] w-[74%] h-[74%] object-cover rounded-sm" />
+              <img loading="lazy" src="assets/dustborn/border_lv_diamond.webp" alt="Frostfang Crown border" class="relative z-10 w-full h-full object-contain pointer-events-none" />
+              <canvas class="lv-canvas pointer-events-none absolute inset-0 w-full h-full z-20"></canvas>
+            </div>
+            <figcaption class="mt-3">
+              <div class="font-monument text-base font-bold text-[#f2ece1]">Frostfang Crown</div>
+              <div class="text-[11px] text-[#a59d93]">Ice Widow · Tap to pulse</div>
+            </figcaption>
+          </figure>
+
+          <figure class="reveal lv-card codex-frame p-4 text-center cursor-pointer select-none" data-lv-theme="rose">
+            <div class="relative aspect-square mx-auto overflow-hidden">
+              <img loading="lazy" src="assets/dustborn/pt_lv_rose.webp" alt="Neon Reaper portrait" class="absolute inset-[13%] w-[74%] h-[74%] object-cover rounded-sm" />
+              <img loading="lazy" src="assets/dustborn/border_lv_rose.webp" alt="Thornheart border" class="relative z-10 w-full h-full object-contain pointer-events-none" />
+              <canvas class="lv-canvas pointer-events-none absolute inset-0 w-full h-full z-20"></canvas>
+            </div>
+            <figcaption class="mt-3">
+              <div class="font-monument text-base font-bold text-[#f2ece1]">Thornheart</div>
+              <div class="text-[11px] text-[#a59d93]">Neon Reaper · Tap to pulse</div>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- PLACES -->
+      <div class="space-y-4">
+        <h3 class="text-xs font-semibold tracking-[0.22em] uppercase text-[#c8a25a]">Places</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <button type="button" class="reveal codex-frame zoom-card relative aspect-[16/9] overflow-hidden text-left cursor-zoom-in"
+            data-lightbox-src="assets/dustborn/scene_neon_ruins.webp" data-lightbox-cap="Neon Ruins">
+            <img loading="lazy" src="assets/dustborn/scene_neon_ruins.webp" alt="Neon Ruins" class="w-full h-full object-cover" />
+            <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/90 to-transparent">
+              <div class="font-monument text-xl font-bold text-[#f2ece1]">Neon Ruins</div>
+            </div>
+          </button>
+          <button type="button" class="reveal codex-frame zoom-card relative aspect-[16/9] overflow-hidden text-left cursor-zoom-in"
+            data-lightbox-src="assets/dustborn/scene_red_canyon.webp" data-lightbox-cap="Red Canyon">
+            <img loading="lazy" src="assets/dustborn/scene_red_canyon.webp" alt="Red Canyon" class="w-full h-full object-cover" />
+            <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-black/90 to-transparent">
+              <div class="font-monument text-xl font-bold text-[#f2ece1]">Red Canyon</div>
+            </div>
+          </button>
+        </div>
+      </div>
+
+      <!-- OUT IN THE WASTES -->
+      <div class="space-y-4">
+        <h3 class="text-xs font-semibold tracking-[0.22em] uppercase text-[#c8a25a]">Out in the Wastes</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <button type="button" class="reveal codex-frame zoom-card overflow-hidden text-left cursor-zoom-in"
+            data-lightbox-src="https://dustborn.threelegendsgaming.com/assets/invasion_ember_kings.webp" data-lightbox-cap="The Ember Kings — Roaming Horde">
+            <div class="relative aspect-[4/3] overflow-hidden">
+              <span class="absolute top-2.5 left-2.5 z-10 px-2 py-0.5 text-[9px] uppercase tracking-wider bg-black/80 text-[#e2c588] border border-[#c8a25a]/40">Roaming Horde</span>
+              <img loading="lazy" src="https://dustborn.threelegendsgaming.com/assets/invasion_ember_kings.webp" alt="The Ember Kings" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-4"><div class="font-monument text-lg font-bold text-[#f2ece1]">The Ember Kings</div><div class="text-xs text-[#a59d93]">Fights crews level 350–450</div></div>
+          </button>
+
+          <button type="button" class="reveal codex-frame zoom-card overflow-hidden text-left cursor-zoom-in"
+            data-lightbox-src="assets/dustborn/outpost_water_still.webp" data-lightbox-cap="Water Still — Outpost">
+            <div class="relative aspect-[4/3] overflow-hidden">
+              <span class="absolute top-2.5 left-2.5 z-10 px-2 py-0.5 text-[9px] uppercase tracking-wider bg-black/80 text-[#e2c588] border border-[#c8a25a]/40">Outpost</span>
+              <img loading="lazy" src="assets/dustborn/outpost_water_still.webp" alt="Water Still" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-4"><div class="font-monument text-lg font-bold text-[#f2ece1]">Water Still</div><div class="text-xs text-[#a59d93]">Level 4 · earns 1,200 caps an hour</div></div>
+          </button>
+
+          <button type="button" class="reveal codex-frame zoom-card overflow-hidden text-left cursor-zoom-in"
+            data-lightbox-src="https://dustborn.threelegendsgaming.com/assets/invasion_main_banner.webp" data-lightbox-cap="Horde Invasion — Event">
+            <div class="relative aspect-[4/3] overflow-hidden">
+              <span class="absolute top-2.5 left-2.5 z-10 px-2 py-0.5 text-[9px] uppercase tracking-wider bg-black/80 text-[#f2b3a8] border border-[#b54d42]/60">Event</span>
+              <img loading="lazy" src="https://dustborn.threelegendsgaming.com/assets/invasion_main_banner.webp" alt="Horde Invasion" class="w-full h-full object-cover object-left" />
+            </div>
+            <div class="p-4"><div class="font-monument text-lg font-bold text-[#f2ece1]">Horde Invasion</div><div class="text-xs text-[#a59d93]">Fight hordes and win event gear</div></div>
+          </button>
+
+          <button type="button" class="reveal codex-frame zoom-card overflow-hidden text-left cursor-zoom-in"
+            data-lightbox-src="https://dustborn.threelegendsgaming.com/assets/wanderer_ember.webp" data-lightbox-cap="Ember — Wanderer">
+            <div class="relative aspect-[4/3] overflow-hidden">
+              <span class="absolute top-2.5 left-2.5 z-10 px-2 py-0.5 text-[9px] uppercase tracking-wider bg-black/80 text-[#e2c588] border border-[#c8a25a]/40">Wanderer</span>
+              <img loading="lazy" src="https://dustborn.threelegendsgaming.com/assets/wanderer_ember.webp" alt="Ember" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-4"><div class="font-monument text-lg font-bold text-[#f2ece1]">Ember</div><div class="text-xs text-[#a59d93]">Level 50 · bonus damage to hordes &amp; world bosses</div></div>
+          </button>
+        </div>
+      </div>
+
+      <!-- THE BEST GEAR: APEX RARITY -->
+      <div class="space-y-4">
+        <div class="max-w-2xl">
+          <h3 class="text-xs font-semibold tracking-[0.22em] uppercase text-[#e2c588]">The Best Gear · Apex Rarity</h3>
+          <p class="text-sm text-[#a59d93] mt-1.5 leading-relaxed">
+            Apex is the top rarity in Dustborn. These three are 60% stronger than the best Abyss or world boss gear, and you win them in Apex Hunts.
+          </p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+          <button type="button" class="reveal codex-frame spotlight-card zoom-card overflow-hidden text-left cursor-zoom-in"
+            data-lightbox-src="https://dustborn.threelegendsgaming.com/assets/item_apex_fang.webp" data-lightbox-cap="Leviathan Fang — Apex Weapon">
+            <div class="spotlight-layer"></div>
+            <div class="relative aspect-square bg-black/70 overflow-hidden">
+              <span class="absolute top-3 left-3 z-10 px-2.5 py-0.5 text-[10px] uppercase tracking-widest bg-[#c8a25a] text-[#09080a] font-bold">Apex Weapon</span>
+              <img loading="lazy" src="https://dustborn.threelegendsgaming.com/assets/item_apex_fang.webp" alt="Leviathan Fang" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-4"><div class="font-monument text-xl font-bold text-[#e2c588]">Leviathan Fang</div><div class="text-xs text-[#a59d93]">Apex weapon · won in Apex Hunts</div></div>
+          </button>
+
+          <button type="button" class="reveal codex-frame spotlight-card zoom-card overflow-hidden text-left cursor-zoom-in"
+            data-lightbox-src="https://dustborn.threelegendsgaming.com/assets/item_apex_tusker.webp" data-lightbox-cap="Mammoth Tusker — Apex Ride">
+            <div class="spotlight-layer"></div>
+            <div class="relative aspect-square bg-black/70 overflow-hidden">
+              <span class="absolute top-3 left-3 z-10 px-2.5 py-0.5 text-[10px] uppercase tracking-widest bg-[#c8a25a] text-[#09080a] font-bold">Apex Ride</span>
+              <img loading="lazy" src="https://dustborn.threelegendsgaming.com/assets/item_apex_tusker.webp" alt="Mammoth Tusker" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-4"><div class="font-monument text-xl font-bold text-[#e2c588]">Mammoth Tusker</div><div class="text-xs text-[#a59d93]">Apex ride · won in Apex Hunts</div></div>
+          </button>
+
+          <button type="button" class="reveal codex-frame spotlight-card zoom-card overflow-hidden text-left cursor-zoom-in"
+            data-lightbox-src="https://dustborn.threelegendsgaming.com/assets/item_apex_scale.webp" data-lightbox-cap="Crownscale Aegis — Apex Armor">
+            <div class="spotlight-layer"></div>
+            <div class="relative aspect-square bg-black/70 overflow-hidden">
+              <span class="absolute top-3 left-3 z-10 px-2.5 py-0.5 text-[10px] uppercase tracking-widest bg-[#c8a25a] text-[#09080a] font-bold">Apex Armor</span>
+              <img loading="lazy" src="https://dustborn.threelegendsgaming.com/assets/item_apex_scale.webp" alt="Crownscale Aegis" class="w-full h-full object-cover" />
+            </div>
+            <div class="p-4"><div class="font-monument text-xl font-bold text-[#e2c588]">Crownscale Aegis</div><div class="text-xs text-[#a59d93]">Apex armor · won in Apex Hunts</div></div>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       BOTTOM PLAYTEST CALLOUT STRIP
+       ============================================================ -->
+  <section class="relative overflow-hidden border-t border-[#c8a25a]/25 py-20 bg-[#08070a]">
+    <img loading="lazy" src="https://dustborn.threelegendsgaming.com/assets/splash_ashes.webp" alt="" aria-hidden="true"
+         class="absolute inset-0 w-full h-full object-cover opacity-25" />
+    <div class="absolute inset-0 bg-gradient-to-t from-[#070608] via-[#070608]/80 to-[#070608]"></div>
+    <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 text-center space-y-6">
+      <p class="text-[11px] font-semibold tracking-[0.26em] uppercase text-[#c8a25a]">Playtest Open Now</p>
+      <h2 class="font-monument text-3xl sm:text-5xl font-bold text-[#f2ece1]">
+        The wasteland is waiting. Join the playtest crew.
+      </h2>
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <a href="https://dustborn.threelegendsgaming.com/" target="_blank" rel="noopener" class="btn-brass px-8 py-4 text-[13px]">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+          <span>Play Dustborn Free</span>
+        </a>
+        <a href="https://discord.gg/jhuXgywS7g" target="_blank" rel="noopener" class="btn-ghost py-4">
+          <span>Join our Discord</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       FOOTER
+       ============================================================ -->
+  <footer class="border-t border-white/10 bg-[#050406] py-10">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-[11px] tracking-[0.16em] uppercase text-[#7c756d]">
+      <div class="flex items-center gap-3">
+        <img loading="lazy" src="assets/threelegends-emblem-3-sm.webp"
+             alt="ThreeLegends emblem" class="w-9 h-7 object-contain" />
+        <span class="font-monument text-[#cfc8be]">ThreeLegends Gaming</span>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-6">
+        <a href="#hero" class="text-[#e2c588]">Dustborn</a>
+        <span class="text-[#69635c]">Skarnfall (In Development)</span>
+        <span class="text-[#69635c]">Syndicate City (Coming Soon)</span>
+      </div>
+      <div>© <span id="yr">2026</span> ThreeLegends Gaming</div>
+    </div>
+  </footer>
+
+  <!-- ============================================================
+       FULL-SCREEN IMAGE LIGHTBOX
+       ============================================================ -->
+  <div id="lightbox" class="hidden fixed inset-0 z-[90] bg-black/[0.92] backdrop-blur-sm flex items-center justify-center p-4 sm:p-8">
+    <div class="relative max-w-5xl w-full flex flex-col items-center gap-3">
+      <button type="button" id="lightbox-close" aria-label="Close preview"
+        class="self-end px-3 py-1.5 border border-white/20 hover:border-[#c8a25a] text-xs uppercase tracking-[0.2em] text-[#e2c588] bg-black/60">
+        Close ×
+      </button>
+      <img id="lightbox-img" alt="" class="max-h-[78vh] max-w-full object-contain border border-[#c8a25a]/35 shadow-2xl" />
+      <p id="lightbox-cap" class="font-monument text-sm sm:text-base text-[#e9dec8] text-center"></p>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="pointer-events-none fixed bottom-6 right-6 z-[95] translate-y-4 opacity-0 transition-all duration-300 border border-[#c8a25a]/45 bg-[#0d0b10] px-4 py-3 text-xs tracking-wide text-[#f2ece1] shadow-2xl"></div>
+
+  <script>
+    (function () {
+            const scrollBar = document.getElementById('scroll-progress');
+      const mainNav = document.getElementById('main-nav');
+      document.getElementById('yr').textContent = new Date().getFullYear();
+      function fillSoftEllipse(g, e) {
+        g.save();
+        g.translate(e.x, e.y);
+        g.scale(1, e.ry / e.rx);
+        g.translate(-e.x, -e.y);
+        g.beginPath();
+        g.arc(e.x, e.y, e.rx, 0, Math.PI * 2);
+        g.fill();
+        g.restore();
+      }
+      const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const toastEl = document.getElementById('toast');
+      let toastTimer = null;
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.remove('translate-y-4', 'opacity-0');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.add('translate-y-4', 'opacity-0'), 2800);
+      }
+
+      // Scroll progress & nav backdrop
+      window.addEventListener('scroll', () => {
+        const doc = document.documentElement;
+        const max = doc.scrollHeight - doc.clientHeight;
+        scrollBar.style.width = (max > 0 ? (doc.scrollTop / max) * 100 : 0).toFixed(1) + '%';
+        if (doc.scrollTop > 40) {
+          mainNav.classList.add('bg-[#070608]/95', 'border-b', 'border-white/10');
+          mainNav.classList.remove('bg-gradient-to-b', 'from-black/90', 'via-black/60', 'to-transparent');
+        } else {
+          mainNav.classList.remove('bg-[#070608]/95', 'border-b', 'border-white/10');
+          mainNav.classList.add('bg-gradient-to-b', 'from-black/90', 'via-black/60', 'to-transparent');
+        }
+      }, { passive: true });
+
+      // Mobile menu
+      const mobileBtn = document.getElementById('btn-mobile-menu');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileBtn.addEventListener('click', () => mobileBtn.setAttribute('aria-expanded', String(!mobileMenu.classList.toggle('hidden'))));
+      mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { mobileMenu.classList.add('hidden'); mobileBtn.setAttribute('aria-expanded', 'false'); }));
+
+      // Notice buttons
+      document.querySelectorAll('[data-action="gplay-notice"]').forEach(el =>
+        el.addEventListener('click', () => showToast('Dustborn for Android is coming soon to Google Play — join our Discord for launch alerts.'))
+      );
+
+      // Sliding Gold Nav Scrollspy
+      const navLinks = Array.from(document.querySelectorAll('#desktop-nav-links .nav-link'));
+      const navIndicator = document.getElementById('nav-indicator');
+      const sectionIds = ['hero', 'screens', 'season-pass', 'abyss-tower', 'heroes'];
+
+      function moveIndicator(activeLink) {
+        if (!navIndicator || !activeLink) return;
+        navLinks.forEach(l => {
+          l.classList.toggle('text-[#e2c588]', l === activeLink);
+          l.classList.toggle('text-[#a59d93]', l !== activeLink);
+        });
+        if (activeLink.offsetWidth > 0) {
+          navIndicator.style.width = activeLink.offsetWidth + 'px';
+          navIndicator.style.transform = `translateX(${activeLink.offsetLeft}px)`;
+        }
+      }
+      function updateScrollspy() {
+        const scrollPos = window.scrollY + window.innerHeight * 0.35;
+        let currentId = 'hero';
+        for (const id of sectionIds) {
+          const sec = document.getElementById(id);
+          if (sec && sec.offsetTop <= scrollPos) currentId = id;
+        }
+        const match = navLinks.find(l => l.getAttribute('data-nav-section') === currentId) || navLinks[0];
+        moveIndicator(match);
+      }
+      window.addEventListener('scroll', updateScrollspy, { passive: true });
+      window.addEventListener('resize', updateScrollspy);
+      window.addEventListener('load', updateScrollspy);
+      navLinks.forEach(l => l.addEventListener('click', () => moveIndicator(l)));
+      updateScrollspy();
+      requestAnimationFrame(updateScrollspy);
+      setTimeout(updateScrollspy, 250);
+
+      // Scroll Reveal
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        revealEls.forEach(el => io.observe(el));
+      } else {
+        revealEls.forEach(el => el.classList.add('in-view'));
+      }
+
+      // Cursor Lantern Sheen + Magnetic Brass CTAs + Emblem 3D Tilt
+      document.querySelectorAll('.spotlight-card').forEach(card => {
+        card.addEventListener('mousemove', (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
+        });
+      });
+
+      if (window.matchMedia('(pointer: fine)').matches) {
+        document.querySelectorAll('.btn-brass').forEach(btn => {
+          btn.addEventListener('mousemove', (e) => {
+            const r = btn.getBoundingClientRect();
+            const dx = ((e.clientX - r.left) / r.width - 0.5) * 7;
+            const dy = ((e.clientY - r.top) / r.height - 0.5) * 5;
+            btn.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0)`;
+          });
+          btn.addEventListener('mouseleave', () => { btn.style.transform = 'translate3d(0, 0, 0)'; });
+        });
+
+        const heroEl = calm ? null : document.getElementById('hero');
+        const dbTilt = document.getElementById('db-emblem-tilt');
+        if (heroEl && dbTilt) {
+          let tx = 0, ty = 0, cx = 0, cy = 0;
+          heroEl.addEventListener('mousemove', (e) => {
+            const r = heroEl.getBoundingClientRect();
+            ty = ((e.clientX - r.left) / r.width - 0.5) * 14;
+            tx = -((e.clientY - r.top) / r.height - 0.5) * 11;
+          });
+          heroEl.addEventListener('mouseleave', () => { tx = 0; ty = 0; });
+          (function tiltStep() {
+            cx += (tx - cx) * 0.08;
+            cy += (ty - cy) * 0.08;
+            dbTilt.style.transform = `perspective(900px) rotateX(${cx.toFixed(2)}deg) rotateY(${cy.toFixed(2)}deg)`;
+            requestAnimationFrame(tiltStep);
+          })();
+        }
+      }
+
+      // Lightbox
+      const lightbox = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lightbox-img');
+      const lbCap = document.getElementById('lightbox-cap');
+      function openLightbox(src, cap) {
+        lbImg.src = src;
+        lbImg.alt = cap || 'Dustborn preview';
+        lbCap.textContent = cap || '';
+        lightbox.classList.remove('hidden');
+      }
+      function closeLightbox() {
+        lightbox.classList.add('hidden');
+        lbImg.removeAttribute('src');
+      }
+      document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+      window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+      document.body.addEventListener('click', (e) => {
+        const trigger = e.target.closest('[data-lightbox-src]');
+        if (trigger) {
+          openLightbox(trigger.getAttribute('data-lightbox-src'), trigger.getAttribute('data-lightbox-cap'));
+        }
+      });
+
+      // Interactive Screenshots Gallery (Phone vs Desktop)
+      const SCREENS = [
+        { key: 'load', title: 'Loading screen', desc: 'The wasteland greets you in any browser, no download.' },
+        { key: 'camp', title: 'Camp', desc: 'Your home base: wheel, check-in, contracts and every place in the wasteland.' },
+        { key: 'jobs', title: 'Jobs', desc: 'The living wasteland: weather, reputation, supplies and jobs by region.' },
+        { key: 'raids', title: 'Raids', desc: 'Warzones, revenge, outlaws and war logs. Pick a crew nearby and raid.' },
+        { key: 'wanted', title: 'Wanted', desc: 'The Hit List, bounties, roaming hordes and the world boss.' },
+        { key: 'abyss', title: 'The Abyss Tower', desc: 'Climb floor by floor, from the Lower Levels down to The Abyss.' },
+        { key: 'dustborn', title: 'Your Dustborn', desc: 'Your hero: loadout, inventory, perks and the Fighting Pit.' },
+        { key: 'bazaar', title: 'The Bazaar', desc: 'Rare gear for scrip, grit trades, boosts and services.' },
+        { key: 'outposts', title: 'Outposts', desc: 'Buy settlements that earn caps while you are away.' },
+        { key: 'crew', title: 'Crew profile', desc: 'Your crew, look, support, training and prestige.' }
+      ];
+
+      const rail = document.getElementById('screens-rail');
+      const subtitle = document.getElementById('screens-subtitle');
+      const tabPhone = document.getElementById('tab-phone');
+      const tabDesktop = document.getElementById('tab-desktop');
+
+      function renderScreens(mode) {
+        const isDesktop = mode === 'desktop';
+        tabPhone.className = isDesktop
+          ? 'px-4 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#a59d93] hover:text-[#f2ece1] transition rounded-[1px]'
+          : 'px-4 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase bg-[#c8a25a] text-[#09080a] transition rounded-[1px]';
+        tabDesktop.className = isDesktop
+          ? 'px-4 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase bg-[#c8a25a] text-[#09080a] transition rounded-[1px]'
+          : 'px-4 py-2 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#a59d93] hover:text-[#f2ece1] transition rounded-[1px]';
+
+        subtitle.textContent = isDesktop
+          ? 'On a PC the game opens up into a side menu, the main screen and a live radio and activity panel. Click any screen to enlarge.'
+          : 'Taken from the newest build. Slide to explore, or tap any screen to inspect it full-size.';
+
+        const prefix = isDesktop ? 'assets/shots/dk_' : 'assets/shots/db_';
+        const widthCls = isDesktop ? 'w-[310px] sm:w-[460px]' : 'w-[220px] sm:w-[250px]';
+        const aspectCls = isDesktop ? 'aspect-video' : 'aspect-[9/18.4]';
+
+        rail.innerHTML = SCREENS.map(s => {
+          const url = prefix + s.key + '.webp';
+          return `
+            <figure class="snap-start shrink-0 ${widthCls} codex-frame zoom-card overflow-hidden flex flex-col">
+              <button type="button" class="block w-full ${aspectCls} overflow-hidden bg-black cursor-zoom-in"
+                data-lightbox-src="${url}" data-lightbox-cap="${s.title} — ${s.desc}">
+                <img src="${url}" alt="${s.title} screenshot" loading="lazy" class="w-full h-full object-cover" />
+              </button>
+              <figcaption class="p-3.5 bg-[#0c0a0e] border-t border-white/10">
+                <div class="font-monument text-sm font-bold text-[#f2ece1]">${s.title}</div>
+                <p class="text-[11px] text-[#a59d93] mt-0.5 leading-snug">${s.desc}</p>
+              </figcaption>
+            </figure>`;
+        }).join('');
+        rail.scrollTo({ left: 0, behavior: 'smooth' });
+      }
+
+      tabPhone.addEventListener('click', () => renderScreens('phone'));
+      tabDesktop.addEventListener('click', () => renderScreens('desktop'));
+      document.getElementById('rail-prev').addEventListener('click', () => rail.scrollBy({ left: -360, behavior: 'smooth' }));
+      document.getElementById('rail-next').addEventListener('click', () => rail.scrollBy({ left: 360, behavior: 'smooth' }));
+      renderScreens('phone');
+
+      // Live Hero Wasteland Weather Canvas (Moving Sky Clouds + Sweeping Road Dust + Embers)
+      const heroFx = document.getElementById('hero-wasteland-fx');
+      if (heroFx && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const g = heroFx.getContext('2d');
+        let w = 1, h = 1, clouds = [], dust = [], embers = [];
+        function sizeHeroFx() {
+          const r = heroFx.parentElement.getBoundingClientRect();
+          w = Math.max(1, Math.floor(r.width));
+          h = Math.max(1, Math.floor(r.height));
+          heroFx.width = w; heroFx.height = h;
+          clouds = Array.from({ length: 10 }, (_, i) => ({
+            x: (i / 10) * (w + 260) - 130,
+            y: h * (0.06 + Math.random() * 0.30),
+            rx: w * (0.14 + Math.random() * 0.12),
+            ry: h * (0.06 + Math.random() * 0.06),
+            vx: 0.25 + Math.random() * 0.32,
+            a: 0.07 + Math.random() * 0.06,
+            phase: Math.random() * Math.PI * 2
+          }));
+          dust = Array.from({ length: 12 }, (_, i) => ({
+            x: (i / 12) * (w + 240) - 120,
+            y: h * (0.68 + Math.random() * 0.30),
+            rx: w * (0.12 + Math.random() * 0.12),
+            ry: h * (0.05 + Math.random() * 0.05),
+            vx: 0.65 + Math.random() * 0.75,
+            a: 0.09 + Math.random() * 0.08,
+            phase: Math.random() * Math.PI * 2
+          }));
+          embers = Array.from({ length: 34 }, () => ({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: 0.7 + Math.random() * 1.5,
+            vx: 0.35 + Math.random() * 0.55,
+            vy: -(0.22 + Math.random() * 0.55),
+            a: 0.2 + Math.random() * 0.45,
+            phase: Math.random() * Math.PI * 2
+          }));
+        }
+        sizeHeroFx();
+        window.addEventListener('resize', sizeHeroFx);
+        window.addEventListener('load', sizeHeroFx);
+        let t = 0;
+        (function heroLoop() {
+          t += 0.02;
+          const r = heroFx.parentElement.getBoundingClientRect();
+          if (r.bottom > -80) {
+            if (Math.abs(heroFx.width - Math.floor(r.width)) > 4 || Math.abs(heroFx.height - Math.floor(r.height)) > 4) sizeHeroFx();
+            g.clearRect(0, 0, w, h);
+            for (const c of clouds) {
+              c.x += c.vx;
+              if (c.x - c.rx > w + 40) c.x = -c.rx - 20;
+              const p = 0.85 + 0.15 * Math.sin(t + c.phase);
+              const grad = g.createRadialGradient(c.x, c.y, 2, c.x, c.y, c.rx);
+              grad.addColorStop(0, `rgba(222, 168, 108, ${(c.a * p).toFixed(3)})`);
+              grad.addColorStop(1, 'rgba(176, 118, 66, 0)');
+              g.fillStyle = grad;
+              fillSoftEllipse(g, c);
+            }
+            for (const d of dust) {
+              d.x += d.vx;
+              if (d.x - d.rx > w + 40) d.x = -d.rx - 20;
+              const p = 0.82 + 0.18 * Math.sin(t * 1.3 + d.phase);
+              const grad = g.createRadialGradient(d.x, d.y, 2, d.x, d.y, d.rx);
+              grad.addColorStop(0, `rgba(235, 178, 104, ${(d.a * p).toFixed(3)})`);
+              grad.addColorStop(1, 'rgba(204, 136, 62, 0)');
+              g.fillStyle = grad;
+              fillSoftEllipse(g, d);
+            }
+            for (const e of embers) {
+              e.x += e.vx; e.y += e.vy;
+              if (e.y < -10) { e.y = h + 10; e.x = Math.random() * w; }
+              if (e.x > w + 10) e.x = -10;
+              const fl = 0.65 + 0.35 * Math.sin(t * 2 + e.phase);
+              g.fillStyle = `rgba(246, 174, 78, ${(e.a * fl).toFixed(2)})`;
+              g.beginPath(); g.arc(e.x, e.y, e.r, 0, Math.PI * 2); g.fill();
+            }
+          }
+          requestAnimationFrame(heroLoop);
+        })();
+      }
+
+      // Abyss Tower Subtle Rising Embers Canvas
+      const abyssFx = document.getElementById('abyss-ember-fx');
+      if (abyssFx && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        const ag = abyssFx.getContext('2d');
+        let aw = 1, ah = 1, aparts = [];
+        function sizeAbyss() {
+          const r = abyssFx.parentElement.getBoundingClientRect();
+          aw = Math.max(1, Math.floor(r.width));
+          ah = Math.max(1, Math.floor(r.height));
+          abyssFx.width = aw; abyssFx.height = ah;
+          aparts = Array.from({ length: 28 }, () => ({
+            x: Math.random() * aw, y: Math.random() * ah,
+            r: 0.7 + Math.random() * 1.5,
+            vx: (Math.random() - 0.5) * 0.3, vy: -(0.28 + Math.random() * 0.55),
+            a: 0.18 + Math.random() * 0.42
+          }));
+        }
+        sizeAbyss();
+        window.addEventListener('resize', sizeAbyss);
+        (function abyssLoop() {
+          const r = abyssFx.parentElement.getBoundingClientRect();
+          if (r.bottom > -80 && r.top < (window.innerHeight || 900) + 80) {
+            if (Math.abs(abyssFx.width - Math.floor(r.width)) > 4 || Math.abs(abyssFx.height - Math.floor(r.height)) > 4) sizeAbyss();
+            ag.clearRect(0, 0, aw, ah);
+            for (const p of aparts) {
+              p.x += p.vx; p.y += p.vy;
+              if (p.y < -10) { p.y = ah + 10; p.x = Math.random() * aw; }
+              ag.fillStyle = `rgba(232, 112, 76, ${p.a.toFixed(2)})`;
+              ag.beginPath(); ag.arc(p.x, p.y, p.r, 0, Math.PI * 2); ag.fill();
+            }
+          }
+          requestAnimationFrame(abyssLoop);
+        })();
+      }
+
+      // Interactive Living Borders Canvas (Continuous ambient + tap-to-burst!)
+      const LV_PALETTES = {
+        crimson: ['rgba(255,96,72,', 'rgba(255,186,98,'],
+        toxic:   ['rgba(116,242,102,', 'rgba(182,255,122,'],
+        frost:   ['rgba(148,224,255,', 'rgba(226,248,255,'],
+        rose:    ['rgba(255,108,196,', 'rgba(255,188,232,']
+      };
+      const lvSystems = [];
+      document.querySelectorAll('.lv-card').forEach(card => {
+        const theme = card.getAttribute('data-lv-theme') || 'crimson';
+        const c = card.querySelector('.lv-canvas');
+        const ctx = c.getContext('2d');
+        const sys = { card, c, ctx, theme, parts: [], bursts: [] };
+
+        function initLv() {
+          const r = c.parentElement.getBoundingClientRect();
+          c.width = Math.max(1, Math.floor(r.width));
+          c.height = Math.max(1, Math.floor(r.height));
+          sys.parts = Array.from({ length: 18 }, () => spawnRim(c.width, c.height));
+        }
+        function spawnRim(cw, ch) {
+          const side = Math.floor(Math.random() * 4);
+          let x = Math.random() * cw, y = Math.random() * ch;
+          if (side === 0) y = ch * (0.04 + Math.random() * 0.14);
+          else if (side === 1) y = ch * (0.82 + Math.random() * 0.14);
+          else if (side === 2) x = cw * (0.04 + Math.random() * 0.14);
+          else x = cw * (0.82 + Math.random() * 0.14);
+          return { x, y, r: 1 + Math.random() * 1.8, vx: (Math.random() - 0.5) * 0.45, vy: -(0.25 + Math.random() * 0.55), a: 0.35 + Math.random() * 0.55, life: 1 };
+        }
+        sys.initLv = initLv;
+        sys.spawnRim = spawnRim;
+        initLv();
+
+        card.addEventListener('click', () => {
+          if (calm) return;
+          const cw = c.width, ch = c.height;
+          for (let i = 0; i < 24; i++) {
+            const ang = (i / 24) * Math.PI * 2 + Math.random() * 0.25;
+            const spd = 1.4 + Math.random() * 2.4;
+            sys.bursts.push({
+              x: cw * 0.5 + Math.cos(ang) * cw * 0.36,
+              y: ch * 0.5 + Math.sin(ang) * ch * 0.36,
+              vx: Math.cos(ang) * spd,
+              vy: Math.sin(ang) * spd,
+              r: 1.4 + Math.random() * 2.2,
+              a: 0.95
+            });
+          }
+        });
+        lvSystems.push(sys);
+      });
+
+      window.addEventListener('resize', () => lvSystems.forEach(s => s.initLv()));
+      (function lvLoop() {
+        if (calm) return;
+        const vh = window.innerHeight || 900;
+        for (const s of lvSystems) {
+          const r = s.c.parentElement.getBoundingClientRect();
+          if (r.bottom < -60 || r.top > vh + 60) continue;
+          if (Math.abs(s.c.width - Math.floor(r.width)) > 4) s.initLv();
+          const { ctx, c, parts, bursts } = s;
+          const pal = LV_PALETTES[s.theme] || LV_PALETTES.crimson;
+          ctx.clearRect(0, 0, c.width, c.height);
+
+          for (let i = 0; i < parts.length; i++) {
+            const p = parts[i];
+            p.x += p.vx; p.y += p.vy; p.life -= 0.012;
+            if (p.life <= 0) parts[i] = s.spawnRim(c.width, c.height);
+            ctx.fillStyle = pal[i % 2] + (p.a * p.life).toFixed(2) + ')';
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2); ctx.fill();
+          }
+          for (let i = bursts.length - 1; i >= 0; i--) {
+            const b = bursts[i];
+            b.x += b.vx; b.y += b.vy; b.vx *= 0.96; b.vy *= 0.96; b.a -= 0.028;
+            if (b.a <= 0) { bursts.splice(i, 1); continue; }
+            ctx.fillStyle = pal[i % 2] + b.a.toFixed(2) + ')';
+            ctx.beginPath(); ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2); ctx.fill();
+          }
+        }
+        requestAnimationFrame(lvLoop);
+      })();
+    })();
+  </script>
 </body>
 </html>
