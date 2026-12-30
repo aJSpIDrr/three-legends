@@ -231,7 +231,24 @@
       .hero-gplay { margin-top: min(1.8svh, 0.9rem); }
     }
     @media (min-width: 1100px) and (min-height: 700px) and (min-aspect-ratio: 1/1) {
-      .hero-ctas > a { padding: 18px 34px; font-size: 14px; }
+      .hero-ctas { gap: 0.9vw; }
+      .hero-ctas > a { padding: 1.3vw 2.4vw; font-size: clamp(14px, 0.98vw, 24px); }
+      #home .hero-note { font-size: clamp(14px, 0.95vw, 22px); }
+      #home .hero-gplay { font-size: clamp(11px, 0.8vw, 19px); padding: 0.45vw 1.2vw; }
+    }
+    /* PC and laptop: the name sits in the open space above the dragon's wing (which starts 25% down
+       the picture), the slogan and buttons sit below it, level with the lower half of the 3 */
+    @media (min-width: 700px) and (min-height: 481px) and (min-aspect-ratio: 1/1) {
+      .hero-emblem-box { margin-right: calc(var(--box) * -0.16); }
+      .hero-copy-col {
+        height: calc(var(--box) * 0.75);
+        padding: calc(var(--box) * 0.012) 0 calc(var(--box) * 0.075); /* ends level with the foot of the 3 */
+      }
+      .hero-title-scale { font-size: min(var(--box) * 0.12, (100vw - var(--box) * 0.65 - var(--pad) * 2) / 9.2); }
+      .hero-gaming-row { margin-top: 0; }
+      .hero-slogan-scale { font-size: clamp(1.2rem, min(2.7vw, 5svh), 3.1rem); margin: auto 0 min(4.4svh, 2.8rem); }
+      .hero-note { margin-top: min(4svh, 2.4rem); }
+      .hero-gplay { margin-top: min(2.6svh, 1.4rem); }
     }
     @media (max-height: 480px) and (min-aspect-ratio: 1/1) {
       .hero-first { --nav: 60px; }
@@ -1384,10 +1401,13 @@
 
       // The name fills its column exactly, whatever serif font the device has
       const heroTitle = document.getElementById('hero-title');
+      const wideHero = window.matchMedia('(min-width: 700px) and (min-height: 481px) and (min-aspect-ratio: 1/1)');
       function fitTitle() {
         const room = heroTitle.parentElement.clientWidth;
         heroTitle.style.fontSize = '100px';
-        const size = 100 * room / heroTitle.offsetWidth;
+        let size = 100 * room / heroTitle.offsetWidth;
+        // On PC the name must also stay above the dragon's wing
+        if (wideHero.matches) size = Math.min(size, emblemTilt.offsetWidth * 0.12);
         heroTitle.style.fontSize = Math.floor(size * 0.985) + 'px';
       }
       fitTitle();
