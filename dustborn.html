@@ -1381,10 +1381,10 @@
 
         const prefix = isDesktop ? 'assets/shots/dk_' : 'assets/shots/db_';
         const widthCls = isDesktop ? 'w-[310px] sm:w-[460px]' : 'w-[220px] sm:w-[250px]';
-        const aspectCls = isDesktop ? 'aspect-video' : 'aspect-[9/18.4]';
+        const aspectCls = isDesktop ? 'aspect-video' : 'aspect-[9/16]';
 
         rail.innerHTML = SCREENS.map(s => {
-          const url = prefix + s.key + '.webp';
+          const url = prefix + s.key + '.webp?v=2';
           return `
             <figure class="snap-start shrink-0 ${widthCls} codex-frame zoom-card overflow-hidden flex flex-col">
               <button type="button" class="block w-full ${aspectCls} overflow-hidden bg-black cursor-zoom-in"
